@@ -13,6 +13,18 @@ namespace tPlainModLoader
         private static ConfigHelp<LauncherConfig> launchConfig = null;
         private static string ProgramPath = null;
 
+        public static void Print(string s = null)
+        {
+            try
+            {
+                if (s == null) return;
+
+                Log.Add($"{nameof(Program)}:{s}");
+                Console.WriteLine(s);
+            }
+            catch { }
+        }
+
         public static void Main(string[] args)
         {
             try
@@ -124,7 +136,7 @@ namespace tPlainModLoader
 
             try
             {
-                cp.Initialize();
+                cp.Initialize(false);
             }
             catch (Exception ex)
             {

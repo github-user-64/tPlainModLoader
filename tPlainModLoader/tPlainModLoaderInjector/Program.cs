@@ -1,9 +1,13 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Text;
+using System.Threading;
 using tContentPatch;
 using tContentPatch.Utils;
+using Terraria;
 
 namespace tPlainModLoaderInjector
 {
@@ -14,10 +18,14 @@ namespace tPlainModLoaderInjector
         public static string ProgramPath = null;
         public static string InjectDllFilePath = null;
 
+        public static bool IsDeBug = false;
+
         static void Main(string[] args)
         {
             Console.InputEncoding = Encoding.UTF8;
             Console.OutputEncoding = Encoding.UTF8;
+
+            IsDeBug = args?.FirstOrDefault(i => i == "DeBug") == "DeBug";
 
             try
             {
@@ -31,6 +39,7 @@ namespace tPlainModLoaderInjector
 
                 Log.SetPath(Path.Combine(ProgramPath, InfoList.Files.Log));
                 Log.Clear();
+
                 DateTime time = DateTime.Now;
                 Log.Add($"{nameof(Program)}:{time.Year}.{time.Month}.{time.Day}");
                 Log.Add($"{nameof(tPlainModLoaderInjector)}:初始化");
@@ -77,7 +86,11 @@ namespace tPlainModLoaderInjector
                 Log.Add($"{nameof(tPlainModLoaderInjector)}:尝试注入:{pid}");
                 Console.WriteLine($"尝试注入:{pid}");
 
-                int state = InjectorGame.Injector(pid, InjectDllFilePath);
+                Dictionary<string, object> injectorArg = new Dictionary<string, object>();
+                injectorArg.Add("ProgramPath", ProgramPath);
+                if (IsDeBug) injectorArg.Add("DeBug", null);
+
+                int state = InjectorGame.Injector(pid, InjectDllFilePath, injectorArg);
                 string stateString = null;
                 switch (state)
                 {

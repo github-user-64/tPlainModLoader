@@ -11,19 +11,32 @@ namespace tPlainModLoaderInjector
 {
     internal static class InjectorGame
     {
-        public static int Injector(int pid, string dll)
+        public static int Injector(int pid, string dll, Dictionary<string, object> args)
         {
             if (File.Exists(dll) == false) throw new FileNotFoundException($"找不到注入用文件[{dll}]");
 
             if (pid == -1) throw new Exception("找不到目标程序");
 
-            return tPlainModLoaderInjector.Injector.InjectManaged((uint)pid, dll, typeof(InjectorGame), InjectorAction, Program.ProgramPath);
+            string arg = MyJson1.ObjToString(args);
+
+            return tPlainModLoaderInjector.Injector.InjectManaged((uint)pid, dll, typeof(InjectorGame), InjectorAction, arg);
         }
 
         private static int InjectorAction(string args)
         {
-            Program.ProgramPath = args;
+            Dictionary<string, object> Args = null;
+            try
+            {
+                Args = MyJson1.StringToObj<Dictionary<string, object>>(args);
 
+                if (Args != null)
+                {
+                    if (Args.TryGetValue("ProgramPath", out object ProgramPath)) Program.ProgramPath = ProgramPath as string;
+                    if (Args.ContainsKey("DeBug")) Program.IsDeBug = true;
+                }
+            }
+            catch { }
+            
             if (Log.File == null)
             {
                 Log.SetPath(Path.Combine(Program.ProgramPath, InfoList.Files.Log));
@@ -45,14 +58,12 @@ namespace tPlainModLoaderInjector
                 Type type = typeof(ContentPatch);
                 ContentPatch cp = (ContentPatch)Activator.CreateInstance(type, true);
 
-                //var a = AppDomain.CurrentDomain.GetAssemblies();
-
                 while (cp.CanInitialize() == false) Thread.Sleep(1);//等待可以初始化
 
                 try
                 {
                     Log.Add($"{nameof(InjectorGame)}:初始化内容补丁");
-                    cp.Initialize();
+                    cp.Initialize(Program.IsDeBug);
                     Log.Add($"{nameof(InjectorGame)}:初始化内容补丁成功");
 
                     return GetMsgCommandPort(-3);

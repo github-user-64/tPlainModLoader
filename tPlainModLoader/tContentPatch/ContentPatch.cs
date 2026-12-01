@@ -28,6 +28,8 @@ namespace tContentPatch
 
         private static FieldInfo reflection_Terraria_Main_inRun = null;
 
+        internal static bool IsDeBug = false;
+
 
         /// <summary>
         /// 不允许用正常方式创建

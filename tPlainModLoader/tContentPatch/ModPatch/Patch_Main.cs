@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Reflection;
 using tContentPatch.Utils;
 using Terraria;
@@ -25,6 +26,12 @@ namespace tContentPatch.ModPatch
         [HarmonyPrefix]
         public static void UpdatePrefix(GameTime gameTime)
         {
+            if (ContentPatch.IsDeBug && Debugger.IsAttached != true)
+            {
+                Log.Add("调试器未连接, 执行退出");
+                Environment.Exit(0);
+            }
+
             try
             {
                 UpdatePrefix_CanUpdateGameplay();

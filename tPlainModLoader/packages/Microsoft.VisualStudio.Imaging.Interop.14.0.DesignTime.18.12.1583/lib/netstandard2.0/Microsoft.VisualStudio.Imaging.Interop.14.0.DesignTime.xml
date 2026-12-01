@@ -1,0 +1,177 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>Microsoft.VisualStudio.Imaging.Interop.14.0.DesignTime</name>
+  </assembly>
+  <members>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop.ImageAttributes.Background">
+      <summary>[optional] The background color on which the image will be displayed.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop.ImageAttributes.Dpi">
+      <summary>The DPI setting for the monitor on which the image will be displayed.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop.ImageAttributes.Flags">
+      <summary>The flags indicating which fields of the structure are valid.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop.ImageAttributes.Format">
+      <summary>The format of the image (WPF, WinForms, Win32).</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop.ImageAttributes.GrayscaleBiasColor">
+      <summary>[optional] The bias color used to weight a grayscale image.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop.ImageAttributes.HighContrast">
+      <summary>[optional] Determines whether the high-contrast version of the image is requested.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop.ImageAttributes.ImageType">
+      <summary>The type of the image (bitmap, icon, or image list).</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop.ImageAttributes.LogicalHeight">
+      <summary>The height of the image, in logical units (e.g. the height at 100% DPI).</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop.ImageAttributes.LogicalWidth">
+      <summary>The width of the image, in logical units (e.g. the width at 100% DPI).</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop.ImageAttributes.StructSize">
+      <summary>The size of the struct.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop.ImageCompositionLayer.HorizontalAlignment">
+      <summary>The horizontal alignment of the image within the composite image.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop.ImageCompositionLayer.ImageMoniker">
+      <summary>The ImageMoniker rendered in this layer.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop.ImageCompositionLayer.VerticalAlignment">
+      <summary>The vertical alignment of the image within the composite image.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop.ImageCompositionLayer.VirtualHeight">
+      <summary>The virtual height of this layer.  The actual pixel dimensions of the image won't be computed until render time.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop.ImageCompositionLayer.VirtualWidth">
+      <summary>The virtual width of this layer.  The actual pixel dimensions of the image won't be computed until render time.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop.ImageCompositionLayer.VirtualXOffset">
+      <summary>The virtual X offset of the image. This offset is used together with the HorizontalAlignment to place the image within the composite image.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop.ImageCompositionLayer.VirtualYOffset">
+      <summary>The virtual Y offset of the image. This offset is used together with the VerticalAlignment to place the image within the composite image.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop.ImageMoniker.Guid">
+      <summary>The GUID of the moniker.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop.ImageMoniker.Id">
+      <summary>The ID of the moniker.</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.Imaging.Interop.IImageHandle.Moniker">
+      <summary>Gets the ImageMoniker for this image handle.</summary>
+      <returns>The ImageMoniker for this image handle.</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.Imaging.Interop._ImageAttributesFlags">
+      <summary>Represents an RGBA color with the red channel in the low byte to the alpha channel in the high byte.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._ImageAttributesFlags.IAF_Size">
+      <summary>The LogicalWidth and LogicalHeight fields are valid.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._ImageAttributesFlags.IAF_Type">
+      <summary>The ImageType field is valid.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._ImageAttributesFlags.IAF_Format">
+      <summary>The Format field is valid.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._ImageAttributesFlags.IAF_Dpi">
+      <summary>The Dpi field is valid.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._ImageAttributesFlags.IAF_Background">
+      <summary>The Background field is valid.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._ImageAttributesFlags.IAF_Grayscale">
+      <summary>The returned image should be grayscaled.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._ImageAttributesFlags.IAF_GrayscaleBiasColor">
+      <summary>The GrayscaleBiasColor field is valid.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._ImageAttributesFlags.IAF_HighContrast">
+      <summary>The HighContrast field is valid.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._ImageAttributesFlags.IAF_RequiredFlags">
+      <summary>The required flags are: IAF_Size | IAF_Type | IAF_Format | IAF_Dpi.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._ImageAttributesFlags.IAF_OptionalFlags">
+      <summary>The optional flags are: IAF_Background | IAF_Grayscale | IAF_GrayscaleBiasColor | IAF_HighContrast.</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.Imaging.Interop._ImageMonikerType">
+      <summary>Describes the type of the image moniker.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._ImageMonikerType.IMT_Unknown">
+      <summary>The moniker is invalid or stale.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._ImageMonikerType.IMT_LoadedFromManifest">
+      <summary>The moniker was loaded from a manifest.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._ImageMonikerType.IMT_Custom">
+      <summary>The moniker was created as a result of a custom image being added.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._ImageMonikerType.IMT_System">
+      <summary />
+    </member>
+    <member name="T:Microsoft.VisualStudio.Imaging.Interop._UIDataFormat">
+      <summary>Describes the data format (Win32, WinForms, WPF).</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._UIDataFormat.DF_Win32">
+      <summary>Matches VSDF_WIN32 for enumeration compatibility.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._UIDataFormat.DF_WinForms">
+      <summary>Matches VSDF_WINFORMS for enumeration compatibility.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._UIDataFormat.DF_WPF">
+      <summary>Matches VSDF_WPF for enumeration compatibility.</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.Imaging.Interop._UIImageHorizontalAlignment">
+      <summary>Describes the horizontal alignment of the image.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._UIImageHorizontalAlignment.IHA_Left">
+      <summary>The image is left-aligned within its container.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._UIImageHorizontalAlignment.IHA_Center">
+      <summary>The image is centered horizontally within its container.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._UIImageHorizontalAlignment.IHA_Right">
+      <summary>The image is right-aligned within its container.</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.Imaging.Interop._UIImageType">
+      <summary>Describes the type of the image.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._UIImageType.IT_Bitmap">
+      <summary>The image is a bitmap.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._UIImageType.IT_Icon">
+      <summary>The image is an icon.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._UIImageType.IT_ImageList">
+      <summary>The image is an image list (WinForms, Win32 formats only).</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.Imaging.Interop._UIImageVerticalAlignment">
+      <summary>Describes the vertical alignment of the image.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._UIImageVerticalAlignment.IVA_Top">
+      <summary>The image is top-aligned within its container.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._UIImageVerticalAlignment.IVA_Center">
+      <summary>Rhe image is centered vertically within its container.</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Imaging.Interop._UIImageVerticalAlignment.IVA_Bottom">
+      <summary>The image is bottom-aligned within its container.</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.Imaging.Interop.IImageHandle">
+      <summary>Represents a handle which keeps a custom image stored in memory. Only keeping the IImageHandle strongly referenced in memory can guarantee that the image associated with the handle's moniker will be kept in memory in the ImageLibrary.</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.Imaging.Interop.ImageAttributes">
+      <summary>Provides image attributes.</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.Imaging.Interop.ImageCompositionLayer">
+      <summary>A layer used to compose multiple images into a single merged image.</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.Imaging.Interop.ImageMoniker">
+      <summary>Contains the GUID and ID of the image.</summary>
+    </member>
+  </members>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /><SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256" /><DigestValue>M/51HPW4fuCw/JVBup+kVOEJ7zxgFhYkZU2gQrsG4PE=</DigestValue></Reference></SignedInfo><SignatureValue>EA/b157knXWXu3L0jippIUomE0SjVuB7Kv6RFRWEMasgYxbfhjhSBJehb1YwMxagJKDkyBJrykyi708DbnJvbumPWjJN4/EldWaGsGOX3lbZDclSPwhCu94l96+yh0jUxZtK7KjYgh5jj67qd2fTfSiHUTtl5xYd/EtRFVRl9aya/IN7GQuLLixdoFH3MdtjD7Sq1xqiKkmihpqr7hLohI7ArKXbDvDIrVO9oG31vVfCPAYUcVyKBkjBfGlNpgocTM5vhsY+majcGONXZGtGVa9cW1kIz+rydzaIsHZMNmXJrHIBEQzfFqDVjRHyNZmWFrE+84CzouL4qQWuFW6ZcA==</SignatureValue><KeyInfo><KeyValue><RSAKeyValue><Modulus>0L3sF8cfYGWRQumLNVgWsvASfJBgOCUJx+QjGn6jgEpU6SvR/KOWV017dHGlUEzTFD7eOOcF2A/nRbWilk8A59SOdqFEqwvbyYp9RrKrfs8iiS+Q4N3kF20DUetQ5jMttBi0yDt0hXnfUX4v6KYYAixhSw0d69Crx48DG/42FktHHpVf+C89uy3wHpJvL/ROSF2nol2wFGGSitPdJ+AlZdyQbWzfvQ7SPUjbv8o76M1udv7u0V/07aWvyg5abqJGfmXG75rXfbq/YBS72c4eNaPTLBP3JULXWhVhr7qOibmv57aYJHstxOf7wRXvjCTxuqYXZ7qOq+e2bnQrnYiNWw==</Modulus><Exponent>AQAB</Exponent></RSAKeyValue></KeyValue><X509Data><X509Certificate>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</X509Certificate><X509Certificate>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</X509Certificate><X509Certificate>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</X509Certificate></X509Data></KeyInfo><Object Id="ts-countersig"><X509Data><X509Certificate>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</X509Certificate><X509Certificate>MIIHcTCCBVmgAwIBAgITMwAAABXF52ueAptJmQAAAAAAFTANBgkqhkiG9w0BAQsFADCBiDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCldhc2hpbmd0b24xEDAOBgNVBAcTB1JlZG1vbmQxHjAcBgNVBAoTFU1pY3Jvc29mdCBDb3Jwb3JhdGlvbjEyMDAGA1UEAxMpTWljcm9zb2Z0IFJvb3QgQ2VydGlmaWNhdGUgQXV0aG9yaXR5IDIwMTAwHhcNMjEwOTMwMTgyMjI1WhcNMzAwOTMwMTgzMjI1WjB8MQswCQYDVQQGEwJVUzETMBEGA1UECBMKV2FzaGluZ3RvbjEQMA4GA1UEBxMHUmVkbW9uZDEeMBwGA1UEChMVTWljcm9zb2Z0IENvcnBvcmF0aW9uMSYwJAYDVQQDEx1NaWNyb3NvZnQgVGltZS1TdGFtcCBQQ0EgMjAxMDCCAiIwDQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAOThpkzntHIhC3miy9ckeb0O1YLT/e6cBwfSqWxOdcjKNVf2AX9sSuDivbk+F2Az/1xPx2b3lVNxWuJ+Slr+uDZnhUYjDLWNE893MsAQGOhgfWpSg0S3po5GawcU88V29YZQ3MFEyHFcUTE3oAo4bo3t1w/YJlN8OWECesSq/XJprx2rrPY2vjUmZNqYO7oaezOtgFt+jBAcnVL+tuhiJdxqD89d9P6OU8/W7IVWTe/dvI2k45GPsjksUZzpcGkNyjYtcI4xyDUoveO0hyTD4MmPfrVUj9z6BVWYbWg7mka97aSueik3rMvrg0XnRm7KMtXAhjBcTyziYrLNueKNiOSWrAFKu75xqRdbZ2De+JKRHh09/SDPc31BmkZ1zcRfNN0Sidb9pSB9fvzZnkXftnIv231fgLrbqn427DZM9ituqBJR6L8FA6PRc6ZNN3SUHDSCD/AQ8rdHGO2n6Jl8P0zbr17C89XYcz1DTsEzOUyOArxCaC4Q6oRRRuLRvWoYWmEBc8pnol7XKHYC4jMYctenIPDC+hIK12NvDMk2ZItboKaDIV1fMHSRlJTYuVD5C4lh8zYGNRiER9vcG9H9stQcxWv2XFJRXRLbJbqvUAV6bMURHXLvjflSxIUXk8A8FdsaN8cIFRg/eKtFtvUeh17aj54WcmnGrnu3tz5q4i6tAgMBAAGjggHdMIIB2TASBgkrBgEEAYI3FQEEBQIDAQABMCMGCSsGAQQBgjcVAgQWBBQqp1L+ZMSavoKRPEY1Kc8Q/y8E7jAdBgNVHQ4EFgQUn6cVXQBeYl2D9OXSZacbUzUZ6XIwXAYDVR0gBFUwUzBRBgwrBgEEAYI3TIN9AQEwQTA/BggrBgEFBQcCARYzaHR0cDovL3d3dy5taWNyb3NvZnQuY29tL3BraW9wcy9Eb2NzL1JlcG9zaXRvcnkuaHRtMBMGA1UdJQQMMAoGCCsGAQUFBwMIMBkGCSsGAQQBgjcUAgQMHgoAUwB1AGIAQwBBMAsGA1UdDwQEAwIBhjAPBgNVHRMBAf8EBTADAQH/MB8GA1UdIwQYMBaAFNX2VsuP6KJcYmjRPZSQW9fOmhjEMFYGA1UdHwRPME0wS6BJoEeGRWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS9wa2kvY3JsL3Byb2R1Y3RzL01pY1Jvb0NlckF1dF8yMDEwLTA2LTIzLmNybDBaBggrBgEFBQcBAQROMEwwSgYIKwYBBQUHMAKGPmh0dHA6Ly93d3cubWljcm9zb2Z0LmNvbS9wa2kvY2VydHMvTWljUm9vQ2VyQXV0XzIwMTAtMDYtMjMuY3J0MA0GCSqGSIb3DQEBCwUAA4ICAQCdVX38Kq3hLB9nATEkW+Geckv8qW/qXBS2Pk5HZHixBpOXPTEztTnXwnE2P9pkbHzQdTltuw8x5MKP+2zRoZQYIu7pZmc6U03dmLq2HnjYNi6cqYJWAAOwBb6J6Gngugnue99qb74py27YP0h1AdkY3m2CDPVtI1TkeFN1JFe53Z/zjj3G82jfZfakVqr3lbYoVSfQJL1AoL8ZthISEV09J+BAljis9/kpicO8F7BUhUKz/AyeixmJ5/ALaoHCgRlCGVJ1ijbCHcNhcy4sa3tuPywJeBTpkbKpW99Jo3QMvOyRgNI95ko+ZjtPu4b6MhrZlvSP9pEB9s7GdP32THJvEKt1MMU0sHrYUP4KWN1APMdUbZ1jdEgssU5HLcEUBHG/ZPkkvnNtyo4JvbMBV0lUZNlz138eW0QBjloZkWsNn6Qo3GcZKCS6OEuabvshVGtqRRFHqfG3rsjoiV5PndLQTHa1V1QJsWkBRH58oWFsc/4Ku+xBZj1p/cvBQUl+fpO+y/g75LcVv7TOPqUxUYS8vwLBgqJ7Fx0ViY1w/ue10CgaiQuPNtq6TPmb/wrpNPgkNWcr4A245oyZ1uEi6vAnQj0llOZ0dFtq0Z4+7X6gMTN9vMvpe784cETRkPHIqzqKOghif9lwY1NNje6CbaUFEMFxBmoQtB1VM1izoXBm8g==</X509Certificate></X509Data><CounterSignature ts-format="cms-timestamp-message" xmlns="http://schemas.microsoft.com/xmldsig/timestamp/2003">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</CounterSignature></Object></Signature></doc>

@@ -1,8 +1,6 @@
 ﻿using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
 using System;
 using System.IO;
-using System.Reflection;
 using System.Text;
 
 namespace tContentPatch.Utils
@@ -12,98 +10,102 @@ namespace tContentPatch.Utils
     /// </summary>
     public static class MyJson1
     {
+        #region
+        /// <summary>
+        /// 字符串转对象
+        /// </summary>
+        /// <exception cref="Exception"></exception>
+        public static T StringToObject<T>(string str, JsonSerializerSettings settings = null)
+        {
+            return JsonConvert.DeserializeObject<T>(str, settings);
+        }
+        /// <summary>
+        /// 字符串转对象
+        /// </summary>
+        /// <exception cref="Exception"></exception>
+        public static T StringToObj<T>(string str) => StringToObject<T>(str, null);
+
+        /// <summary>
+        /// 字符串转对象
+        /// </summary>
+        /// <exception cref="Exception"></exception>
+        public static object StringToObject(string str, Type type, JsonSerializerSettings settings = null)
+        {
+            return JsonConvert.DeserializeObject(str, type, settings);
+        }
+        /// <summary>
+        /// 字符串转对象
+        /// </summary>
+        /// <exception cref="Exception"></exception>
+        public static object StringToObj(string str, Type type) => StringToObject(str, type, null);
+
+        /// <summary>
+        /// 对象转字符串
+        /// </summary>
+        /// <param name="obj"></param>
+        /// <param name="indented">缩进</param>
+        /// <param name="settings"></param>
+        /// <exception cref="Exception"></exception>
+        public static string ObjectToString(object obj, bool indented = false, JsonSerializerSettings settings = null)
+        {
+            if (indented) return JsonConvert.SerializeObject(obj, Formatting.Indented, settings);
+
+            return JsonConvert.SerializeObject(obj, settings);
+        }
+        /// <summary>
+        /// 对象转字符串
+        /// </summary>
+        /// <param name="obj"></param>
+        /// <param name="indented">缩进</param>
+        /// <exception cref="Exception"></exception>
+        public static string ObjToString(object obj, bool indented = false) => ObjectToString(obj, indented, null);
+        #endregion
+
         /// <summary>
         /// 获取数据
         /// </summary>
         /// <typeparam name="T">将数据转为该类型的对象</typeparam>
-        /// <param name="FilePath1">文件路径</param>
+        /// <param name="filePath">文件路径</param>
+        /// <param name="settings"></param>
         /// <returns>指定类型的对象</returns>
         /// <exception cref="Exception"></exception>
-        public static T Get2<T>(string FilePath1)
+        public static T Get2<T>(string filePath, JsonSerializerSettings settings = null)
         {
-            try
-            {
-                if (!File.Exists(FilePath1)) throw new Exception($"文件不存在:{FilePath1}");
+            if (!File.Exists(filePath)) throw new Exception($"文件不存在:{filePath}");
 
-                return JsonConvert.DeserializeObject<T>(File.ReadAllText(FilePath1, Encoding.UTF8));
-            }
-            catch (Exception ex)
-            {
-                MethodBase mb = MethodBase.GetCurrentMethod();
-                throw new Exception($"{mb?.DeclaringType.Name}.{mb?.Name}:{ex.Message}");
-            }
+            return StringToObject<T>(File.ReadAllText(filePath, Encoding.UTF8), settings);
         }
 
         /// <summary>
         /// 获取数据
         /// </summary>
-        /// <param name="FilePath1">文件路径</param>
+        /// <param name="filePath">文件路径</param>
         /// <param name="type">数据类型</param>
+        /// <param name="settings"></param>
         /// <returns>指定类型的对象</returns>
         /// <exception cref="Exception"></exception>
-        public static object Get2(string FilePath1, Type type)
+        public static object Get2(string filePath, Type type, JsonSerializerSettings settings = null)
         {
-            try
-            {
-                if (!File.Exists(FilePath1)) throw new Exception($"文件不存在:{FilePath1}");
+            if (!File.Exists(filePath)) throw new Exception($"文件不存在:{filePath}");
 
-                return JsonConvert.DeserializeObject(File.ReadAllText(FilePath1, Encoding.UTF8), type);
-            }
-            catch (Exception ex)
-            {
-                MethodBase mb = MethodBase.GetCurrentMethod();
-                throw new Exception($"{mb?.DeclaringType.Name}.{mb?.Name}:{ex.Message}");
-            }
+            return StringToObject(File.ReadAllText(filePath, Encoding.UTF8), type, settings);
         }
 
         /// <summary>
         /// 保存数据
         /// </summary>
         /// <param name="val">要保存的对象</param>
-        /// <param name="FilePath1">文件路径</param>
+        /// <param name="filePath">文件路径</param>
         /// <param name="indented">缩进</param>
+        /// <param name="settings"></param>
         /// <exception cref="Exception"></exception>
-        public static void Save(object val, string FilePath1, bool indented = false)
+        public static void Save(object val, string filePath, bool indented = false, JsonSerializerSettings settings = null)
         {
-            try
-            {
-                string directory = Path.GetDirectoryName(FilePath1);
+            string directory = Path.GetDirectoryName(filePath);
 
-                if (!Directory.Exists(directory)) throw new Exception($"目录不存在:{directory}");
+            if (!Directory.Exists(directory)) throw new Exception($"目录不存在:{directory}");
 
-                string text = null;
-                if (indented) text = JsonConvert.SerializeObject(val, Formatting.Indented);
-                else text = JsonConvert.SerializeObject(val);
-
-                File.WriteAllText(FilePath1, text, Encoding.UTF8);
-            }
-            catch (Exception ex)
-            {
-                MethodBase mb = MethodBase.GetCurrentMethod();
-                throw new Exception($"{mb?.DeclaringType.Name}.{mb?.Name}:{ex.Message}");
-            }
-        }
-
-        /// <summary>
-        /// 字符串转对象
-        /// </summary>
-        /// <typeparam name="T">转换到指定类型</typeparam>
-        /// <param name="string1">被转化的字符串</param>
-        /// <returns></returns>
-        /// <exception cref="Exception"></exception>
-        public static T StringToObject<T>(string string1)
-        {
-            try
-            {
-                JObject jObject1 = JObject.Parse(string1.ToString());
-
-                return JsonConvert.DeserializeObject<T>(jObject1.ToString());
-            }
-            catch (Exception ex)
-            {
-                MethodBase mb = MethodBase.GetCurrentMethod();
-                throw new Exception($"{mb?.DeclaringType.Name}.{mb?.Name}:{ex.Message}");
-            }
+            File.WriteAllText(filePath, ObjectToString(val, indented, settings), Encoding.UTF8);
         }
     }
 }

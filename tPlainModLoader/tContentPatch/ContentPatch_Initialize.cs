@@ -18,8 +18,10 @@ namespace tContentPatch
         /// <summary>
         /// 在修补前启动的线程使用的方法还是修补前的, 最好在有线程启动前修补
         /// </summary>
-        public void Initialize()
+        public void Initialize(bool isDeBug)
         {
+            IsDeBug = isDeBug;
+
             Log.Add($"{nameof(ContentPatch)}:初始化");
             string p = $"{nameof(ContentPatch)}:版本:{VersionTPlainModLoader}";
             Log.Add(p);
@@ -29,6 +31,7 @@ namespace tContentPatch
             else throw new Exception("不可重复初始化");
 
             Initialized = false;
+            Log.Add($"{nameof(ContentPatch)}:调试:{IsDeBug}");
             Log.Add($"{nameof(ContentPatch)}:服务端:{Main.dedServ}");
 
             Initialize_CommandMsg();

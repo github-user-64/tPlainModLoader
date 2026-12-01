@@ -1,8 +1,10 @@
 ﻿using Microsoft.Xna.Framework;
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Threading;
 using System.Threading.Tasks;
 using tContentPatch.Utils;
 
@@ -89,8 +91,47 @@ namespace tPlainModLoader
             type.GetField("_titleLocation", BindingFlags.NonPublic | BindingFlags.Static).SetValue(null, Directory.GetCurrentDirectory());
         }
 
+        /// <exception cref="Exception"/>
+        private static void CloseProcess(Process p)
+        {
+            if (p == null) throw new ArgumentNullException(nameof(p));
+
+            p.CloseMainWindow();
+
+            if (p.WaitForExit(2000) != true) p.Kill();
+
+            p.Dispose();
+        }
+
         public static void Run(string launchFilePath, Action runExit)
         {
+            Process game = new Process();
+            game.StartInfo.FileName = launchFilePath;
+            game.StartInfo.UseShellExecute = false;
+            game.Start();
+
+            Thread.Sleep(100);
+
+            bool IsDeBug = Debugger.IsAttached;
+            Program.Print($"调试:{IsDeBug}");
+            if (IsDeBug)//在调试
+            {
+                //启动调试
+                Exception ex = AttachDebugger.TryLaunchDebug(game);
+
+                if (ex == null) Program.Print($"已将调试器附加到游戏进程:{game.Id}");
+                else Program.Print($"将调试器附加到游戏进程失败:{ex}");
+            }
+
+            Process injector = new Process();
+            injector.StartInfo.FileName = "F:\\F_MY1\\File\\RJWJ\\C#\\Projects\\tPlainModLoader\\tPlainModLoader\\tPlainModLoader\\bin\\Debug\\tPlainModLoaderInjector.exe";
+            injector.StartInfo.UseShellExecute = false;
+            if (IsDeBug) injector.StartInfo.Arguments = "\"DeBug\"";
+            injector.Start();
+
+            while (true) Thread.Sleep(1);
+            return;
+
             Assembly.LoadFile(launchFilePath);
 
             Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
