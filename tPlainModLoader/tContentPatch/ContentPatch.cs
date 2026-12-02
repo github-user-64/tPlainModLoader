@@ -28,7 +28,7 @@ namespace tContentPatch
 
         private static FieldInfo reflection_Terraria_Main_inRun = null;
 
-        internal static bool IsDeBug = false;
+        internal static bool IsDebug = false;
 
 
         /// <summary>

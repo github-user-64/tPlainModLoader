@@ -44,15 +44,12 @@ namespace tContentPatch.ModLoad
         {
             if (CanLoad == false)
             {
-                Log.Add($"{nameof(LoaderControl)}:当前不可加载模组");
-                ContentPatch.PrintTry("当前不可加载模组");
+                Print("当前不可加载模组");
                 return;
             }
 
-            Log.Add($"{nameof(LoaderControl)}:加载模组");
-
             ConsoleUtils.Clear();
-            ContentPatch.PrintTry("加载模组");
+            Print("加载模组");
 
             OnModLoad_Start?.Invoke(modLoader);
 
@@ -66,14 +63,12 @@ namespace tContentPatch.ModLoad
 
                     _ = modLoader.Load();
 
-                    Log.Add($"{nameof(LoaderControl)}:加载模组成功");
-                    ContentPatch.PrintTry("加载完成");
+                    Print("加载模组成功");
                     OnModLoad_Ok?.Invoke();//成功
                 }
                 catch (TaskCanceledException)
                 {
-                    Log.Add($"{nameof(LoaderControl)}:加载模组取消");
-                    ContentPatch.PrintTry("加载取消");
+                    Print("加载模组取消");
 
                     OnModLoad_Cancel?.Invoke(modLoader);//取消
 
@@ -83,8 +78,7 @@ namespace tContentPatch.ModLoad
                 }
                 catch (Exception ex)
                 {
-                    Log.Add($"{nameof(LoaderControl)}:加载模组失败:{ex}");
-                    ContentPatch.PrintTry("加载失败");
+                    Print($"加载模组失败:{ex}");
 
                     OnModLoad_Exception?.Invoke(ex);//失败
 
@@ -95,9 +89,8 @@ namespace tContentPatch.ModLoad
 
         internal static void CancelLoad()
         {
-            Log.Add($"{nameof(LoaderControl)}:取消加载模组");
             ConsoleUtils.Clear();
-            ContentPatch.PrintTry("取消加载");
+            Print("取消加载模组");
 
             modLoader.CancelLoad();
         }
@@ -106,26 +99,35 @@ namespace tContentPatch.ModLoad
         {
             try
             {
-                Log.Add($"{nameof(LoaderControl)}:卸载模组");
-                ContentPatch.PrintTry("卸载");
+                Print("卸载模组");
 
                 loadedMod = null;
                 modLoader.Unload();
 
-                Log.Add($"{nameof(LoaderControl)}:卸载模组完成");
-                ContentPatch.PrintTry("卸载完成");
+                Print("卸载模组完成");
 
                 return true;
             }
             catch (Exception ex)
             {
-                Log.Add($"{nameof(LoaderControl)}:卸载失败:{ex}");
-                ContentPatch.PrintTry("卸载失败");
+                Print($"卸载模组失败:{ex}");
 
                 OnModUnload_Exception?.Invoke(ex);
 
                 return false;
             }
+        }
+
+        public static void Print(string s = null)
+        {
+            try
+            {
+                if (s == null) return;
+
+                Log.Add($"{nameof(LoaderControl)}:{s}");
+                ContentPatch.PrintTry(s);
+            }
+            catch { }
         }
     }
 }

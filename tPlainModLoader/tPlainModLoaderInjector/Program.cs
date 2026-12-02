@@ -4,28 +4,30 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
-using System.Threading;
 using tContentPatch;
 using tContentPatch.Utils;
-using Terraria;
 
 namespace tPlainModLoaderInjector
 {
-    internal partial class Program
+    public static class Program
     {
         public static string[] InjectorProgramName => launchConfig?.config?.InjectorProgramName;
         private static ConfigHelp<LauncherConfig> launchConfig = null;
         public static string ProgramPath = null;
         public static string InjectDllFilePath = null;
 
-        public static bool IsDeBug = false;
+        public static bool IsAutoSwitch = false;
+        public static bool IsDebug = false;
 
-        static void Main(string[] args)
+        public static void Main(string[] args)
         {
             Console.InputEncoding = Encoding.UTF8;
             Console.OutputEncoding = Encoding.UTF8;
 
-            IsDeBug = args?.FirstOrDefault(i => i == "DeBug") == "DeBug";
+            IsAutoSwitch = args?.FirstOrDefault(i => i == "AutoSwitch") == "AutoSwitch";
+            IsDebug = args?.FirstOrDefault(i => i == "Debug") == "Debug";
+            bool IsNoInitLog = args?.FirstOrDefault(i => i == "NoInitLog") == "NoInitLog";
+            bool IsEndExit = args?.FirstOrDefault(i => i == "EndExit") == "EndExit";
 
             try
             {
@@ -37,25 +39,24 @@ namespace tPlainModLoaderInjector
                     return;
                 }
 
-                Log.SetPath(Path.Combine(ProgramPath, InfoList.Files.Log));
-                Log.Clear();
+                if (IsNoInitLog != true)
+                {
+                    Log.SetPath(Path.Combine(ProgramPath, InfoList.Files.Log));
+                    Log.Clear();
+                }
 
                 DateTime time = DateTime.Now;
-                Log.Add($"{nameof(Program)}:{time.Year}.{time.Month}.{time.Day}");
-                Log.Add($"{nameof(tPlainModLoaderInjector)}:初始化");
-                Console.WriteLine($"初始化");
+                Print($"初始化:{time.Year}.{time.Month}.{time.Day}");
 
                 Initialize_Config();
                 Initialize_Inject();
 
-                Log.Add($"{nameof(tPlainModLoaderInjector)}:初始化完成");
+                Print("初始化完成");
             }
             catch (Exception ex)
             {
-                Log.Add($"{nameof(tPlainModLoaderInjector)}:初始化失败:{ex}");
+                Print($"初始化失败:{ex}");
 
-                Console.WriteLine($"初始化失败:");
-                Console.WriteLine($"{ex}");
                 Console.ReadKey(true);
                 return;
             }
@@ -65,16 +66,13 @@ namespace tPlainModLoaderInjector
 
             try
             {
-                Log.Add($"{nameof(tPlainModLoaderInjector)}:选择目标程序pid");
-                Console.WriteLine("选择目标程序pid");
+                Print("选择目标程序pid");
                 pid = ProcessUtils.SwitchPID(InjectorProgramName);
             }
             catch (Exception ex)
             {
-                Log.Add($"{nameof(tPlainModLoaderInjector)}:选择失败:{ex}");
+                Print($"选择失败:{ex}");
 
-                Console.WriteLine($"选择失败:");
-                Console.WriteLine($"{ex}");
                 Console.ReadKey(true);
                 return;
             }
@@ -83,12 +81,11 @@ namespace tPlainModLoaderInjector
 
             try
             {
-                Log.Add($"{nameof(tPlainModLoaderInjector)}:尝试注入:{pid}");
-                Console.WriteLine($"尝试注入:{pid}");
+                Print($"尝试注入:{pid}");
 
                 Dictionary<string, object> injectorArg = new Dictionary<string, object>();
                 injectorArg.Add("ProgramPath", ProgramPath);
-                if (IsDeBug) injectorArg.Add("DeBug", null);
+                if (IsDebug) injectorArg.Add("Debug", null);
 
                 int state = InjectorGame.Injector(pid, InjectDllFilePath, injectorArg);
                 string stateString = null;
@@ -108,26 +105,20 @@ namespace tPlainModLoaderInjector
                     commandPort = state;
                 }
 
-                Log.Add($"{nameof(tPlainModLoaderInjector)}:{stateString}");
-                Console.WriteLine(stateString);
+                Print(stateString);
             }
             catch (Exception ex)
             {
-                Log.Add($"{nameof(tPlainModLoaderInjector)}:注入失败:{ex}");
+                Print($"注入失败:{ex}");
 
-                Console.WriteLine($"注入失败:");
-                Console.WriteLine($"{ex}");
                 Console.ReadKey(true);
                 return;
             }
 
+            if (IsEndExit) return;
+
             CommandTCP.Initialize(commandPort);
             CommandTCP.Run();
-
-            #region !
-            //Console.WriteLine("ok");
-            //Console.ReadLine();
-            #endregion
         }
 
         private static void Initialize_Config()
@@ -146,13 +137,24 @@ namespace tPlainModLoaderInjector
             }
             s = $"注入程序名列表:{s}";
 
-            Log.Add($"{nameof(tPlainModLoaderInjector)}:{s}");
-            Console.WriteLine(s);
+            Print(s);
         }
 
         private static void Initialize_Inject()
         {
             InjectDllFilePath = Path.Combine(ProgramPath, "tPlainModLoaderInjector.exe");
+        }
+
+        public static void Print(string s = null)
+        {
+            try
+            {
+                if (s == null) return;
+
+                Log.Add($"{nameof(tPlainModLoaderInjector)}:{s}");
+                Console.WriteLine(s);
+            }
+            catch { }
         }
     }
 }

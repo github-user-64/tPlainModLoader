@@ -57,6 +57,10 @@
       <Name>tContentPatch</Name>
       <Private>True</Private>
     </ProjectReference>
+    <ProjectReference Include="..\tPlainModLoaderInjector\tPlainModLoaderInjector.csproj">
+      <Project>{f00447e9-ba2a-41fb-ae78-933bfed21611}</Project>
+      <Name>tPlainModLoaderInjector</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AttachDebugger.cs" />

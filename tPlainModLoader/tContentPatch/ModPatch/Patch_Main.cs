@@ -26,9 +26,9 @@ namespace tContentPatch.ModPatch
         [HarmonyPrefix]
         public static void UpdatePrefix(GameTime gameTime)
         {
-            if (ContentPatch.IsDeBug && Debugger.IsAttached != true)
+            if (ContentPatch.IsDebug && Debugger.IsAttached != true)
             {
-                Log.Add("调试器未连接, 执行退出");
+                Log.Add($"{nameof(Patch_Main)}:调试器未连接, 执行退出");
                 Environment.Exit(0);
             }
 

@@ -32,24 +32,24 @@ namespace tPlainModLoaderInjector
                 if (Args != null)
                 {
                     if (Args.TryGetValue("ProgramPath", out object ProgramPath)) Program.ProgramPath = ProgramPath as string;
-                    if (Args.ContainsKey("DeBug")) Program.IsDeBug = true;
+                    if (Args.ContainsKey("Debug")) Program.IsDebug = true;
                 }
             }
             catch { }
-            
+
             if (Log.File == null)
             {
                 Log.SetPath(Path.Combine(Program.ProgramPath, InfoList.Files.Log));
                 Log.Clear();
 
                 DateTime time = DateTime.Now;
-                Log.Add($"{nameof(Program)}:{time.Year}.{time.Month}.{time.Day}");
+                Program.Print($"初始化:{time.Year}.{time.Month}.{time.Day}");
             }
 
             try
             {
-                Log.Add($"{nameof(InjectorGame)}:已附加到程序");
-                Log.Add($"{nameof(InjectorGame)}:日志位置:[{Log.File}]");
+                Program.Print($"已附加到程序");
+                Program.Print($"日志位置:[{Log.File}]");
 
                 if (ContentPatch.Initialized) return GetMsgCommandPort(-3);//如果已注入
 
@@ -62,21 +62,21 @@ namespace tPlainModLoaderInjector
 
                 try
                 {
-                    Log.Add($"{nameof(InjectorGame)}:初始化内容补丁");
-                    cp.Initialize(Program.IsDeBug);
-                    Log.Add($"{nameof(InjectorGame)}:初始化内容补丁成功");
+                    Program.Print($"初始化内容补丁");
+                    cp.Initialize(Program.IsDebug);
+                    Program.Print($"初始化内容补丁成功");
 
                     return GetMsgCommandPort(-3);
                 }
                 catch (Exception ex)
                 {
-                    Log.Add($"{nameof(InjectorGame)}:初始化内容补丁失败:{ex}");
+                    Program.Print($"初始化内容补丁失败:{ex}");
                     return -2;
                 }
             }
             catch (Exception ex)
             {
-                Log.Add($"{nameof(InjectorGame)}:未知异常:{ex}");
+                Program.Print($"未知异常:{ex}");
                 return -1;
             }
         }
