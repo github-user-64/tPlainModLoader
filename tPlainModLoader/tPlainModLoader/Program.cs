@@ -8,8 +8,7 @@ namespace tPlainModLoader
 {
     internal partial class Program
     {
-        private static ConfigHelp<LauncherConfig> launchConfig = null;
-        public static string LauncherFilePath => launchConfig?.config?.LauncherFilePath;
+        private static LauncherConfig LaunchConfig = null;
 
         private static string ProgramPath = null;
 
@@ -53,7 +52,7 @@ namespace tPlainModLoader
             {
                 Print("启动");
 
-                LaunchGame.Run(Path.Combine(ProgramPath, "tPlainModLoaderInjector.exe"), LauncherFilePath);
+                LaunchGame.Run(Path.Combine(ProgramPath, "tPlainModLoaderInjector.exe"), LaunchConfig.LauncherFilePath);
 
                 Console.WriteLine("启动完成自动关闭");
                 return;
@@ -69,8 +68,23 @@ namespace tPlainModLoader
 
         private static void Initialize_Config()
         {
-            launchConfig = new ConfigHelp<LauncherConfig>(Path.Combine(ProgramPath, "launchConfig.json"));
-            launchConfig.UpdateConfig(() => new LauncherConfig());
+            string path = Path.Combine(ProgramPath ?? string.Empty, "launchConfig.json");
+
+            try
+            {
+                LaunchConfig = MyJson1.Get2<LauncherConfig>(path);
+
+                return;
+            }
+            catch { }
+
+            LaunchConfig = new LauncherConfig();
+
+            try
+            {
+                MyJson1.Save(LaunchConfig, path);
+            }
+            catch { }
         }
 
         public static void Print(string s = null)

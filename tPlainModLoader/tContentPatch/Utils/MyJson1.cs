@@ -62,6 +62,23 @@ namespace tContentPatch.Utils
         #endregion
 
         /// <summary>
+        /// 保存数据
+        /// </summary>
+        /// <param name="val">要保存的对象</param>
+        /// <param name="filePath">文件路径</param>
+        /// <param name="indented">缩进</param>
+        /// <param name="settings"></param>
+        /// <exception cref="Exception"></exception>
+        public static void Save(object val, string filePath, bool indented = false, JsonSerializerSettings settings = null)
+        {
+            string directory = Path.GetDirectoryName(filePath);
+
+            if (Directory.Exists(directory) != true) throw new DirectoryNotFoundException($"目录不存在:{directory}");
+
+            File.WriteAllText(filePath, ObjectToString(val, indented, settings), Encoding.UTF8);
+        }
+
+        /// <summary>
         /// 获取数据
         /// </summary>
         /// <typeparam name="T">将数据转为该类型的对象</typeparam>
@@ -71,7 +88,7 @@ namespace tContentPatch.Utils
         /// <exception cref="Exception"></exception>
         public static T Get2<T>(string filePath, JsonSerializerSettings settings = null)
         {
-            if (!File.Exists(filePath)) throw new Exception($"文件不存在:{filePath}");
+            if (File.Exists(filePath) != true) throw new FileNotFoundException($"文件不存在:{filePath}");
 
             return StringToObject<T>(File.ReadAllText(filePath, Encoding.UTF8), settings);
         }
@@ -86,26 +103,9 @@ namespace tContentPatch.Utils
         /// <exception cref="Exception"></exception>
         public static object Get2(string filePath, Type type, JsonSerializerSettings settings = null)
         {
-            if (!File.Exists(filePath)) throw new Exception($"文件不存在:{filePath}");
+            if (File.Exists(filePath) != true) throw new FileNotFoundException($"文件不存在:{filePath}");
 
             return StringToObject(File.ReadAllText(filePath, Encoding.UTF8), type, settings);
-        }
-
-        /// <summary>
-        /// 保存数据
-        /// </summary>
-        /// <param name="val">要保存的对象</param>
-        /// <param name="filePath">文件路径</param>
-        /// <param name="indented">缩进</param>
-        /// <param name="settings"></param>
-        /// <exception cref="Exception"></exception>
-        public static void Save(object val, string filePath, bool indented = false, JsonSerializerSettings settings = null)
-        {
-            string directory = Path.GetDirectoryName(filePath);
-
-            if (!Directory.Exists(directory)) throw new Exception($"目录不存在:{directory}");
-
-            File.WriteAllText(filePath, ObjectToString(val, indented, settings), Encoding.UTF8);
         }
     }
 }

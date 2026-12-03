@@ -9,8 +9,9 @@ namespace tPlainModLoaderInjector
 {
     public static class Program
     {
-        public static string[] InjectorProgramName => launchConfig?.config?.InjectorProgramName;
-        private static ConfigHelp<LauncherConfig> launchConfig = null;
+        private static LauncherConfig LaunchConfig = null;
+        private static string[] InjectorProgramName => LaunchConfig?.InjectorProgramName;
+
         public static string InjectDllFilePath = null;
 
         public static ProgramArg Arg = null;
@@ -138,8 +139,25 @@ namespace tPlainModLoaderInjector
 
         private static void Initialize_Config()
         {
-            launchConfig = new ConfigHelp<LauncherConfig>(Path.Combine(Arg.ProgramPath, "launchConfig.json"));
-            launchConfig.UpdateConfig(() => new LauncherConfig());
+            string path = Path.Combine(Arg.ProgramPath ?? string.Empty, "launchConfig.json");
+
+            try
+            {
+                LaunchConfig = MyJson1.Get2<LauncherConfig>(path);
+
+                return;
+            }
+            catch { }
+
+            LaunchConfig = new LauncherConfig();
+
+            try
+            {
+                MyJson1.Save(LaunchConfig, path);
+            }
+            catch { }
+
+            //
 
             if (InjectorProgramName == null) throw new Exception("注入程序名列表为[null]");
             if (InjectorProgramName.Length < 1) throw new Exception($"注入程序名列表数量为[{InjectorProgramName.Length}]");

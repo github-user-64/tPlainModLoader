@@ -84,10 +84,13 @@ namespace tContentPatch.ModLoad
 
         private ModConfig LoadModConfig(string filePath)
         {
-            ConfigHelp<ModConfig> config = new ConfigHelp<ModConfig>(filePath);
-            config.UpdateConfig();
+            try
+            {
+                return MyJson1.Get2<ModConfig>(filePath);
+            }
+            catch { }
 
-            return config.config;
+            return null;
         }
 
         private void CheckLoadCancel()

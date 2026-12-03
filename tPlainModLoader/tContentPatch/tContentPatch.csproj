@@ -149,7 +149,6 @@
     <Compile Include="ModPatch\Patch_Player.cs" />
     <Compile Include="ModPatch\Patch_TileLightScanner.cs" />
     <Compile Include="ModPatch\Utils.cs" />
-    <Compile Include="Utils\ConfigHelp.cs" />
     <Compile Include="Content\Menus\ModLoadException\UIModLoadException.cs" />
     <Compile Include="Content\Menus\ModLoadException\ModLoadException.cs" />
     <Compile Include="Content\Menus\ModManager\ModManager.cs" />
