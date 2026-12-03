@@ -11,7 +11,7 @@ namespace tPlainModLoaderInjector
 {
     internal static class InjectorGame
     {
-        public static int Injector(int pid, string dll, Dictionary<string, object> args)
+        public static int Injector(int pid, string dll, Program.ProgramArg args)
         {
             if (File.Exists(dll) == false) throw new FileNotFoundException($"找不到注入用文件[{dll}]");
 
@@ -24,22 +24,19 @@ namespace tPlainModLoaderInjector
 
         private static int InjectorAction(string args)
         {
-            Dictionary<string, object> Args = null;
             try
             {
-                Args = MyJson1.StringToObj<Dictionary<string, object>>(args);
-
-                if (Args != null)
-                {
-                    if (Args.TryGetValue("ProgramPath", out object ProgramPath)) Program.ProgramPath = ProgramPath as string;
-                    if (Args.ContainsKey("Debug")) Program.IsDebug = true;
-                }
+                Program.Arg = MyJson1.StringToObj<Program.ProgramArg>(args);
             }
-            catch { }
+            catch
+            {
+                Program.Arg = new Program.ProgramArg();
+                Program.Arg.ProgramPath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+            }
 
             if (Log.File == null)
             {
-                Log.SetPath(Path.Combine(Program.ProgramPath, InfoList.Files.Log));
+                Log.SetPath(Path.Combine(Program.Arg.ProgramPath, InfoList.Files.Log));
                 Log.Clear();
 
                 DateTime time = DateTime.Now;
@@ -63,7 +60,7 @@ namespace tPlainModLoaderInjector
                 try
                 {
                     Program.Print($"初始化内容补丁");
-                    cp.Initialize(Program.IsDebug);
+                    cp.Initialize(Program.Arg.IsDebug);
                     Program.Print($"初始化内容补丁成功");
 
                     return GetMsgCommandPort(-3);
@@ -140,7 +137,7 @@ namespace tPlainModLoaderInjector
 
         private static void Initialize_AssemblyResolveEvent_AutoAdd()//从目录找匹配的dll
         {
-            string path = Program.ProgramPath;
+            string path = Program.Arg.ProgramPath;
 
             AppDomain.CurrentDomain.AssemblyResolve += (s, e) =>
             {

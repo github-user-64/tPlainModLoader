@@ -57,7 +57,7 @@ namespace tPlainModLoaderInjector
 
                 //
 
-                string s = Program.IsAutoSwitch ? string.Empty : Console.ReadLine();
+                string s = Program.Arg.IsAutoSwitch && ids.Count == 1 ? string.Empty : Console.ReadLine();
                 if (s == null) continue;
                 if (s == "u")
                 {

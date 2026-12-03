@@ -1,7 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Reflection;
 using System.Text;
 using tContentPatch;
@@ -13,35 +11,49 @@ namespace tPlainModLoaderInjector
     {
         public static string[] InjectorProgramName => launchConfig?.config?.InjectorProgramName;
         private static ConfigHelp<LauncherConfig> launchConfig = null;
-        public static string ProgramPath = null;
         public static string InjectDllFilePath = null;
 
-        public static bool IsAutoSwitch = false;
-        public static bool IsDebug = false;
+        public static ProgramArg Arg = null;
+        public class ProgramArg
+        {
+            public string ProgramPath = null;
+            public int InjectorId = -1;
+
+            public bool IsDebug = false;
+            public bool IsEndExit = false;
+            public bool IsNoInitLog = false;
+            public bool IsAutoSwitch = false;
+        }
 
         public static void Main(string[] args)
         {
             Console.InputEncoding = Encoding.UTF8;
             Console.OutputEncoding = Encoding.UTF8;
 
-            IsAutoSwitch = args?.FirstOrDefault(i => i == "AutoSwitch") == "AutoSwitch";
-            IsDebug = args?.FirstOrDefault(i => i == "Debug") == "Debug";
-            bool IsNoInitLog = args?.FirstOrDefault(i => i == "NoInitLog") == "NoInitLog";
-            bool IsEndExit = args?.FirstOrDefault(i => i == "EndExit") == "EndExit";
+            for (int i = 0; i < args?.Length; ++i)
+            {
+                try
+                {
+                    Arg = MyJson1.StringToObj<ProgramArg>(args[i]);
+                    if (Arg != null) break;
+                }
+                catch { }
+            }
+            if (Arg == null) Arg = new ProgramArg();
 
             try
             {
-                ProgramPath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-                if (Directory.Exists(ProgramPath) == false)
+                if (Arg.ProgramPath == null) Arg.ProgramPath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+                if (Directory.Exists(Arg.ProgramPath) != true)
                 {
-                    Console.WriteLine($"路径不存在:[{ProgramPath}]");
+                    Console.WriteLine($"路径不存在:[{Arg.ProgramPath}]");
                     Console.ReadKey(true);
                     return;
                 }
 
-                if (IsNoInitLog != true)
+                if (Arg.IsNoInitLog != true)
                 {
-                    Log.SetPath(Path.Combine(ProgramPath, InfoList.Files.Log));
+                    Log.SetPath(Path.Combine(Arg.ProgramPath, InfoList.Files.Log));
                     Log.Clear();
                 }
 
@@ -62,12 +74,15 @@ namespace tPlainModLoaderInjector
             }
 
             Console.Title = "tPlainModLoaderInjector";
-            int pid = -1;
+            int pid = Arg.InjectorId;
 
             try
             {
-                Print("选择目标程序pid");
-                pid = ProcessUtils.SwitchPID(InjectorProgramName);
+                if (pid < 0)
+                {
+                    Print("选择目标程序pid");
+                    pid = ProcessUtils.SwitchPID(InjectorProgramName);
+                }
             }
             catch (Exception ex)
             {
@@ -83,11 +98,7 @@ namespace tPlainModLoaderInjector
             {
                 Print($"尝试注入:{pid}");
 
-                Dictionary<string, object> injectorArg = new Dictionary<string, object>();
-                injectorArg.Add("ProgramPath", ProgramPath);
-                if (IsDebug) injectorArg.Add("Debug", null);
-
-                int state = InjectorGame.Injector(pid, InjectDllFilePath, injectorArg);
+                int state = InjectorGame.Injector(pid, InjectDllFilePath, Arg);
                 string stateString = null;
                 switch (state)
                 {
@@ -115,7 +126,11 @@ namespace tPlainModLoaderInjector
                 return;
             }
 
-            if (IsEndExit) return;
+            if (Arg.IsEndExit)
+            {
+                Console.WriteLine("注入结束自动关闭");
+                return;
+            }
 
             CommandTCP.Initialize(commandPort);
             CommandTCP.Run();
@@ -123,7 +138,7 @@ namespace tPlainModLoaderInjector
 
         private static void Initialize_Config()
         {
-            launchConfig = new ConfigHelp<LauncherConfig>(Path.Combine(ProgramPath, "launchConfig.json"));
+            launchConfig = new ConfigHelp<LauncherConfig>(Path.Combine(Arg.ProgramPath, "launchConfig.json"));
             launchConfig.UpdateConfig(() => new LauncherConfig());
 
             if (InjectorProgramName == null) throw new Exception("注入程序名列表为[null]");
@@ -142,7 +157,7 @@ namespace tPlainModLoaderInjector
 
         private static void Initialize_Inject()
         {
-            InjectDllFilePath = Path.Combine(ProgramPath, "tPlainModLoaderInjector.exe");
+            InjectDllFilePath = Path.Combine(Arg.ProgramPath, "tPlainModLoaderInjector.exe");
         }
 
         public static void Print(string s = null)

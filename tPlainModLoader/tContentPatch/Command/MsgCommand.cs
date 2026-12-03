@@ -44,7 +44,7 @@ namespace tContentPatch.Command
 
                 try
                 {
-                    Log.Add(s);
+                    Log.Add($"{nameof(tContentPatch)}:{s}");
                     Console.WriteLine(s);
                     tcps.Start(0);
                 }
@@ -52,7 +52,7 @@ namespace tContentPatch.Command
 
                 tcps = null;
                 s = "指令消息接收端关闭,现在无法收到指令";
-                Log.Add(s);
+                Log.Add($"{nameof(tContentPatch)}:{s}");
                 Console.WriteLine(s);
             });
         }

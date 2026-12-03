@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Threading;
@@ -34,7 +33,7 @@ namespace tPlainModLoader
             #endregion
 
             Program.Print($"启动注入程序[{injectorFilePath}]");
-            LauncInjector(injectorFilePath, isDebug);
+            LauncInjector(injectorFilePath, game, isDebug);
         }
 
         /// <exception cref="Exception"></exception>
@@ -50,15 +49,26 @@ namespace tPlainModLoader
         }
 
         /// <exception cref="Exception"></exception>
-        private static void LauncInjector(string injectorFilePath, bool isDebug)
+        private static void LauncInjector(string injectorFilePath, Process game, bool isDebug)
         {
-            List<string> args = new List<string>();
-            args.Add("NoInitLog");
-            args.Add("AutoSwitch");
-            args.Add("EndExit");
-            if (isDebug) args.Add("Debug");
+            try
+            {
+                tPlainModLoaderInjector.Program.ProgramArg arg = new tPlainModLoaderInjector.Program.ProgramArg();
+                arg.IsDebug = isDebug;
+                arg.IsNoInitLog = true;
+                arg.IsAutoSwitch = true;
+                arg.IsEndExit = true;
+                arg.InjectorId = game.Id;
 
-            tPlainModLoaderInjector.Program.Main(args.ToArray());
+                string s = tContentPatch.Utils.MyJson1.ObjToString(arg);
+                tPlainModLoaderInjector.Program.Main(new string[] { s });
+            }
+            catch (Exception ex)
+            {
+                Program.Print($"参数转字符串失败:{ex}");
+
+                tPlainModLoaderInjector.Program.Main(new string[0]);
+            }
         }
 
         /// <exception cref="Exception"></exception>
