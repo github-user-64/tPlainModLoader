@@ -4,12 +4,8 @@ namespace tPlainModLoaderInjector
 {
     internal static class Injector
     {
-        private static bool isStart = false;
-
         public static int InjectManaged(uint tID, string dllPath, Type type, Func<string, int> action, string args)
         {
-            if (isStart) return -3;
-
             string namespaceAclass = type.FullName;
             string method = action.Method.Name;
 
@@ -18,19 +14,7 @@ namespace tPlainModLoaderInjector
             /// 附加到其它线程上的函数需要返回int, 需要string参数
             /// 附加到其它线程上的函数会脱离当前线程到指定线程上运行
 
-            switch (returnV)
-            {
-                //case 1:
-                //    isStart = true;
-                //    return 1;
-                //case 2: return 2;
-                case -1: return -1;
-                case -2: return -2;
-                case -3:
-                    isStart = true;
-                    return -3;
-                default: return returnV;
-            }
+            return returnV;
         }
     }
 }

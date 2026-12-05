@@ -55,6 +55,8 @@
     <Compile Include="ProcessUtils.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="InjectorGame.cs" />
+    <Compile Include="ProgramCommand.cs" />
+    <Compile Include="ProgramInjector.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

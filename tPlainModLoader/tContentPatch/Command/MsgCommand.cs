@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 using System.IO;
+using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -10,16 +11,8 @@ using tContentPatch.Utils.TCPUtils;
 namespace tContentPatch.Command
 {
     /// <summary/>
-    public class MsgCommand
+    public static class MsgCommand
     {
-        /// <summary>
-        /// 窗口标题是这个的才能连接
-        /// </summary>
-        public const string JoinWindowTile = "tPlainModLoader.MsgCommand";
-        /// <summary>
-        /// 接收端端口
-        /// </summary>
-        public static int Prot => tcps?.ListenerPort ?? -1;
         private static TCPS tcps = null;
 
         internal static void Initialize()
@@ -27,9 +20,9 @@ namespace tContentPatch.Command
             tcps = new TCPS(5);
             tcps.OnCanJoin += (ip, port) =>
             {
-                Console.WriteLine($"收到指令连接[{ip}:{port}]");
                 bool ok = CanJoin(ip, port);
-                Console.WriteLine($"{(ok ? null : "不")}允许连接");
+                Print($"收到指令连接[{ip}:{port}]:{(ok ? null : "不")}允许连接");
+
                 return ok;
             };
             tcps.OnGotClient += s =>
@@ -37,24 +30,37 @@ namespace tContentPatch.Command
                 if (s == null) return;
                 ContentPatch.RunCommand(s);
             };
+            tcps.OnResetClient += (o, n) =>
+            {
+                if (o != null) Print($"指令连接重置[{(IPEndPoint)o.Client.RemoteEndPoint}]");
+            };
 
             _ = Task.Run(() =>
             {
-                string s = "启动指令接收";
-
                 try
                 {
-                    Log.Add($"{nameof(tContentPatch)}:{s}");
-                    Console.WriteLine(s);
+                    Print("启动指令接收");
                     tcps.Start(0);
                 }
                 catch { }
 
                 tcps = null;
-                s = "指令消息接收端关闭,现在无法收到指令";
-                Log.Add($"{nameof(tContentPatch)}:{s}");
-                Console.WriteLine(s);
+                Print("指令消息接收端关闭,现在无法收到指令");
             });
+        }
+
+        public static Exception StartCommandClient(string startFilePath)
+        {
+            try
+            {
+                Process p = Process.Start(startFilePath, "");
+
+                return null;
+            }
+            catch (Exception ex)
+            {
+                return ex;
+            }
         }
 
         private static bool CanJoin(string ip, int port)
@@ -62,13 +68,14 @@ namespace tContentPatch.Command
             try
             {
                 if (ip != "127.0.0.1") return false;
-                Process pr = UsePortWithProcess(port);
-                if (pr == null) return false;
-                if (pr.MainWindowTitle != JoinWindowTile)
-                {
-                    Console.WriteLine($"窗口名不匹配:{pr.MainWindowTitle}");
-                    return false;
-                }
+                Process p = UsePortWithProcess(port);
+                if (p == null) return false;
+
+                //if (p.MainWindowTitle != JoinWindowTile)
+                //{
+                //    Console.WriteLine($"窗口名不匹配:{p.MainWindowTitle}");
+                //    return false;
+                //}
 
                 return true;
             }
@@ -85,6 +92,21 @@ namespace tContentPatch.Command
             if (msg == null) return;
 
             tcps?.SendToClient(msg);
+        }
+
+        private static void Print(string s = null)
+        {
+            try
+            {
+                if (s == null) return;
+
+                string ss = $"{nameof(MsgCommand)}:{s}";
+
+                Debug.WriteLine(ss);
+                Log.Add(ss);
+                Console.WriteLine(s);
+            }
+            catch { }
         }
 
         #region

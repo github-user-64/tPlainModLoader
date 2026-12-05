@@ -24,33 +24,34 @@ namespace tPlainModLoaderInjector
 
         private static int InjectorAction(string args)
         {
+            Program.ProgramArg arg = null;
             try
             {
-                Program.Arg = MyJson1.StringToObj<Program.ProgramArg>(args);
+                arg = MyJson1.StringToObj<Program.ProgramArg>(args);
             }
             catch
             {
-                Program.Arg = new Program.ProgramArg();
-                Program.Arg.ProgramPath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+                arg = new Program.ProgramArg();
+                arg.ProgramPath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
             }
 
             if (Log.File == null)
             {
-                Log.SetPath(Path.Combine(Program.Arg.ProgramPath, InfoList.Files.Log));
+                Log.SetPath(Path.Combine(arg.ProgramPath, InfoList.Files.Log));
                 Log.Clear();
 
                 DateTime time = DateTime.Now;
-                Program.Print($"初始化:{time.Year}.{time.Month}.{time.Day}");
+                ProgramInjector.Print($"初始化:{time.Year}.{time.Month}.{time.Day}");
             }
 
             try
             {
-                Program.Print($"已附加到程序");
-                Program.Print($"日志位置:[{Log.File}]");
+                ProgramInjector.Print($"已附加到程序");
+                ProgramInjector.Print($"日志位置:[{Log.File}]");
 
-                if (ContentPatch.Initialized) return GetMsgCommandPort(-3);//如果已注入
+                if (ContentPatch.Initialized) return -2;//如果已注入
 
-                Initialize_AssemblyResolveEvent();
+                Initialize_AssemblyResolveEvent(arg);
 
                 Type type = typeof(ContentPatch);
                 ContentPatch cp = (ContentPatch)Activator.CreateInstance(type, true);
@@ -59,34 +60,29 @@ namespace tPlainModLoaderInjector
 
                 try
                 {
-                    Program.Print($"初始化内容补丁");
-                    cp.Initialize(Program.Arg.IsDebug);
-                    Program.Print($"初始化内容补丁成功");
+                    ProgramInjector.Print($"初始化内容补丁");
+                    cp.Initialize(arg.IsDebug);
+                    ProgramInjector.Print($"初始化内容补丁成功");
 
-                    return GetMsgCommandPort(-3);
+                    return 0;
                 }
                 catch (Exception ex)
                 {
-                    Program.Print($"初始化内容补丁失败:{ex}");
-                    return -2;
+                    ProgramInjector.Print($"初始化内容补丁失败:{ex}");
+                    return -3;
                 }
             }
             catch (Exception ex)
             {
-                Program.Print($"未知异常:{ex}");
+                ProgramInjector.Print($"未知异常:{ex}");
                 return -1;
             }
         }
 
-        private static int GetMsgCommandPort(int def)
-        {
-            return tContentPatch.Command.MsgCommand.Prot > 1 ? tContentPatch.Command.MsgCommand.Prot : def;
-        }
-
-        public static void Initialize_AssemblyResolveEvent()
+        public static void Initialize_AssemblyResolveEvent(Program.ProgramArg arg)
         {
             Initialize_AssemblyResolveEvent_Repeat();
-            Initialize_AssemblyResolveEvent_AutoAdd();
+            Initialize_AssemblyResolveEvent_AutoAdd(arg);
             Initialize_AssemblyResolveEvent_RepeatName();
         }
 
@@ -135,9 +131,9 @@ namespace tPlainModLoaderInjector
             }
         }
 
-        private static void Initialize_AssemblyResolveEvent_AutoAdd()//从目录找匹配的dll
+        private static void Initialize_AssemblyResolveEvent_AutoAdd(Program.ProgramArg arg)//从目录找匹配的dll
         {
-            string path = Program.Arg.ProgramPath;
+            string path = arg.ProgramPath;
 
             AppDomain.CurrentDomain.AssemblyResolve += (s, e) =>
             {

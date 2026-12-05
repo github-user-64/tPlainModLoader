@@ -68,12 +68,12 @@ namespace tContentPatch.Command
         {
             try
             {
-                List<ModLoad.ModObject> mos = ContentPatch.GetModObjects();
+                List<ModObject> mos = ContentPatch.GetModObjects();
                 if (mos == null) return null;
 
                 List<CommandObject> cos_mod = new List<CommandObject>();
 
-                foreach (ModLoad.ModObject mo in mos)
+                foreach (ModObject mo in mos)
                 {
                     for (int i = 0; i < mo?.inheritance_mod?.Count; ++i)
                     {

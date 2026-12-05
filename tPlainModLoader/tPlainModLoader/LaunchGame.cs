@@ -56,8 +56,8 @@ namespace tPlainModLoader
                 tPlainModLoaderInjector.Program.ProgramArg arg = new tPlainModLoaderInjector.Program.ProgramArg();
                 arg.IsDebug = isDebug;
                 arg.IsNoInitLog = true;
-                arg.IsAutoSwitch = true;
-                arg.IsEndExit = true;
+
+                arg.IsInjector = true;
                 arg.InjectorId = game.Id;
 
                 string s = tContentPatch.Utils.MyJson1.ObjToString(arg);

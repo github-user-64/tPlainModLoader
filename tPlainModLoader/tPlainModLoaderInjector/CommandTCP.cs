@@ -14,7 +14,7 @@ namespace tPlainModLoaderInjector
 
         public static void Initialize(int port)
         {
-            Console.Title = tContentPatch.Command.MsgCommand.JoinWindowTile;
+            //Console.Title = tContentPatch.Command.MsgCommand.JoinWindowTile;
 
             tcpc = new TCPC();
             tcpc.OnGot += s =>

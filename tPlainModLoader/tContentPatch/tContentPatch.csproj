@@ -50,7 +50,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Command\MsgCommand.cs" />
-    <Compile Include="Command\Pipe.cs" />
     <Compile Include="Command\ProgramCommand.cs" />
     <Compile Include="Command\Utils.cs" />
     <Compile Include="ContentPatch_Initialize.cs" />

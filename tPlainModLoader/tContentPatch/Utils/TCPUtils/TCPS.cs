@@ -17,7 +17,12 @@ namespace tContentPatch.Utils.TCPUtils
         public class RemoteClient
         {
             /// <summary/>
+            public delegate void OnResetEvent(TcpClient oldTcp = null, TcpClient newTcp = null);
+
+            /// <summary/>
             public Action<string> OnGot = null;
+            /// <summary/>
+            public OnResetEvent OnReset = null;
             /// <summary/>
             public TcpClient Client { get; protected set; } = null;
             /// <summary/>
@@ -33,6 +38,12 @@ namespace tContentPatch.Utils.TCPUtils
             {
                 try
                 {
+                    try
+                    {
+                        OnReset?.Invoke(Client, c);
+                    }
+                    catch { }
+
                     task?.Dispose();
                     writer = null;
                     Client?.Close();
@@ -85,6 +96,8 @@ namespace tContentPatch.Utils.TCPUtils
         /// <summary/>
         public Action<string> OnGotClient = null;
         /// <summary/>
+        public RemoteClient.OnResetEvent OnResetClient = null;
+        /// <summary/>
         public Func<string, int, bool> OnCanJoin = null;
         /// <summary/>
         public TcpListener listener { get; protected set; } = null;
@@ -101,6 +114,7 @@ namespace tContentPatch.Utils.TCPUtils
             {
                 Clients[i] = new RemoteClient();
                 Clients[i].OnGot += s => OnGotClient?.Invoke(s);
+                Clients[i].OnReset += (o, n) => OnResetClient?.Invoke(o, n);
             }
         }
 
