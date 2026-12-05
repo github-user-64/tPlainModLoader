@@ -1,7 +1,5 @@
 ﻿using System;
 using System.IO;
-using System.Reflection;
-using tContentPatch;
 using tContentPatch.Utils;
 
 namespace tPlainModLoaderInjector
@@ -25,31 +23,17 @@ namespace tPlainModLoaderInjector
 
             try
             {
-                if (Arg.ProgramPath == null) Arg.ProgramPath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-                if (Directory.Exists(Arg.ProgramPath) != true)
-                {
-                    Console.WriteLine($"路径不存在:[{Arg.ProgramPath}]");
-                    Console.ReadKey(true);
-                    return;
-                }
-
-                if (Arg.IsNoInitLog != true)
-                {
-                    Log.SetPath(Path.Combine(Arg.ProgramPath, InfoList.Files.Log));
-                    Log.Clear();
-                }
-
                 DateTime time = DateTime.Now;
-                Print($"初始化:{time.Year}.{time.Month}.{time.Day}");
+                Program.Print($"初始化:{time.Year}.{time.Month}.{time.Day}");
 
                 Initialize_Config();
                 Initialize_Inject();
 
-                Print("初始化完成");
+                Program.Print("初始化完成");
             }
             catch (Exception ex)
             {
-                Print($"初始化失败:{ex}");
+                Program.Print($"初始化失败:{ex}");
 
                 Console.ReadKey(true);
                 return;
@@ -62,13 +46,13 @@ namespace tPlainModLoaderInjector
             {
                 if (pid < 0)
                 {
-                    Print("选择目标程序pid");
+                    Program.Print("选择目标程序pid");
                     pid = ProcessUtils.SwitchPID(InjectorProgramName);
                 }
             }
             catch (Exception ex)
             {
-                Print($"选择失败:{ex}");
+                Program.Print($"选择失败:{ex}");
 
                 Console.ReadKey(true);
                 return;
@@ -76,7 +60,7 @@ namespace tPlainModLoaderInjector
 
             try
             {
-                Print($"尝试注入:{pid}");
+                Program.Print($"尝试注入:{pid}");
 
                 int state = InjectorGame.Injector(pid, InjectDllFilePath, Arg);
                 string stateString = null;
@@ -89,11 +73,11 @@ namespace tPlainModLoaderInjector
                     default: stateString = $"未知状态[{state}]"; break;
                 }
 
-                Print(stateString);
+                Program.Print(stateString);
             }
             catch (Exception ex)
             {
-                Print($"注入失败:{ex}");
+                Program.Print($"注入失败:{ex}");
 
                 Console.ReadKey(true);
                 return;
@@ -133,24 +117,12 @@ namespace tPlainModLoaderInjector
             }
             s = $"注入程序名列表:{s}";
 
-            Print(s);
+            Program.Print(s);
         }
 
         private static void Initialize_Inject()
         {
             InjectDllFilePath = Path.Combine(Arg.ProgramPath, "tPlainModLoaderInjector.exe");
-        }
-
-        public static void Print(string s = null)
-        {
-            try
-            {
-                if (s == null) return;
-
-                Log.Add($"{nameof(tPlainModLoaderInjector)}:{s}");
-                Console.WriteLine(s);
-            }
-            catch { }
         }
     }
 }

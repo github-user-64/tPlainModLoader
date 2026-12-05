@@ -3,7 +3,9 @@ using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Reflection;
+using tContentPatch.Content;
 using tContentPatch.Utils;
 using Terraria;
 using Terraria.GameInput;
@@ -30,6 +32,15 @@ namespace tContentPatch.ModPatch
             {
                 Log.Add($"{nameof(Patch_Main)}:调试器未连接, 执行退出");
                 Environment.Exit(0);
+            }
+
+            if (InputUtils.IsClick(Microsoft.Xna.Framework.Input.Keys.NumPad0))
+            {
+                string path = Path.GetDirectoryName(typeof(ContentPatch).Assembly.Location);
+                path = Path.Combine(path, "tPlainModLoaderInjector.exe");
+
+                Exception ex = Command.MsgCommand.StartCommandClient(path);
+                if (ex != null) Debug.WriteLine($"启动指令客户端失败:{ex}");
             }
 
             try

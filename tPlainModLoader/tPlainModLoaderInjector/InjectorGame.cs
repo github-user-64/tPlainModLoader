@@ -41,13 +41,13 @@ namespace tPlainModLoaderInjector
                 Log.Clear();
 
                 DateTime time = DateTime.Now;
-                ProgramInjector.Print($"初始化:{time.Year}.{time.Month}.{time.Day}");
+                Program.Print($"初始化:{time.Year}.{time.Month}.{time.Day}");
             }
 
             try
             {
-                ProgramInjector.Print($"已附加到程序");
-                ProgramInjector.Print($"日志位置:[{Log.File}]");
+                Program.Print($"已附加到程序");
+                Program.Print($"日志位置:[{Log.File}]");
 
                 if (ContentPatch.Initialized) return -2;//如果已注入
 
@@ -60,21 +60,21 @@ namespace tPlainModLoaderInjector
 
                 try
                 {
-                    ProgramInjector.Print($"初始化内容补丁");
+                    Program.Print($"初始化内容补丁");
                     cp.Initialize(arg.IsDebug);
-                    ProgramInjector.Print($"初始化内容补丁成功");
+                    Program.Print($"初始化内容补丁成功");
 
                     return 0;
                 }
                 catch (Exception ex)
                 {
-                    ProgramInjector.Print($"初始化内容补丁失败:{ex}");
+                    Program.Print($"初始化内容补丁失败:{ex}");
                     return -3;
                 }
             }
             catch (Exception ex)
             {
-                ProgramInjector.Print($"未知异常:{ex}");
+                Program.Print($"未知异常:{ex}");
                 return -1;
             }
         }

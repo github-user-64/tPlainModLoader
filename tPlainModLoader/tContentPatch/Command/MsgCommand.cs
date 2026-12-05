@@ -13,7 +13,31 @@ namespace tContentPatch.Command
     /// <summary/>
     public static class MsgCommand
     {
+        /// <summary/>
+        public class StartCommandClientArg
+        {
+            /// <summary/>
+            public string ProgramPath = null;
+
+            /// <summary/>
+            public string IP = null;
+            /// <summary/>
+            public int Port = -1;
+        }
+
+        /// <summary/>
+        public class StartCommandClientArg_Injector : StartCommandClientArg
+        {
+            /// <summary/>
+            public bool IsEndExit = false;
+            /// <summary/>
+            public bool IsCommand = false;
+            /// <summary/>
+            public bool IsNoInitLog = false;
+        }
+
         private static TCPS tcps = null;
+        private static Process NowJoinProcess = null;
 
         internal static void Initialize()
         {
@@ -27,12 +51,11 @@ namespace tContentPatch.Command
             };
             tcps.OnGotClient += s =>
             {
-                if (s == null) return;
-                ContentPatch.RunCommand(s);
+                if (s != null) ContentPatch.RunCommand(s);
             };
             tcps.OnResetClient += (o, n) =>
             {
-                if (o != null) Print($"指令连接重置[{(IPEndPoint)o.Client.RemoteEndPoint}]");
+                if (o != null) Print($"指令连接重置[{o.Client.RemoteEndPoint}]");
             };
 
             _ = Task.Run(() =>
@@ -49,11 +72,31 @@ namespace tContentPatch.Command
             });
         }
 
+        /// <summary>
+        /// 启动指令客户端
+        /// </summary>
         public static Exception StartCommandClient(string startFilePath)
         {
             try
             {
-                Process p = Process.Start(startFilePath, "");
+                if (tcps == null) throw new Exception("tcp服务端未初始化");
+
+                IPEndPoint ip = (IPEndPoint)tcps.Listener.LocalEndpoint;
+
+                StartCommandClientArg_Injector arg = new StartCommandClientArg_Injector();
+                arg.IsEndExit = true;
+                arg.IsNoInitLog = true;
+                arg.ProgramPath = Path.GetDirectoryName(typeof(ContentPatch).Assembly.Location);
+
+                arg.IsCommand = true;
+                arg.IP = "127.0.0.1";
+                arg.Port = ip.Port;
+
+                string args = MyJson1.ObjToString(arg) ?? string.Empty;
+                args = args.Replace("\"", "\\\"");
+                args = $"\"{args}\"";
+
+                NowJoinProcess = Process.Start(startFilePath, args);
 
                 return null;
             }
@@ -67,15 +110,14 @@ namespace tContentPatch.Command
         {
             try
             {
+                if (NowJoinProcess == null || NowJoinProcess.HasExited) return false;
+
                 if (ip != "127.0.0.1") return false;
                 Process p = UsePortWithProcess(port);
                 if (p == null) return false;
 
-                //if (p.MainWindowTitle != JoinWindowTile)
-                //{
-                //    Console.WriteLine($"窗口名不匹配:{p.MainWindowTitle}");
-                //    return false;
-                //}
+                if (p.Id != NowJoinProcess.Id) return false;
+                NowJoinProcess = null;
 
                 return true;
             }

@@ -55,7 +55,9 @@ namespace tPlainModLoader
             {
                 tPlainModLoaderInjector.Program.ProgramArg arg = new tPlainModLoaderInjector.Program.ProgramArg();
                 arg.IsDebug = isDebug;
+                arg.IsEndExit = true;
                 arg.IsNoInitLog = true;
+                arg.ProgramPath = Path.GetDirectoryName(injectorFilePath);
 
                 arg.IsInjector = true;
                 arg.InjectorId = game.Id;

@@ -100,9 +100,7 @@ namespace tContentPatch.Utils.TCPUtils
         /// <summary/>
         public Func<string, int, bool> OnCanJoin = null;
         /// <summary/>
-        public TcpListener listener { get; protected set; } = null;
-        /// <summary/>
-        public int ListenerPort { get; protected set; } = -1;
+        public TcpListener Listener { get; protected set; } = null;
         /// <summary/>
         public RemoteClient[] Clients { get; private set; } = null;
 
@@ -121,22 +119,18 @@ namespace tContentPatch.Utils.TCPUtils
         /// <exception cref="SocketException"/>
         public void Start(int port = 0)
         {
-            ListenerPort = -1;
-            listener?.Stop();
+            Listener?.Stop();
 
             try
             {
-                listener = new TcpListener(IPAddress.Any, port);
-                listener.Start();
+                Listener = new TcpListener(IPAddress.Any, port);
+                Listener.Start();
 
-                ListenerPort = ((IPEndPoint)listener.LocalEndpoint).Port;
-
-                StartListener(listener);
+                StartListener(Listener);
             }
             catch (Exception ex)
             {
-                ListenerPort = -1;
-                listener?.Stop();
+                Listener?.Stop();
                 throw ex;
             }
         }
@@ -146,8 +140,8 @@ namespace tContentPatch.Utils.TCPUtils
         /// </summary>
         public bool AddConnectedClient(TcpClient client)
         {
-            if (listener == null) return false;
-            if (listener.Server.Connected) return false;
+            if (Listener == null) return false;
+            if (Listener.Server.Connected) return false;
             if (client == null) return false;
             if (client.Connected == false) return false;
 
@@ -164,7 +158,7 @@ namespace tContentPatch.Utils.TCPUtils
 
         private void StartListener(TcpListener listener)
         {
-            while (listener == this.listener)
+            while (listener == this.Listener)
             {
                 TcpClient client = null;
 

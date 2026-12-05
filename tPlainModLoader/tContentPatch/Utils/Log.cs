@@ -19,15 +19,15 @@ namespace tContentPatch.Utils
 
             lock (_lock)
             {
-                if (addTime)
-                {
-                    DateTime time = DateTime.Now;
-
-                    s = $"[{time.Hour}:{time.Minute}:{time.Millisecond}]:{s}\n";
-                }
-
                 try
                 {
+                    if (addTime)
+                    {
+                        DateTime time = DateTime.Now;
+
+                        s = $"[{time.Hour}:{time.Minute}:{time.Millisecond}]:{s}\n";
+                    }
+
                     System.IO.File.AppendAllText(File, s, Encoding.UTF8);
                 }
                 catch { }
