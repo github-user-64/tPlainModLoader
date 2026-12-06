@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using System;
+using System.Collections.Generic;
 using Terraria.UI;
 
 namespace tContentPatch.Content.UI
@@ -15,6 +16,11 @@ namespace tContentPatch.Content.UI
         /// 自动更新ui的高
         /// </summary>
         public bool IsAutoUpdateSize = false;
+
+        /// <summary/>
+        public List<UIElement> GetElements => Elements;
+        /// <summary/>
+        public int Count => Elements.Count;
 
         /// <inheritdoc/>
         public override void Recalculate()

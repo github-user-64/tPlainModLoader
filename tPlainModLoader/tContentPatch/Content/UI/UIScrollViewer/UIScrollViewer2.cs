@@ -37,6 +37,12 @@ namespace tContentPatch.Content.UI
         }
 
         /// <summary/>
+        public void DelChild(UIElement uie)
+        {
+            UIStackPanel.GetElements.Remove(uie);
+        }
+
+        /// <summary/>
         public void ClearChild()
         {
             UIStackPanel.RemoveAllChildren();

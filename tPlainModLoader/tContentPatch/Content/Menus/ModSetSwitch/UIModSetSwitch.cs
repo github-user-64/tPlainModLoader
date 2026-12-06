@@ -35,13 +35,13 @@ namespace tContentPatch.Content.Menus.ModSetSwitch
             UIPanel.Append(ui_modSet);
             initModSet = ui_modSet.InitializeList;
 
-            UIButton1 ui_back = new UIButton1("返回", 0.8f, true);
-            ui_back.PaddingLeft = 50f;
-            ui_back.PaddingRight = 50f;
+            UIButton1 ui_back = new UIButton1("返回");
             ui_back.OnLeftClick += (e, s) => Back(BackUI);
-            AddBtn(ui_back);
-            ui_back.Width.Set(0f, 0f);
-            ui_back.HAlign = 0.5f;
+            AddBtn(ui_back, 2);
+
+            UIButton1 ui_open = new UIButton1("指令窗口");
+            ui_open.OnLeftClick += (e, s) => CommandWindow.UICommandWindow.OpenMenu(this);
+            AddBtn(ui_open, 2);
         }
 
         public void InitializeModList(UIState backUI, List<ModObject> mos, ModObject open = null)

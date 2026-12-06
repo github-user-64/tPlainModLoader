@@ -37,6 +37,12 @@ namespace tContentPatch.Content.UI
         }
 
         /// <summary/>
+        public void DelChild(UIElement uie)
+        {
+            UIWrapPanel.GetElements.Remove(uie);
+        }
+
+        /// <summary/>
         public void ClearChild()
         {
             UIWrapPanel.RemoveAllChildren();

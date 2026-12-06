@@ -89,6 +89,7 @@ namespace tContentPatch
             {
                 Console.WriteLine(s);
                 MsgCommand.SendMsg(s);
+                Content.Menus.CommandWindow.UICommandWindow.AddText(s);
             }
             catch { }
         }

@@ -3,12 +3,13 @@ using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.IO;
 using System.Reflection;
 using tContentPatch.Content;
 using tContentPatch.Utils;
 using Terraria;
+using Terraria.Audio;
 using Terraria.GameInput;
+using Terraria.ID;
 using Terraria.UI;
 
 namespace tContentPatch.ModPatch
@@ -34,13 +35,11 @@ namespace tContentPatch.ModPatch
                 Environment.Exit(0);
             }
 
-            if (InputUtils.IsClick(Microsoft.Xna.Framework.Input.Keys.NumPad0))
+            if (InputUtils.IsClick(Microsoft.Xna.Framework.Input.Keys.OemQuestion) && InputUtils.KeyDown.Count == 1)
             {
-                string path = Path.GetDirectoryName(typeof(ContentPatch).Assembly.Location);
-                path = Path.Combine(path, "tPlainModLoaderInjector.exe");
+                SoundEngine.PlaySound(SoundID.MenuTick);
 
-                Exception ex = Command.MsgCommand.StartCommandClient(path);
-                if (ex != null) Debug.WriteLine($"启动指令客户端失败:{ex}");
+                Content.Menus.CommandWindow.UICommandWindow.OpenMenu();
             }
 
             try

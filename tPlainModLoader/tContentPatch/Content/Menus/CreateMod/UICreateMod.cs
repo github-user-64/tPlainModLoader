@@ -15,7 +15,7 @@ namespace tContentPatch.Content.Menus.CreateMod
         protected readonly UIButton1 UIButton_Create = null;
         protected readonly UIText UITip = null;
 
-        public UICreateMod(UIState back = null) : base("创建模组", back: back)
+        public UICreateMod(UIState backUi = null) : base("创建模组", backUi: backUi)
         {
             NoGamepadSupport = true;//不支持游戏手柄, 取消按移动键鼠标会定位到ui上的功能
             MinWidth.Set(700f, 0f);

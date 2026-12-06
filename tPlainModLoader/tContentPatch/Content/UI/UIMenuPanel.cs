@@ -32,9 +32,9 @@ namespace tContentPatch.Content.UI
 
         /// <summary/>
         public UIMenuPanel(string title, float textScale = 0.8f, bool textLarge = true, float titleYOff = 10f,
-            UIState back = null)
+            UIState backUi = null)
         {
-            BackUI = back;
+            BackUI = backUi;
 
             UITitle = new UITextPanel<string>(title, textScale, textLarge);
             UITitle.Recalculate();
