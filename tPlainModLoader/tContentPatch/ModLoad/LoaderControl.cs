@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 using tContentPatch.Utils;
@@ -124,7 +125,10 @@ namespace tContentPatch.ModLoad
             {
                 if (s == null) return;
 
-                Log.Add($"{nameof(LoaderControl)}:{s}");
+                string ss = $"{nameof(LoaderControl)}:{s}";
+
+                Log.Add(ss);
+                Debug.WriteLine(ss);
                 ContentPatch.PrintTry(s);
             }
             catch { }

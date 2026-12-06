@@ -7,6 +7,9 @@ using Terraria;
 
 namespace tContentPatch.Content
 {
+    /// <summary>
+    /// 处理服务端控制台输入指令
+    /// </summary>
     [HarmonyPatch(typeof(Main), "ReadLineInput")]
     internal static class DedServConsoleCommand
     {
@@ -32,7 +35,7 @@ namespace tContentPatch.Content
         {
             if (text == null) return false;
 
-            List<CommandObject> cos = Command.ProgramCommand.GetCos();
+            List<CommandObject> cos = Command.ProgramCommand.GetCommands();
             if (cos == null) return false;
 
             foreach (CommandObject i in cos)
@@ -54,7 +57,7 @@ namespace tContentPatch.Content
         {
             try
             {
-                ContentPatch.RunCommand(text);
+                ContentPatch.CommandRun(text);
             }
             catch (Exception ex)
             {

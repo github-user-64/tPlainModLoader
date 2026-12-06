@@ -20,7 +20,7 @@ namespace tContentPatch.Utils.TCPUtils
             public delegate void OnResetEvent(TcpClient oldTcp = null, TcpClient newTcp = null);
 
             /// <summary/>
-            public Action<string> OnGot = null;
+            public Action<RemoteClient, string> OnGot = null;
             /// <summary/>
             public OnResetEvent OnReset = null;
             /// <summary/>
@@ -76,7 +76,7 @@ namespace tContentPatch.Utils.TCPUtils
                         while (true)
                         {
                             string msg = br.ReadString();
-                            OnGot?.Invoke(msg);
+                            OnGot?.Invoke(this, msg);
                         }
                     }
                     catch
@@ -94,11 +94,13 @@ namespace tContentPatch.Utils.TCPUtils
         }
 
         /// <summary/>
-        public Action<string> OnGotClient = null;
+        public Action<RemoteClient, string> OnGotClient = null;
         /// <summary/>
         public RemoteClient.OnResetEvent OnResetClient = null;
         /// <summary/>
         public Func<string, int, bool> OnCanJoin = null;
+        /// <summary/>
+        public Action OnListenerStart = null;
         /// <summary/>
         public TcpListener Listener { get; protected set; } = null;
         /// <summary/>
@@ -110,9 +112,10 @@ namespace tContentPatch.Utils.TCPUtils
             Clients = new RemoteClient[count];
             for (int i = 0; i < Clients.Length; ++i)
             {
-                Clients[i] = new RemoteClient();
-                Clients[i].OnGot += s => OnGotClient?.Invoke(s);
-                Clients[i].OnReset += (o, n) => OnResetClient?.Invoke(o, n);
+                RemoteClient client = new RemoteClient();
+                Clients[i] = client;
+                client.OnGot += (c, s) => OnGotClient?.Invoke(c, s);
+                client.OnReset += (o, n) => OnResetClient?.Invoke(o, n);
             }
         }
 
@@ -125,6 +128,8 @@ namespace tContentPatch.Utils.TCPUtils
             {
                 Listener = new TcpListener(IPAddress.Any, port);
                 Listener.Start();
+
+                OnListenerStart?.Invoke();
 
                 StartListener(Listener);
             }
@@ -187,6 +192,35 @@ namespace tContentPatch.Utils.TCPUtils
                     client?.Close();
                     System.Threading.Thread.Sleep(1);
                 }
+            }
+        }
+
+        /// <summary/>
+        public bool HasClient(RemoteClient client)
+        {
+            foreach (RemoteClient i in Clients)
+            {
+                if (i == client) return true;
+            }
+
+            return false;
+        }
+
+        /// <summary/>
+        public void SendToClient(string msg, RemoteClient client)
+        {
+            if (msg == null) return;
+
+            if (HasClient(client) != true) return;
+            if (client.Connected == false) return;
+
+            try
+            {
+                client.SendToClient(msg);
+            }
+            catch
+            {
+                client.Reset();
             }
         }
 

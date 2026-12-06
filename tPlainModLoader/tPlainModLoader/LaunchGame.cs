@@ -8,7 +8,7 @@ namespace tPlainModLoader
     internal static class LaunchGame
     {
         /// <exception cref="Exception"></exception>
-        public static void Run(string injectorFilePath, string gameFilePath = null)
+        public static Process Run(string injectorFilePath, string gameFilePath = null)
         {
             CheckPath(ref injectorFilePath, ref gameFilePath);
 
@@ -34,6 +34,8 @@ namespace tPlainModLoader
 
             Program.Print($"启动注入程序[{injectorFilePath}]");
             LauncInjector(injectorFilePath, game, isDebug);
+
+            return game;
         }
 
         /// <exception cref="Exception"></exception>
@@ -51,26 +53,17 @@ namespace tPlainModLoader
         /// <exception cref="Exception"></exception>
         private static void LauncInjector(string injectorFilePath, Process game, bool isDebug)
         {
-            try
-            {
-                tPlainModLoaderInjector.Program.ProgramArg arg = new tPlainModLoaderInjector.Program.ProgramArg();
-                arg.IsDebug = isDebug;
-                arg.IsEndExit = true;
-                arg.IsNoInitLog = true;
-                arg.ProgramPath = Path.GetDirectoryName(injectorFilePath);
+            tPlainModLoaderInjector.Program.ProgramArg arg = new tPlainModLoaderInjector.Program.ProgramArg();
+            arg.IsDebug = isDebug;
+            arg.IsEndExit = true;
+            arg.IsNoInitLog = true;
+            arg.ProgramPath = Path.GetDirectoryName(injectorFilePath);
 
-                arg.IsInjector = true;
-                arg.InjectorId = game.Id;
+            arg.IsInjector = true;
+            arg.InjectorId = game.Id;
 
-                string s = tContentPatch.Utils.MyJson1.ObjToString(arg);
-                tPlainModLoaderInjector.Program.Main(new string[] { s });
-            }
-            catch (Exception ex)
-            {
-                Program.Print($"参数转字符串失败:{ex}");
-
-                tPlainModLoaderInjector.Program.Main(new string[0]);
-            }
+            string s = tContentPatch.Utils.MyJson1.ObjToString(arg);
+            tPlainModLoaderInjector.Program.Main(new string[] { s });
         }
 
         /// <exception cref="Exception"></exception>

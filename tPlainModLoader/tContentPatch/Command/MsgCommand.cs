@@ -49,13 +49,25 @@ namespace tContentPatch.Command
 
                 return ok;
             };
-            tcps.OnGotClient += s =>
+            tcps.OnGotClient += (c, s) =>
             {
-                if (s != null) ContentPatch.RunCommand(s);
+                if (s != null) ContentPatch.CommandRun(s);
             };
             tcps.OnResetClient += (o, n) =>
             {
-                if (o != null) Print($"指令连接重置[{o.Client.RemoteEndPoint}]");
+                try
+                {
+                    if (o != null) Print($"指令连接重置[{o.Client.RemoteEndPoint}]");
+                }
+                catch { }
+            };
+            tcps.OnListenerStart += () =>
+            {
+                try
+                {
+                    Print($"指令接收端口:{((IPEndPoint)tcps.Listener.Server.LocalEndPoint).Port}");
+                }
+                catch { }
             };
 
             _ = Task.Run(() =>
@@ -75,7 +87,7 @@ namespace tContentPatch.Command
         /// <summary>
         /// 启动指令客户端
         /// </summary>
-        public static Exception StartCommandClient(string startFilePath)
+        public static Exception StartCommandClient(string startFilePath, string processArgs = null)
         {
             try
             {
@@ -95,6 +107,7 @@ namespace tContentPatch.Command
                 string args = MyJson1.ObjToString(arg) ?? string.Empty;
                 args = args.Replace("\"", "\\\"");
                 args = $"\"{args}\"";
+                if (processArgs != null) args = $"{args} {processArgs}";
 
                 NowJoinProcess = Process.Start(startFilePath, args);
 
@@ -144,8 +157,8 @@ namespace tContentPatch.Command
 
                 string ss = $"{nameof(MsgCommand)}:{s}";
 
-                Debug.WriteLine(ss);
                 Log.Add(ss);
+                Debug.WriteLine(ss);
                 Console.WriteLine(s);
             }
             catch { }

@@ -36,7 +36,7 @@ namespace tPlainModLoader
                 DateTime time = DateTime.Now;
                 Print($"初始化:{time.Year}.{time.Month}.{time.Day}");
 
-                Initialize_Config();
+                InitializeConfig();
 
                 Print("初始化完成");
             }
@@ -66,7 +66,7 @@ namespace tPlainModLoader
             }
         }
 
-        private static void Initialize_Config()
+        private static void InitializeConfig()
         {
             string path = Path.Combine(ProgramPath ?? string.Empty, "launchConfig.json");
 

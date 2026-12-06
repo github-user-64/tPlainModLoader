@@ -1,8 +1,6 @@
 ﻿using System;
-using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
-using tContentPatch.Utils;
 using tContentPatch.Utils.TCPUtils;
 
 namespace tPlainModLoaderInjector
@@ -12,12 +10,9 @@ namespace tPlainModLoaderInjector
         private static TCPC tcpc = null;
 
         /// <exception cref="Exception"></exception>
-        public static void Start(Program.ProgramArg arg)
+        public static void Start(Program.ProgramArg arg, Action onExit = null)
         {
             if (arg == null) throw new ArgumentNullException(nameof(arg));
-
-            //Console.InputEncoding = Encoding.Unicode;
-            //Console.OutputEncoding = Encoding.Unicode;
 
             tcpc = new TCPC();
             tcpc.OnGot += s =>
@@ -41,6 +36,8 @@ namespace tPlainModLoaderInjector
                 finally
                 {
                     tcpc = null;
+
+                    onExit?.Invoke();
                 }
             });
 
@@ -53,7 +50,7 @@ namespace tPlainModLoaderInjector
                     string s = Console.ReadLine();
                     if (s == null) continue;
 
-                    tcpc.SendToServer(s);
+                    tcpc?.SendToServer(s);
                 }
                 catch (Exception ex)
                 {

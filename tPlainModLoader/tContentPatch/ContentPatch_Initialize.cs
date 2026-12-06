@@ -18,6 +18,7 @@ namespace tContentPatch
         /// <summary>
         /// 在修补前启动的线程使用的方法还是修补前的, 最好在有线程启动前修补
         /// </summary>
+        /// <exception cref="Exception"></exception>
         public void Initialize(bool isDebug)
         {
             IsDebug = isDebug;
@@ -69,8 +70,7 @@ namespace tContentPatch
             //加载完成时
             LoaderControl.OnModLoad_Ok += () =>
             {
-                if (Main.dedServ) return;
-                GameUitl.BackMenu();
+                if (Main.dedServ != true) GameUitl.BackMenu();
             };
             //取消时
             LoaderControl.OnModLoad_Cancel += (e) => Content.Menus.ModLoadingMenu.ModLoadingMenu.OpenLoadMenu(e, LoaderControl.CancelLoad);
@@ -142,7 +142,7 @@ namespace tContentPatch
 
             if (Directory.Exists(ModDirectory) == false) throw new Exception($"目录不存在[{ModDirectory}]");
 
-            Log.Add($"{nameof(ContentPatch)}:模组目录:{ModDirectory}");
+            Log.Add($"{nameof(ContentPatch)}:模组目录[{ModDirectory}]");
         }
 
         private void Initialize_CMD()
@@ -162,7 +162,7 @@ namespace tContentPatch
                         System.Threading.Thread.Sleep(1);
                         string s = Console.ReadLine();//注入的没有控制台时这玩意会直接返回null
                         if (s == null) continue;
-                        RunCommand(s);
+                        CommandRun(s);
                     }
                     catch (Exception ex)
                     {

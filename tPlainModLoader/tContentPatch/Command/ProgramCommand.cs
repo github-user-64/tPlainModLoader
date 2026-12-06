@@ -8,12 +8,11 @@ namespace tContentPatch.Command
     internal class ProgramCommand
     {
         /// <summary>
-        /// 用已有的指令列表运行指令
+        /// 用已有的指令列表运行指令, 包括模组
         /// </summary>
-        /// <param name="command"></param>
         public static void Run(string command)
         {
-            List<CommandObject> cos = GetCos();
+            List<CommandObject> cos = GetCommands();
 
             string msg = Utils.CommandRun(command, cos);
             if (msg == null) return;
@@ -21,11 +20,14 @@ namespace tContentPatch.Command
             ContentPatch.PrintTry(msg);
         }
 
-        public static List<CommandObject> GetCos()
+        /// <summary>
+        /// 获取指令列表, 包括模组
+        /// </summary>
+        public static List<CommandObject> GetCommands()
         {
-            List<CommandObject> cos = GetCO();
+            List<CommandObject> cos = GetCommand();
 
-            List<CommandObject> cosMod = GetModCO();
+            List<CommandObject> cosMod = GetModCommand();
             if (cosMod != null) cos.AddRange(cosMod);
 
             cos.Add(Utils.GetCO_OutputCOList(cos));
@@ -33,7 +35,7 @@ namespace tContentPatch.Command
             return cos;
         }
 
-        private static List<CommandObject> GetCO()
+        private static List<CommandObject> GetCommand()
         {
             List<CommandObject> cos = new List<CommandObject>();
 
@@ -64,7 +66,7 @@ namespace tContentPatch.Command
             return cos;
         }
 
-        private static List<CommandObject> GetModCO()
+        private static List<CommandObject> GetModCommand()
         {
             try
             {

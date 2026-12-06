@@ -11,31 +11,14 @@ namespace tPlainModLoaderInjector
         public class ProgramArg : tContentPatch.Command.MsgCommand.StartCommandClientArg_Injector
         {
             public bool IsDebug = false;
-            
+
             public bool IsInjector = false;
             public int InjectorId = -1;
         }
 
         public static void Main(string[] args)
         {
-            //Console.InputEncoding = Encoding.UTF8;
-            //Console.OutputEncoding = Encoding.UTF8;
-
-            ProgramArg arg = null;
-            for (int i = 0; i < args?.Length; ++i)
-            {
-                try
-                {
-                    arg = MyJson1.StringToObj<ProgramArg>(args[i]);
-                    if (arg != null) break;
-                }
-                catch { }
-            }
-            if (arg == null)
-            {
-                arg = new ProgramArg();
-                arg.IsInjector = true;
-            }
+            ProgramArg arg = InitializeArg(args);
 
             if (arg.ProgramPath == null) arg.ProgramPath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
             if (Directory.Exists(arg.ProgramPath) != true)
@@ -45,8 +28,17 @@ namespace tPlainModLoaderInjector
                 return;
             }
 
-            Log.SetPath(Path.Combine(arg.ProgramPath, InfoList.Files.Log));
+            if (Log.File == null) Log.SetPath(Path.Combine(arg.ProgramPath, InfoList.Files.Log));
             if (arg.IsNoInitLog != true) Log.Clear();
+
+            //
+
+            if (arg.IsInjector != true && arg.IsCommand != true)
+            {
+                Print("无操作");
+                Console.ReadKey(true);
+                return;
+            }
 
             if (arg.IsInjector == true)
             {
@@ -67,7 +59,12 @@ namespace tPlainModLoaderInjector
             {
                 try
                 {
-                    ProgramCommand.Start(arg);
+                    Console.Title = $"{nameof(tPlainModLoaderInjector)}:指令窗口";
+
+                    ProgramCommand.Start(arg, () =>
+                    {
+                        if (arg.IsEndExit) Environment.Exit(0);
+                    });
                 }
                 catch (Exception ex)
                 {
@@ -81,6 +78,29 @@ namespace tPlainModLoaderInjector
             Console.WriteLine("完成操作");
             if (arg.IsEndExit == true) return;
             Console.ReadKey(true);
+        }
+
+        private static ProgramArg InitializeArg(string[] args = null)
+        {
+            if (args == null || args.Length > 0 != true)
+            {
+                return new ProgramArg()
+                {
+                    IsInjector = true,
+                };
+            }
+
+            for (int i = 0; i < args.Length; ++i)
+            {
+                try
+                {
+                    ProgramArg arg = MyJson1.StringToObj<ProgramArg>(args[i]);
+                    if (arg != null) return arg;
+                }
+                catch { }
+            }
+
+            return new ProgramArg();
         }
 
         public static void Print(string s = null)

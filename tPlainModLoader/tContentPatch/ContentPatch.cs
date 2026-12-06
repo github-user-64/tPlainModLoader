@@ -1,6 +1,8 @@
-﻿using System;
+﻿using CommandHelp;
+using System;
 using System.Collections.Generic;
 using System.Reflection;
+using tContentPatch.Command;
 using tContentPatch.ModLoad;
 using tContentPatch.Patch;
 using Terraria;
@@ -79,14 +81,6 @@ namespace tContentPatch
         }
 
         /// <summary>
-        /// 用已有的指令列表运行指令
-        /// </summary>
-        public static void RunCommand(string command)
-        {
-            Command.ProgramCommand.Run(command);
-        }
-
-        /// <summary>
         /// 输出到控制台和其它消息接收端
         /// </summary>
         public static void PrintTry(string s)
@@ -94,9 +88,19 @@ namespace tContentPatch
             try
             {
                 Console.WriteLine(s);
-                Command.MsgCommand.SendMsg(s);
+                MsgCommand.SendMsg(s);
             }
             catch { }
         }
+
+        /// <summary>
+        /// 用已有的指令列表运行指令, 包括模组
+        /// </summary>
+        public static void CommandRun(string command) => ProgramCommand.Run(command);
+
+        /// <summary>
+        /// 获取指令列表, 包括模组
+        /// </summary>
+        public static List<CommandObject> CommandGet() => ProgramCommand.GetCommands();
     }
 }
