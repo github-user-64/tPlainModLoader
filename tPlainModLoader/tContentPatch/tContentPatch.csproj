@@ -57,7 +57,7 @@
     <Compile Include="Content\CreateMod\CreateMod.cs" />
     <EmbeddedResource Include="Content\CreateMod\Files\ThisMod.cs" />
     <Compile Include="Content\Menus\CommandWindow\Patch.cs" />
-    <Compile Include="Content\Menus\CommandWindow\CompleteCommand.cs" />
+    <Compile Include="Utils\Command\CommandTip.cs" />
     <Compile Include="Content\Menus\CommandWindow\UICommandWindow_Tip.cs" />
     <Compile Include="Content\Menus\CommandWindow\UICommandWindow_Utils.cs" />
     <Compile Include="Content\Menus\CommandWindow\UICommandWindow.cs" />
@@ -181,6 +181,7 @@
     <Compile Include="ModLoad\ModLoader\ModLoader.cs" />
     <Compile Include="ModLoad\ModObject.cs" />
     <Compile Include="Patch\AddPatch.cs" />
+    <Compile Include="Utils\Command\Utils.cs" />
     <Compile Include="Utils\ConsoleUtils.cs" />
     <Compile Include="Utils\CopyClass.cs" />
     <Compile Include="Utils\Log.cs" />
