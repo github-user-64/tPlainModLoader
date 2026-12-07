@@ -4,12 +4,9 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Reflection;
-using tContentPatch.Content;
 using tContentPatch.Utils;
 using Terraria;
-using Terraria.Audio;
 using Terraria.GameInput;
-using Terraria.ID;
 using Terraria.UI;
 
 namespace tContentPatch.ModPatch
@@ -33,13 +30,6 @@ namespace tContentPatch.ModPatch
             {
                 Log.Add($"{nameof(Patch_Main)}:调试器未连接, 执行退出");
                 Environment.Exit(0);
-            }
-
-            if (InputUtils.IsClick(Microsoft.Xna.Framework.Input.Keys.OemQuestion) && InputUtils.KeyDown.Count == 1)
-            {
-                SoundEngine.PlaySound(SoundID.MenuTick);
-
-                Content.Menus.CommandWindow.UICommandWindow.OpenMenu();
             }
 
             try

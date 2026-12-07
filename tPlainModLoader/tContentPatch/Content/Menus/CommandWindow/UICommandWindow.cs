@@ -1,11 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
 using tContentPatch.Content.UI;
-using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.UI.Elements;
 using Terraria.ID;
@@ -13,15 +10,17 @@ using Terraria.UI;
 
 namespace tContentPatch.Content.Menus.CommandWindow
 {
-    internal class UICommandWindow : UIMenuPanel
+    internal partial class UICommandWindow : UIMenuPanel
     {
-        public static UICommandWindow Current = null;
+        protected static UICommandWindow Current = null;
+        protected readonly List<string> WaitAddText = new List<string>();
 
         public readonly UIScrollViewer2 UISV = null;
-        protected readonly List<string> WaitAddText = new List<string>();
+        public readonly UITextBox UIInputText = null;
 
         public UICommandWindow(UIState backUi = null) : base(title: "指令窗口", backUi: backUi)
         {
+            NoGamepadSupport = true;//不支持游戏手柄, 取消按移动键鼠标会定位到ui上的功能
             Width.Set(-400f, 1f);
             MaxWidth.Set(0f, 1f);
 
@@ -60,22 +59,12 @@ namespace tContentPatch.Content.Menus.CommandWindow
             UISV.ItemMargin = 4f;
             panel.Append(UISV);
 
-            UITextBox text = new UITextBox();
-            text.Width.Set(0f, 1f);
-            text.VAlign = 1f;
-            text.DefaultDisplayText = $"{Keys.Enter}发送, 默认指令帮助\"?\"";
-            text.OnUpdate += _ =>
-            {
-                if (text.Text == null) return;
-                if (text.Text.Length < 1) return;
-                if (InputUtils.IsClick(Keys.Enter) != true) return;
-
-                ContentPatch.CommandRun(text.Text);
-
-                text.Text = null;
-            };
-            UIPanel.Append(text);
-            panel.Height.Set(-(text.Height.Pixels + 5f), 1f);
+            UIInputText = new UITextBox();
+            UIInputText.Width.Set(0f, 1f);
+            UIInputText.VAlign = 1f;
+            UIInputText.DefaultDisplayText = $"{Keys.Enter}发送, 默认指令帮助\"?\"";
+            UIPanel.Append(UIInputText);
+            panel.Height.Set(-(UIInputText.Height.Pixels + 5f), 1f);
         }
 
         public override void Update(GameTime gameTime)
@@ -88,6 +77,16 @@ namespace tContentPatch.Content.Menus.CommandWindow
             WaitAddText.Clear();
 
             Recalculate();//得加这个不然UITextBox输入的时候文本会鬼畜
+
+            UpdateUIInputText();
+            UpdateTip();
+        }
+
+        public override void Draw(SpriteBatch spriteBatch)
+        {
+            base.Draw(spriteBatch);
+
+            DrawTip(spriteBatch);
         }
 
         public override void Back(UIState back = null)
@@ -97,66 +96,32 @@ namespace tContentPatch.Content.Menus.CommandWindow
             Current = null;
         }
 
-        public void OpenCommandConsole()
+        protected virtual void UpdateUIInputText()
         {
-            try
+            if (InputUtils.KeyDown.Count != 1) return;
+
+            if (InputUtils.IsClick(Keys.Enter))
             {
-                string path = Path.GetDirectoryName(typeof(ContentPatch).Assembly.Location);
-                path = Path.Combine(path, "tPlainModLoaderInjector.exe");
+                if (UIInputText.Text == null) return;
+                if (UIInputText.Text.Length < 1) return;
 
-                Exception ex = Command.MsgCommand.StartCommandClient(path);
-                if (ex != null) throw ex;
+                InputCommand(UIInputText.Text);
+
+                UIInputText.Text = null;
             }
-            catch (Exception ex)
+            else if (InputUtils.IsClick(Keys.Tab))
             {
-                string s = $"启动指令控制台失败:{ex}";
+                if (UIInputText.Text == null) return;
+                if (UIInputText.Text.Length < 1) return;
 
-                Debug.WriteLine(s);
-                Add(s);
+                try
+                {
+                    int select = UIInputText.Select;
+                    //UIInputText.Text = CompleteCommand.Completes(UIInputText.Text, ref select);
+                    UIInputText.Select = select;
+                }
+                catch { }
             }
-        }
-
-        protected virtual void Add(string s)
-        {
-            if (s == null) return;
-
-            string[] ss = s.Split('\n');
-
-            float pos = UISV.UIScrollViewer.UIScrollbar.ViewPosition;
-            UISV.UIScrollViewer.UIScrollbar.ViewPosition = float.MaxValue;
-            bool bottom = Math.Abs(UISV.UIScrollViewer.UIScrollbar.ViewPosition - pos) < 1f;
-            UISV.UIScrollViewer.UIScrollbar.ViewPosition = pos;
-
-            foreach (string i in ss)
-            {
-                UIText text = new UIText(i);
-                UISV.AddChild(text);
-
-                if (UISV.UIStackPanel.Count < 100) continue;
-
-                UISV.DelChild(UISV.UIStackPanel.GetElements[0]);
-            }
-
-            if (bottom)
-            {
-                UISV.UIStackPanel.RecalculateChildren();
-                UISV.UIStackPanel.UpdateContainer_Height();
-                UISV.UIScrollViewer.UIList.Recalculate();
-                UISV.UIScrollViewer.UIScrollbar.GoToBottom();
-            }
-        }
-
-        public static void AddText(string s)
-        {
-            Current?.WaitAddText.Add(s);
-        }
-
-        public static void OpenMenu(UIState back = null)
-        {
-            if (Main.dedServ) return;
-            if (Main.showSplash) return;
-
-            GameUitl.OpenMenu(new UICommandWindow(back));
         }
     }
 }
