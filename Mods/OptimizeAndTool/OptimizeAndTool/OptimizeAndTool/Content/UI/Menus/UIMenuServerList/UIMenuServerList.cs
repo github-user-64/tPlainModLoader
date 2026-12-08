@@ -30,7 +30,7 @@ namespace OptimizeAndTool.Content.UI.Menus
         public readonly UIStackPanelMove UISP = null;
         public readonly UISwitch UIEnable = null;
 
-        public UIMenuServerList(ListData.IControl control = null, UIState back = null) : base(title: "选择服务器", back: back)
+        public UIMenuServerList(ListData.IControl control = null, UIState back = null) : base(title: "选择服务器", backUi: back)
         {
             NoGamepadSupport = true;//不支持游戏手柄, 取消按移动键鼠标会定位到ui上的功能
             MinWidth.Set(600f, 0f);
