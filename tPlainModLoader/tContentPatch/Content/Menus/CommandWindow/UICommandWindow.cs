@@ -73,8 +73,13 @@ namespace tContentPatch.Content.Menus.CommandWindow
 
             base.Update(gameTime);
 
-            foreach (string s in WaitAddText) Add(s);
-            WaitAddText.Clear();
+            for (int i = 0; i < 1234; ++i)
+            {
+                if (WaitAddText.Count < 1) break;
+
+                Add(WaitAddText[0]);
+                WaitAddText.RemoveAt(0);
+            }
 
             UpdateUIInputText();
             UpdateTip();
