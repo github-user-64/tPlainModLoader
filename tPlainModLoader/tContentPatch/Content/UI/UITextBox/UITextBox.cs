@@ -101,7 +101,10 @@ namespace tContentPatch.Content.UI
             }
 
             if (Text == null) Text = string.Empty;
-            if (Text != UIText.Text) UIText.SetText(Text);
+            if (Text == UIText.Text) return;
+
+            UIText.SetText(Text);
+            UIText.Recalculate();//得加这个不然会变形
         }
 
         /// <summary/>

@@ -76,10 +76,10 @@ namespace tContentPatch.Content.Menus.CommandWindow
             foreach (string s in WaitAddText) Add(s);
             WaitAddText.Clear();
 
-            Recalculate();//得加这个不然UITextBox输入的时候文本会鬼畜
-
             UpdateUIInputText();
             UpdateTip();
+
+            Recalculate();//用快捷键打开的貌似不会自动更新, 所以在这加一个
         }
 
         public override void Draw(SpriteBatch spriteBatch)

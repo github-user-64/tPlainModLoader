@@ -3,7 +3,7 @@
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 	<PropertyGroup>
 		<!--用于引用的tPML的dll文件位置-->
-		<tPMLDllPath>$(MSBuildThisFileDirectory)\tPlainModLoader\tPlainModLoader\bin\Debug</tPMLDllPath>
+		<tPMLDllPath>$(tPMLOutPath)</tPMLDllPath>
 
 		<DllNewtonsoftJson>$(tPMLDllPath)\Newtonsoft.Json.dll</DllNewtonsoftJson>
 		<Dll0Harmony>$(tPMLDllPath)\0Harmony.dll</Dll0Harmony>
