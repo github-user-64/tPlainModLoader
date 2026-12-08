@@ -12,34 +12,32 @@ namespace tContentPatch.Utils.Command
     public static class Utils
     {
         /// <summary>
-        /// 获取指令异常提示文本, <see cref="CommandTip.Ex"/>为<see langword="null"/>时返回<see langword="null"/>
+        /// 获取指令异常提示文本
         /// </summary>
-        /// <exception cref="Exception"></exception>
-        public static string GetTipExText(CommandTip tip, string command)
+        /// <exception cref="ArgumentNullException"></exception>
+        public static string GetTipExText(CommandException ex, string command)
         {
-            if (tip == null) throw new ArgumentNullException(nameof(tip));
+            if (ex == null) throw new ArgumentNullException(nameof(ex));
             if (command == null) throw new ArgumentNullException(nameof(command));
-
-            if (tip.Ex == null) return null;
 
             string text = null;
 
-            if (tip.IsCommandLack)
+            if (ex as CommandLackException != null || ex.InnerException as CommandLackException != null)
             {
                 try
                 {
                     text = "指令缺失";
-                    if (tip.Ex.Line > -1) text += $", 位于: {command.Substring(0, tip.Ex.Line)}<";
+                    if (ex.Line > -1) text += $", 位于: {command.Substring(0, ex.Line)}<";
                 }
                 catch { }
             }
-            else if (tip.Ex as CommandParseException != null || tip.Ex.InnerException as CommandParseException != null)
+            else if (ex as CommandParseException != null || ex.InnerException as CommandParseException != null)
             {
                 try
                 {
                     text = "指令错误";
-                    if (tip.Ex.Line > -1) text += $", 位于: {command.Substring(0, tip.Ex.Line)}>{command.Substring(tip.Ex.Line)?.TrimStart()}<";
-                    if (tip.Ex.ExceptionCommand != null) text += $"\n错误的指令:>{tip.Ex.ExceptionCommand.TrimStart()}<";
+                    if (ex.Line > -1) text += $", 位于: {command.Substring(0, ex.Line)}>{command.Substring(ex.Line).TrimStart()}<";
+                    if (ex.ExceptionCommand != null) text += $"\n错误的指令:>{ex.ExceptionCommand.TrimStart()}<";
                 }
                 catch { }
             }
@@ -48,8 +46,8 @@ namespace tContentPatch.Utils.Command
                 try
                 {
                     text = "指令错误";
-                    if (tip.Ex.Line > -1) text += $", 位于: {command.Substring(0, tip.Ex.Line)}>{command.Substring(tip.Ex.Line)?.TrimStart()}<";
-                    if (tip.Ex.ExceptionMessage != null) text += $"\n{tip.Ex.ExceptionMessage}";
+                    if (ex.Line > -1) text += $", 位于: {command.Substring(0, ex.Line)}>{command.Substring(ex.Line).TrimStart()}<";
+                    if (ex.ExceptionMessage != null) text += $"\n{ex.ExceptionMessage}";
                 }
                 catch { }
             }
@@ -66,7 +64,7 @@ namespace tContentPatch.Utils.Command
         /// 2:指令异常时, <see cref="CommandException.ExceptionCommand"/>不为空字符串<br/>
         /// 3:没异常时, 无条件. 如果<paramref name="command"/>最后为空格则往前找<see cref="CommandValue.IsDefault"/>不为<see langword="true"/>的指令对象<br/>
         /// </summary>
-        /// <exception cref="Exception"></exception>
+        /// <exception cref="ArgumentNullException"></exception>
         public static CommandObject GetTipCommandObject(CommandTip tip, string command)
         {
             if (tip == null) throw new ArgumentNullException(nameof(tip));
@@ -105,7 +103,7 @@ namespace tContentPatch.Utils.Command
         /// <see cref="CommandTip.ParsedCommands"/>为<see langword="null"/>或小于<see langword="1"/>时返回<paramref name="def"/><br/>
         /// 不会返回<see langword="null"/>
         /// </summary>
-        /// <exception cref="Exception"></exception>
+        /// <exception cref="ArgumentNullException"></exception>
         public static List<CommandObject> GetComplete(CommandTip tip, string command, List<CommandObject> def = null)
         {
             if (tip == null) throw new ArgumentNullException(nameof(tip));
@@ -122,7 +120,7 @@ namespace tContentPatch.Utils.Command
         /// 获取补全提示文本<br/>
         /// 没有可用补全时返回<see langword="null"/>
         /// </summary>
-        /// <exception cref="Exception"></exception>
+        /// <exception cref="ArgumentNullException"></exception>
         public static string GetTipText(List<CommandObject> subs)
         {
             if (subs == null) throw new ArgumentNullException(nameof(subs));
@@ -165,7 +163,7 @@ namespace tContentPatch.Utils.Command
         /// 没有可用补全时返回<see langword="null"/><br/>
         /// <see cref="CommandTip.ParsedCommands"/>小于<see langword="1"/>时使用<paramref name="def"/>
         /// </summary>
-        /// <exception cref="Exception"></exception>
+        /// <exception cref="ArgumentNullException"></exception>
         public static string GetTipText(CommandTip tip, string command, List<CommandObject> def = null)
         {
             if (tip == null) throw new ArgumentNullException(nameof(tip));

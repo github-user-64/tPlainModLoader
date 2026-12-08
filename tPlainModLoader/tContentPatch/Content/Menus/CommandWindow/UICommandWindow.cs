@@ -105,22 +105,9 @@ namespace tContentPatch.Content.Menus.CommandWindow
                 if (UIInputText.Text == null) return;
                 if (UIInputText.Text.Length < 1) return;
 
-                InputCommand(UIInputText.Text);
+                CommandInput(UIInputText.Text);
 
                 UIInputText.Text = null;
-            }
-            else if (InputUtils.IsClick(Keys.Tab))
-            {
-                if (UIInputText.Text == null) return;
-                if (UIInputText.Text.Length < 1) return;
-
-                try
-                {
-                    int select = UIInputText.Select;
-                    //UIInputText.Text = CompleteCommand.Completes(UIInputText.Text, ref select);
-                    UIInputText.Select = select;
-                }
-                catch { }
             }
         }
     }

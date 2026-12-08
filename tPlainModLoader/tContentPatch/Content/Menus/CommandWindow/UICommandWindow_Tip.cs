@@ -13,19 +13,19 @@ namespace tContentPatch.Content.Menus.CommandWindow
         /// <summary>
         /// 指令提示
         /// </summary>
-        private CommandTip Tip = null;
+        protected CommandTip Tip = null;
 
         protected virtual void UpdateTip()
         {
             Tip = null;
 
             if (UIInputText.Text == null || UIInputText.Focus != true) return;
+            if (UIInputText.Select < 1) return;
 
-            try
-            {
-                Tip = new CommandTip(UIInputText.Text, ContentPatch.CommandGet());
-            }
-            catch { }
+            string text = UIInputText.Text.Substring(0, UIInputText.Select);
+            CommandTip tip = new CommandTip(text, ContentPatch.CommandGet());
+
+            Tip = tip;
         }
 
         protected virtual void DrawTip(SpriteBatch spriteBatch)
@@ -35,7 +35,7 @@ namespace tContentPatch.Content.Menus.CommandWindow
             CalculatedStyle dim = UIPanel.GetDimensions();
 
             Vector2 pos = dim.Position();
-            pos.X += dim.Width + 10f;
+            pos.X += dim.Width + 4f;
             pos.Y += dim.Height;
 
             DrawTipList(pos, Tip.Tip);

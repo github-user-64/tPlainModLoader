@@ -15,7 +15,10 @@ namespace tContentPatch.Content.Menus.CommandWindow
             if (Main.dedServ) return;
             if (Main.showSplash) return;
 
-            GameUitl.OpenMenu(new UICommandWindow(back));
+            UICommandWindow ui = new UICommandWindow(back);
+            GameUitl.OpenMenu(ui);
+
+            ui.UIInputText.Focus = true;
         }
 
         public static void AddText(string s)
@@ -23,7 +26,9 @@ namespace tContentPatch.Content.Menus.CommandWindow
             Current?.WaitAddText.Add(s);
         }
 
-        public virtual void InputCommand(string s)
+        //
+
+        public virtual void CommandInput(string s)
         {
             if (s == null) return;
 

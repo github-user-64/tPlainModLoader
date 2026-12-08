@@ -11,6 +11,10 @@ namespace tContentPatch.Utils.Command
     public class CommandTip
     {
         /// <summary>
+        /// 原指令
+        /// </summary>
+        public string OriginCommand = null;
+        /// <summary>
         /// 解析后的指令对象列表
         /// </summary>
         public List<CommandObject> ParsedCommands = null;
@@ -20,6 +24,10 @@ namespace tContentPatch.Utils.Command
         public CommandException Ex = null;
 
         /// <summary>
+        /// 补全指令
+        /// </summary>
+        public List<CommandObject> Complete = null;
+        /// <summary>
         /// 提示文本
         /// </summary>
         public string Tip = null;
@@ -27,45 +35,48 @@ namespace tContentPatch.Utils.Command
         /// 提示异常文本
         /// </summary>
         public string TipEx = null;
-        /// <summary>
-        /// 补全指令
-        /// </summary>
-        public List<CommandObject> Complete = null;
 
         /// <summary>
         /// 是指令缺失
         /// </summary>
         public virtual bool IsCommandLack => Ex as CommandLackException != null || Ex?.InnerException as CommandLackException != null;
 
-        /// <exception cref="Exception"></exception>
+        /// <summary/>
+        public CommandTip() { }
+        /// <exception cref="ArgumentNullException"></exception>
         public CommandTip(string command, List<CommandObject> cos)
         {
             if (command == null) throw new ArgumentNullException(nameof(command));
             if (cos == null) throw new ArgumentNullException(nameof(cos));
 
-            Initialize(command, cos);
+            InitializeParse(command, cos);
         }
 
-        /// <exception cref="Exception"></exception>
-        protected virtual void Initialize(string command, List<CommandObject> cos)
+        /// <exception cref="ArgumentNullException"></exception>
+        protected virtual void InitializeParse(string command, List<CommandObject> cos)
         {
             if (command == null) throw new ArgumentNullException(nameof(command));
             if (cos == null) throw new ArgumentNullException(nameof(cos));
 
-            (List<CommandObject> cos, CommandException cex) v = ParseCommand.Parse(command, cos);
+            OriginCommand = command;
+
+            (List<CommandObject> cos, CommandException cex) v = ParseCommand.Parse(OriginCommand, cos);
             ParsedCommands = v.cos;
             Ex = v.cex;
 
-            Complete = GetComplete(this, command, cos);
+            Complete = GetComplete(OriginCommand, cos);
 
             Tip = GetTipText(Complete);
-            TipEx = GetTipExText(this, command);
+            TipEx = GetTipExText(OriginCommand);
         }
 
         /// <summary>
         /// <see cref="Utils.GetComplete(CommandTip, string, List{CommandObject})"/>
         /// </summary>
-        protected virtual List<CommandObject> GetComplete(CommandTip tip, string command, List<CommandObject> def = null) => Utils.GetComplete(tip, command, def);
+        protected virtual List<CommandObject> GetComplete(string command, List<CommandObject> def = null)
+        {
+            return Utils.GetComplete(this, command, def);
+        }
 
         /// <summary>
         /// <see cref="Utils.GetTipText(List{CommandObject})"/>
@@ -73,8 +84,14 @@ namespace tContentPatch.Utils.Command
         protected virtual string GetTipText(List<CommandObject> subs) => Utils.GetTipText(subs);
 
         /// <summary>
-        /// <see cref="Utils.GetTipExText(CommandTip, string)"/>
+        /// <see cref="Utils.GetTipExText(CommandException, string)"/><para/>
+        /// <see cref="Ex"/>为<see langword="null"/>时返回<see langword="null"/>
         /// </summary>
-        protected virtual string GetTipExText(CommandTip tip, string command) => Utils.GetTipExText(tip, command);
+        protected virtual string GetTipExText(string command)
+        {
+            if (Ex == null) return null;
+
+            return Utils.GetTipExText(Ex, command);
+        }
     }
 }
