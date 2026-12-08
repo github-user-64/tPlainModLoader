@@ -97,6 +97,8 @@ namespace tContentPatch.Content.UI
 
             MinWidth = UIText.MinWidth;
             MinHeight = UIText.MinHeight;
+
+            Recalculate();//更新尺寸
         }
 
         /// <inheritdoc/>
