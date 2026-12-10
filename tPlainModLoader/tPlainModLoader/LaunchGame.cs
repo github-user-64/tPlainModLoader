@@ -79,7 +79,7 @@ namespace tPlainModLoader
 
             string dir = Path.GetFullPath("../Terraria");
 
-            string[] fileNames = { "Terraria.exe", "Terraria_v1.4.6.1.exe", "Terraria_v1.4.6.exe" };
+            string[] fileNames = { "Terraria.exe", "Terraria_v1.4.6.2.exe", "Terraria_v1.4.6.exe" };
             foreach (string i in fileNames)
             {
                 string s = Path.Combine(dir, i);

@@ -24,7 +24,11 @@ namespace tContentPatch
             IsDebug = isDebug;
 
             Log.Add($"{nameof(ContentPatch)}:初始化");
-            string p = $"{nameof(ContentPatch)}:版本:{VersionTPlainModLoader}";
+            string p = $"{nameof(ContentPatch)}:{nameof(tContentPatch)}版本:{VersionTPlainModLoader}";
+            Log.Add(p);
+            PrintTry(p);
+
+            p = $"{nameof(ContentPatch)}:{nameof(Terraria)}版本:{typeof(Main).Assembly.GetName().Version}";
             Log.Add(p);
             PrintTry(p);
 
