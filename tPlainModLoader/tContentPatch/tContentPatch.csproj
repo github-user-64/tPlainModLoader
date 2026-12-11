@@ -56,7 +56,12 @@
     <Compile Include="ContentPatch.cs" />
     <Compile Include="Content\CreateMod\CreateMod.cs" />
     <EmbeddedResource Include="Content\CreateMod\Files\ThisMod.cs" />
+    <EmbeddedResource Include="Content\CreateMod\Files\ModifyInterfaceLayers.cs" />
+    <EmbeddedResource Include="Content\CreateMod\Files\Patch\PatchInit.cs" />
+    <EmbeddedResource Include="Content\CreateMod\Files\ModLinkage\ModQuickButton.cs" />
+    <EmbeddedResource Include="Content\CreateMod\Files\ModLinkage\ModQuickSetting.cs" />
     <Compile Include="Content\Menus\CommandWindow\Patch.cs" />
+    <Compile Include="Content\Menus\CreateMod\UISwitchText.cs" />
     <Compile Include="Utils\Command\CommandTip.cs" />
     <Compile Include="Content\Menus\CommandWindow\UICommandWindow_Tip.cs" />
     <Compile Include="Content\Menus\CommandWindow\UICommandWindow_Utils.cs" />

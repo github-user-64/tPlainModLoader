@@ -9,6 +9,7 @@
 		<DllTerraria>$(MSBuildThisFileDirectory)\dll\Terraria.exe</DllTerraria>
 		<!--用于引用的ReLogic.dll文件位置-->
 		<!--原版游戏的ReLogic.dll文件无法直接引用, 可以用tModLoader那的dll替代-->
+		<!--或者反编译Terraria.exe的资源拿到-->
 		<DllReLogic>$(MSBuildThisFileDirectory)\dll\ReLogic.dll</DllReLogic>
 	</PropertyGroup>
 	

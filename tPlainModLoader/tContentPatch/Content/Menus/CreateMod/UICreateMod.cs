@@ -12,6 +12,10 @@ namespace tContentPatch.Content.Menus.CreateMod
         protected readonly UITextBoxItem UIDisplayName = null;
         protected readonly UITextBoxItem UIModName = null;
         protected readonly UITextBoxItem UIPath = null;
+        protected readonly UISwitchText UILinkage_QuickButton = null;
+        protected readonly UISwitchText UILinkage_QuickSetting = null;
+        protected readonly UISwitchText UIPatchInit = null;
+
         protected readonly UIButton1 UIButton_Create = null;
         protected readonly UIText UITip = null;
 
@@ -52,6 +56,7 @@ namespace tContentPatch.Content.Menus.CreateMod
             UIModName.UITip.TextColor = Color.Red;
             sp.Append(UIModName);
 
+            #region 选择路径UI
             UIElement uie = new UIElement();
             uie.Width.Set(0f, 1f);
             uie.OnUpdate += _ => uie.UpdateContainer_Height();
@@ -73,11 +78,30 @@ namespace tContentPatch.Content.Menus.CreateMod
             UIPath.GetTip = GetTipCantNullOrEmpty;
             UIPath.UITip.TextColor = Color.Red;
             uie.Append(UIPath);
+            #endregion
 
+            #region 选择
+            UIStackPanel switchs = new UIStackPanel();
+            switchs.Width.Set(0f, 1f);
+            switchs.Horizontal = true;
+            switchs.IsAutoUpdateSize = true;
+            switchs.ItemMargin = 10f;
+            switchs.OnUpdate += _ => switchs.UpdateContainer_Height();
+            sp.Append(switchs);
+
+            UILinkage_QuickButton = new UISwitchText("快速按钮", "添加用于联动快速按钮的文件");
+            switchs.Append(UILinkage_QuickButton);
+
+            UILinkage_QuickSetting = new UISwitchText("快速设置", "添加用于联动快速设置的文件");
+            switchs.Append(UILinkage_QuickSetting);
+
+            UIPatchInit = new UISwitchText("初始化修补", "添加用于初始化修补的文件");
+            switchs.Append(UIPatchInit);
+            #endregion
+
+            #region 提示
             UITip = new UIText(string.Empty);
             sp.Append(UITip);
-
-            //
 
             UIStackPanel tips = new UIStackPanel();
             tips.Width.Set(0f, 1f);
@@ -87,6 +111,7 @@ namespace tContentPatch.Content.Menus.CreateMod
             UIPanel.Append(tips);
 
             tips.Append(new UIText("原版的ReLogic.dll文件无法直接引用，可以用tModLoader那的dll替代"));
+            tips.Append(new UIText("或者反编译Terraria.exe的资源拿到"));
             tips.Append(new UIText("在创建出的模组文件ConfigPublic.targets中修改ReLogic的引用位置"));
 
             UITextLink tip = new UITextLink();
@@ -94,8 +119,7 @@ namespace tContentPatch.Content.Menus.CreateMod
             tip.AddText("下载开发工具：");
             tip.AddText("Visual Studio Community", "https://visualstudio.microsoft.com/");
             tips.Append(tip);
-
-            //
+            #endregion
 
             SetPathDefault();
         }

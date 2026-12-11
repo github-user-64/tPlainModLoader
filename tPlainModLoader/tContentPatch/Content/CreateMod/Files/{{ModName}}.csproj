@@ -25,6 +25,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="ThisMod.cs" />
+    <Compile Include="ModifyInterfaceLayers.cs" />{{CompileFiles}}
   </ItemGroup>
   <ItemGroup>
       <None Include="loadConfig.json">
@@ -33,9 +34,9 @@
       <None Include="info.json">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
-	  <None Include="ico.png">
-		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	  </None>
+      <None Include="ico.png">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
     </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -26,6 +26,21 @@ namespace tContentPatch.Content.UI
         public Color MouseOverColorBoredr = Colors.FancyUIFatButtonMouseOver;
 
         /// <summary/>
+        public float TextVAlign = 0.5f;
+
+        /// <inheritdoc/>
+        protected override Vector2 TextDrawPosition
+        {
+            get
+            {
+                Vector2 pos = base.TextDrawPosition;
+                pos.Y += (GetInnerDimensions().Height - _textSize.Y) * TextVAlign;
+
+                return pos;
+            }
+        }
+
+        /// <summary/>
         public string MouseText = null;
         /// <summary>
         /// 为<see langword="false"/>时不触发<see cref="LeftClick(UIMouseEvent)"/>

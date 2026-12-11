@@ -20,7 +20,7 @@ namespace tContentPatch.Content.Menus.CommandWindow
             {
                 SoundEngine.PlaySound(SoundID.MenuTick);
 
-                UICommandWindow.OpenMenu();
+                UICommandWindow.OpenMenu(Main.MenuUI?.CurrentState);
             }
         }
     }

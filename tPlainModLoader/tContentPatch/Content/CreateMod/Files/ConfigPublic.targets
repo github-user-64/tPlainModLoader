@@ -7,10 +7,12 @@
 		<DllTerraria>{{DllTerraria}}</DllTerraria>
 		<!--用于引用的ReLogic.dll文件位置-->
 		<!--原版游戏的ReLogic.dll文件无法直接引用, 可以用tModLoader那的dll替代-->
+		<!--或者反编译Terraria.exe的资源拿到-->
 		<DllReLogic><!--需修改--></DllReLogic>
 
 		<!--用于引用的tPML的dll文件位置-->
 		<tPMLDllPath>{{tPMLDllPath}}</tPMLDllPath>
+		<DllNewtonsoftJson>$(tPMLDllPath)\Newtonsoft.Json.dll</DllNewtonsoftJson>
 		<Dll0Harmony>$(tPMLDllPath)\0Harmony.dll</Dll0Harmony>
 		<DllCommandHelp>$(tPMLDllPath)\CommandHelp.dll</DllCommandHelp>
 		<DlltContentPatch>$(tPMLDllPath)\tContentPatch.dll</DlltContentPatch>
@@ -45,6 +47,10 @@
 		</Reference>
 		<Reference Include="Terraria">
 			<HintPath>$(DllTerraria)</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Newtonsoft.Json">
+			<HintPath>$(DllNewtonsoftJson)</HintPath>
 			<Private>False</Private>
 		</Reference>
 		<Reference Include="0Harmony">

@@ -20,20 +20,23 @@ namespace tContentPatch.Content.Menus.CreateMod
                     Createing = true;
                 }
 
-                string displayName = UIDisplayName.UITextBox.Text;
-                string modName = UIModName.UITextBox.Text;
-                string path = UIPath.UITextBox.Text;
-
                 SetTip("创建中", Color.Yellow);
 
-                string open = null;
+                Content.CreateMod.Info info = new Content.CreateMod.Info();
+                info.DisplayName = UIDisplayName.UITextBox.Text;
+                info.ModName = UIModName.UITextBox.Text;
+                info.FullPath = UIPath.UITextBox.Text;
+                info.QuickButton = UILinkage_QuickButton.IsChecked;
+                info.QuickSetting = UILinkage_QuickSetting.IsChecked;
+                info.PatchInit = UIPatchInit.IsChecked;
+
                 await Task.Run(() =>
                 {
-                    Content.CreateMod.Create(displayName, modName, path, out open);
+                    Content.CreateMod.Create(info);
                 });
 
                 SetTip("创建完成", Color.Green);
-                TryOpenDirectory(open);
+                TryOpenDirectory(info.FullPath);
             }
             catch (Exception ex)
             {
