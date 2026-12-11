@@ -1,6 +1,5 @@
 ﻿using System;
 using System.IO;
-using tContentPatch.Utils;
 
 namespace tPlainModLoaderInjector
 {
@@ -10,15 +9,15 @@ namespace tPlainModLoaderInjector
 
         private static string InjectDllFilePath = null;
 
-        private static LauncherConfig LaunchConfig = null;
-        private static string[] InjectorProgramName => LaunchConfig?.InjectorProgramName;
+        private static LauncherConfig Config = null;
+        private static string[] InjectorProgramName => Config?.GameProgramNames;
 
         /// <exception cref="Exception"></exception>
         public static void Start(Program.ProgramArg arg)
         {
             if (arg == null) throw new ArgumentNullException(nameof(arg));
             Arg = arg;
-            LaunchConfig = null;
+            Config = null;
             InjectDllFilePath = null;
 
             try
@@ -26,8 +25,8 @@ namespace tPlainModLoaderInjector
                 DateTime time = DateTime.Now;
                 Program.Print($"初始化:{time.Year}.{time.Month}.{time.Day}");
 
-                Initialize_Config();
-                Initialize_Inject();
+                InitializeConfig();
+                InitializeInject();
 
                 Program.Print("初始化完成");
             }
@@ -84,25 +83,13 @@ namespace tPlainModLoaderInjector
             }
         }
 
-        private static void Initialize_Config()
+        private static void InitializeConfig()
         {
-            string path = Path.Combine(Arg.ProgramPath ?? string.Empty, "launchConfig.json");
-
-            try
+            Config = LauncherConfig.ReadOrSave(() =>
             {
-                LaunchConfig = MyJson1.Get2<LauncherConfig>(path);
-
-                return;
-            }
-            catch { }
-
-            LaunchConfig = new LauncherConfig();
-
-            try
-            {
-                MyJson1.Save(LaunchConfig, path);
-            }
-            catch { }
+                Program.Print("初始化配置失败,进行恢复");
+                return new LauncherConfig();
+            }, Arg.ProgramPath);
 
             //
 
@@ -120,7 +107,7 @@ namespace tPlainModLoaderInjector
             Program.Print(s);
         }
 
-        private static void Initialize_Inject()
+        private static void InitializeInject()
         {
             InjectDllFilePath = Path.Combine(Arg.ProgramPath, "tPlainModLoaderInjector.exe");
         }

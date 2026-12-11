@@ -3,14 +3,17 @@ using System.IO;
 using System.Reflection;
 using tContentPatch;
 using tContentPatch.Utils;
+using tPlainModLoaderInjector;
 
 namespace tPlainModLoader
 {
     internal partial class Program
     {
-        private static LauncherConfig LaunchConfig = null;
+        private static LauncherConfig Config = null;
 
         private static string ProgramPath = null;
+        private static string InjectorFilePath = null;
+        private static string GameFilePath = null;
 
         public static void Main(string[] args)
         {
@@ -37,6 +40,7 @@ namespace tPlainModLoader
                 Print($"初始化:{time.Year}.{time.Month}.{time.Day}");
 
                 InitializeConfig();
+                InitializeFilePath();
 
                 Print("初始化完成");
             }
@@ -52,7 +56,7 @@ namespace tPlainModLoader
             {
                 Print("启动");
 
-                LaunchGame.Run(Path.Combine(ProgramPath, "tPlainModLoaderInjector.exe"), LaunchConfig.LauncherFilePath);
+                LaunchGame.Run(InjectorFilePath, GameFilePath);
 
                 Console.WriteLine("启动完成自动关闭");
                 return;
@@ -68,23 +72,54 @@ namespace tPlainModLoader
 
         private static void InitializeConfig()
         {
-            string path = Path.Combine(ProgramPath ?? string.Empty, "launchConfig.json");
-
-            try
+            Config = LauncherConfig.ReadOrSave(() =>
             {
-                LaunchConfig = MyJson1.Get2<LauncherConfig>(path);
+                Print("初始化配置失败,进行恢复");
+                return new LauncherConfig();
+            }, ProgramPath);
+        }
 
+        private static void InitializeFilePath()
+        {
+            InjectorFilePath = Path.Combine(ProgramPath, "tPlainModLoaderInjector.exe");
+            if (File.Exists(InjectorFilePath) != true) throw new FileNotFoundException($"注入程序不存在[{InjectorFilePath}]");
+
+            GameFilePath = Config.GameFilePath;
+
+            if (GameFilePath == null)
+            {
+                Print($"{nameof(LauncherConfig.GameFilePath)}为[{GameFilePath}]");
+
+                SearchGameFile(Path.Combine(ProgramPath, "../Terraria"));
                 return;
             }
-            catch { }
 
-            LaunchConfig = new LauncherConfig();
+            if (File.Exists(Config.GameFilePath) == true) return;
+            Print($"游戏文件不存在[{GameFilePath}]");
 
-            try
+            SearchGameFile(GameFilePath);
+        }
+
+        private static void SearchGameFile(string path)
+        {
+            path = Path.GetFullPath(path);
+            Print($"在该目录下查找[{path}]");
+            if (Config.GameProgramNames == null) throw new Exception($"{nameof(LauncherConfig.GameProgramNames)}为[{Config.GameProgramNames}]");
+
+            foreach (string i in Config.GameProgramNames)
             {
-                MyJson1.Save(LaunchConfig, path);
+                GameFilePath = Path.Combine(path, $"{i}.exe");
+
+                if (File.Exists(GameFilePath) == true)
+                {
+                    Print($"存在[{GameFilePath}]");
+                    return;
+                }
+
+                Print($"不存在[{GameFilePath}]");
             }
-            catch { }
+
+            throw new Exception("找不到游戏文件");
         }
 
         public static void Print(string s = null)

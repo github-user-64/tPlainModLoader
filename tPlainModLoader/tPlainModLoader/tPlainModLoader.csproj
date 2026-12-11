@@ -64,7 +64,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AttachDebugger.cs" />
-    <Compile Include="LauncherConfig.cs" />
     <Compile Include="LaunchGame.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
