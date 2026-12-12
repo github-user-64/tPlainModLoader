@@ -20,7 +20,7 @@ namespace QuickSetting.QuickSetting
         private UIRadioButton switchRb_rb = null;
         private UIRadioButton switchRb_rb2 = null;
 
-        public UIQuickSetting(string title, int width, int height) : base(title, width, height)
+        public UIQuickSetting(string title, float width, float height) : base(title, width, height)
         {
             asd = new List<(string, UIRadioButton, List<UIElement>)>();
 

@@ -5,7 +5,7 @@ namespace PixelArt.Content
 {
     internal class Window : UIWindow
     {
-        public Window(string title, int width, int height) : base(title, width, height)
+        public Window(string title, float width, float height) : base(title, width, height)
         {
             Child.PaddingTop = Child.PaddingBottom = 4;
 

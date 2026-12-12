@@ -38,7 +38,7 @@ namespace CreativeInventory.CreativeInventory
         protected int Search_Text_cd = 0;
 
 
-        public UICreativeInventory(string title, int width, int height) : base(title, width, height)
+        public UICreativeInventory(string title, float width, float height) : base(title, width, height)
         {
             panel_rows = new UIStackPanel();
             panel_row1 = new UIElement();

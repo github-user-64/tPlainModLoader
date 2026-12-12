@@ -16,7 +16,7 @@ namespace AccessoryBox.Common
         protected IBoxConsole console;
         protected UIWrapPanel wp = null;
 
-        public BoxWindow(IBoxConsole console, string title, int width, int height) : base(title, width, height)
+        public BoxWindow(IBoxConsole console, string title, float width, float height) : base(title, width, height)
         {
             this.console = console;
 

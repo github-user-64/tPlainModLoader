@@ -20,7 +20,10 @@ namespace tContentPatch.Content.UI
         public UIElement Child { get; protected set; } = null;
         /// <summary/>
         public bool IsOpen { get; protected set; } = false;
-        private UIElement WindowParent = null;
+
+        /// <summary/>
+        public readonly UIText UITitle = null;
+
         private UIElement uie = null;
         private bool dragPos = false;
         private Vector2 dragPosOff = Vector2.Zero;
@@ -29,12 +32,12 @@ namespace tContentPatch.Content.UI
         private Vector2 dragSizeOff = Vector2.Zero;
 
         /// <summary/>
-        public UIWindow(string title, int width, int height)
+        public UIWindow(string title, float width, float height)
         {
-            Width.Pixels = width;
-            Height.Pixels = height;
-            MinWidth.Pixels = 100;
-            MinHeight.Pixels = 100;
+            Width.Set(width, 0f);
+            Height.Set(height, 0f);
+            MinWidth.Set(100f, 0f);
+            MinHeight.Set(100f, 0f);
             Left.Set(Main.screenWidth / 2 - Width.Pixels / 2, 0);
             Top.Set(Main.screenHeight / 2 - Height.Pixels / 2, 0);
             SetPadding(10);
@@ -43,18 +46,18 @@ namespace tContentPatch.Content.UI
             Child.Width.Precent = 1;
 
             uie = new UIElement();
-            uie.Width.Precent = 1;
-            uie.Height.Pixels = 40;
+            uie.Width.Set(0f, 1f);
+            uie.Height.Set(40f, 0f);
             uie.OnLeftMouseDown += (e, s) =>
             {
                 dragPosOff = new Vector2(Left.Pixels - Main.mouseX, Top.Pixels - Main.mouseY);
                 dragPos = true;
             };
 
-            UIText ui_title = new UIText(title ?? string.Empty);
+            UITitle = new UIText(title ?? string.Empty);
 
             UIText ui_close = new UIText("X");
-            ui_close.HAlign = 1;
+            ui_close.HAlign = 1f;
             ui_close.OnUpdate += _ => ui_close.TextColor = ui_close.IsMouseHovering ? Color.Red : Color.White;
             ui_close.OnLeftClick += (e, s) => Close();
 
@@ -69,7 +72,7 @@ namespace tContentPatch.Content.UI
                 dragSize = true;
             };
 
-            uie.Append(ui_title);
+            uie.Append(UITitle);
             uie.Append(ui_close);
             Append(uie);
             Append(Child);
@@ -79,8 +82,6 @@ namespace tContentPatch.Content.UI
         /// <inheritdoc/>
         public override void Update(GameTime gameTime)
         {
-            //if (IsOpen == false) return;
-
             base.Update(gameTime);
 
             #region 拖动位置
@@ -132,22 +133,14 @@ namespace tContentPatch.Content.UI
             if (IsMouseHovering) Main.LocalPlayer.mouseInterface = true;
         }
 
-        ///// <inheritdoc/>
-        //public override void Draw(SpriteBatch spriteBatch)
-        //{
-        //    if (IsOpen == false) return;
-
-        //    base.Draw(spriteBatch);
-        //}
-
         /// <summary/>
-        public virtual void Open(UIElement windowParent)
+        public virtual void Open(UIElement parent)
         {
-            WindowParent?.RemoveChild(this);
-            WindowParent = windowParent;
-            if (WindowParent == null) return;
+            Remove();
 
-            WindowParent.Append(this);
+            if (parent == null) return;
+
+            parent.Append(this);
 
             IsOpen = true;
             OnOpen?.Invoke();
@@ -156,8 +149,7 @@ namespace tContentPatch.Content.UI
         /// <summary/>
         public virtual void Close()
         {
-            WindowParent?.RemoveChild(this);
-            WindowParent = null;
+            Remove();
 
             IsOpen = false;
             dragPos = false;

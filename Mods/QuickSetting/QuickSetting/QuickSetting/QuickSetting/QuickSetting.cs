@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using tContentPatch;
@@ -19,7 +20,10 @@ namespace QuickSetting.QuickSetting
         {
             if (Main.dedServ) return;
 
-            ui_qs = new UIQuickSetting("设置", 350, 600);
+            float height = MathHelper.Clamp(MathHelper.Clamp(600f, 0f, Main.screenHeight / 3f * 2f),
+             100f, 600f);
+
+            ui_qs = new UIQuickSetting("设置", 350f, height);
             ui_qs.OnAddItem += (s1) =>
             {
                 OnAddItem?.Invoke(s1);
