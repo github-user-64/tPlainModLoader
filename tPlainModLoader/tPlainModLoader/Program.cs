@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
+using System.Threading;
 using tContentPatch;
 using tContentPatch.Utils;
 using tPlainModLoaderInjector;
@@ -70,6 +72,7 @@ namespace tPlainModLoader
             }
         }
 
+        /// <exception cref="Exception"></exception>
         private static void InitializeConfig()
         {
             Config = LauncherConfig.ReadOrSave(() =>
@@ -79,47 +82,91 @@ namespace tPlainModLoader
             }, ProgramPath);
         }
 
+        /// <exception cref="Exception"></exception>
         private static void InitializeFilePath()
         {
             InjectorFilePath = Path.Combine(ProgramPath, "tPlainModLoaderInjector.exe");
             if (File.Exists(InjectorFilePath) != true) throw new FileNotFoundException($"注入程序不存在[{InjectorFilePath}]");
 
             GameFilePath = Config.GameFilePath;
+            if (File.Exists(GameFilePath) == true) return;
 
-            if (GameFilePath == null)
+            List<string> paths = new List<string>();
+            if (GameFilePath != null)
             {
-                Print($"{nameof(LauncherConfig.GameFilePath)}为[{GameFilePath}]");
+                Print($"游戏文件不存在[{GameFilePath}]");
+                paths.Add(GameFilePath);
+            }
+            paths.Add("../Terraria/");
+            paths.Add("../");
 
-                SearchGameFile(Path.Combine(ProgramPath, "../Terraria"));
-                return;
+            foreach (string i in paths)
+            {
+                if (SearchSaveGameFile(Path.Combine(ProgramPath, i)) == true) return;
             }
 
-            if (File.Exists(Config.GameFilePath) == true) return;
-            Print($"游戏文件不存在[{GameFilePath}]");
-
-            SearchGameFile(GameFilePath);
+            Print("找不到游戏文件,手动输入");
+            InputGameFile();
         }
 
-        private static void SearchGameFile(string path)
+        private static bool SearchSaveGameFile(string path)
         {
-            path = Path.GetFullPath(path);
-            Print($"在该目录下查找[{path}]");
-            if (Config.GameProgramNames == null) throw new Exception($"{nameof(LauncherConfig.GameProgramNames)}为[{Config.GameProgramNames}]");
-
-            foreach (string i in Config.GameProgramNames)
+            try
             {
-                GameFilePath = Path.Combine(path, $"{i}.exe");
+                path = Path.GetFullPath(path);
+                if (Directory.Exists(path) != true) throw new DirectoryNotFoundException($"目录不存在[{path}]");
+                Print($"在目录查找[{path}]");
+
+                if (Config.GameProgramNames == null) throw new Exception($"{nameof(LauncherConfig.GameProgramNames)}为[{Config.GameProgramNames}]");
+
+                foreach (string i in Config.GameProgramNames)
+                {
+                    GameFilePath = Path.Combine(path, $"{i}.exe");
+
+                    if (File.Exists(GameFilePath) != true)
+                    {
+                        Print($"不存在[{GameFilePath}]");
+                        continue;
+                    }
+
+                    Print($"存在[{GameFilePath}]");
+
+                    Config.GameFilePath = GameFilePath;
+                    Config.TrySave(ProgramPath);
+
+                    return true;
+                }
+            }
+            catch (Exception ex)
+            {
+                Print(ex.Message);
+            }
+            return false;
+        }
+
+        /// <exception cref="Exception"></exception>
+        private static void InputGameFile()
+        {
+            while (true)
+            {
+                Console.WriteLine("输入游戏文件或游戏目录:");
+                GameFilePath = Console.ReadLine();
+
+                Console.Clear();
+
+                if (GameFilePath == null || GameFilePath == string.Empty) continue;
 
                 if (File.Exists(GameFilePath) == true)
                 {
-                    Print($"存在[{GameFilePath}]");
+                    Config.GameFilePath = GameFilePath;
+                    Config.TrySave(ProgramPath);
                     return;
                 }
 
-                Print($"不存在[{GameFilePath}]");
-            }
+                if (SearchSaveGameFile(GameFilePath) == true) return;
 
-            throw new Exception("找不到游戏文件");
+                Thread.Sleep(100);
+            }
         }
 
         public static void Print(string s = null)

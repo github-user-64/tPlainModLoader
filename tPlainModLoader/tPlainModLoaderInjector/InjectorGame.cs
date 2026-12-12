@@ -49,7 +49,7 @@ namespace tPlainModLoaderInjector
                 Program.Print($"已附加到程序");
                 Program.Print($"日志位置:[{Log.File}]");
 
-                if (ContentPatch.Initialized) return -2;//如果已注入
+                if (ContentPatch.Initialized) return Program.InjectorState.OkOld;//如果已注入
 
                 Initialize_AssemblyResolveEvent(arg);
 
@@ -64,18 +64,18 @@ namespace tPlainModLoaderInjector
                     cp.Initialize(arg.IsDebug);
                     Program.Print($"初始化内容补丁成功");
 
-                    return 0;
+                    return Program.InjectorState.Ok;
                 }
                 catch (Exception ex)
                 {
                     Program.Print($"初始化内容补丁失败:{ex}");
-                    return -3;
+                    return Program.InjectorState.InitFailure;
                 }
             }
             catch (Exception ex)
             {
                 Program.Print($"未知异常:{ex}");
-                return -1;
+                return Program.InjectorState.UnknownException;
             }
         }
 

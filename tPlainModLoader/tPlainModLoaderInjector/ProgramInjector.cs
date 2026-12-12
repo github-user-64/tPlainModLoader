@@ -65,10 +65,10 @@ namespace tPlainModLoaderInjector
                 string stateString = null;
                 switch (state)
                 {
-                    case 0: stateString = "注入成功"; break;
-                    case -1: stateString = "未知异常"; break;
-                    case -2: stateString = "已注入"; break;
-                    case -3: stateString = "初始化内容失败"; break;
+                    case Program.InjectorState.Ok: stateString = "注入成功"; break;
+                    case Program.InjectorState.OkOld: stateString = "已注入"; break;
+                    case Program.InjectorState.InitFailure: stateString = "初始化内容失败"; break;
+                    case Program.InjectorState.UnknownException: stateString = "未知异常"; break;
                     default: stateString = $"未知状态[{state}]"; break;
                 }
 

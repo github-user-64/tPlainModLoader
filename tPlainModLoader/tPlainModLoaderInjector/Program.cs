@@ -8,6 +8,15 @@ namespace tPlainModLoaderInjector
 {
     public static class Program
     {
+        public static class InjectorState
+        {
+            public const int None = 0;
+            public const int Ok = -1;
+            public const int OkOld = -2;
+            public const int InitFailure = -3;
+            public const int UnknownException = -4;
+        }
+
         public class ProgramArg : tContentPatch.Command.MsgCommand.StartCommandClientArg_Injector
         {
             public bool IsDebug = false;
