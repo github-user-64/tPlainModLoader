@@ -124,7 +124,11 @@ namespace tContentPatch.Content
                 UIMod.RemoveAllChildren();
                 ConsoleClear = false;
             }
-            ConsoleAdd?.ForEach(i => UIMod.Append(i));
+            if (ConsoleAdd != null)
+            {
+                foreach (UIElement i in ConsoleAdd) UIMod.Append(i);
+                ConsoleAdd = null;
+            }
 
             UIVersionNumber.TextColor = TextColor;
 
