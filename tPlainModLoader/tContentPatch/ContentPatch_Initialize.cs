@@ -1,11 +1,14 @@
 ﻿using System;
+using System.Diagnostics;
 using System.IO;
 using System.Reflection;
+using System.Threading;
 using System.Threading.Tasks;
 using tContentPatch.Content;
 using tContentPatch.Content.Menus.ModLoadException;
 using tContentPatch.Content.Menus.ModManager;
 using tContentPatch.ModLoad;
+using tContentPatch.ModPatch;
 using tContentPatch.Patch;
 using tContentPatch.Utils;
 using Terraria;
@@ -39,6 +42,7 @@ namespace tContentPatch
             Log.Add($"{nameof(ContentPatch)}:是否调试:{IsDebug}");
             Log.Add($"{nameof(ContentPatch)}:是否是服务端:{Main.dedServ}");
 
+            Initialize_Debugger();
             Initialize_CommandMsg();
             Initialize_ModDirectory();
             Initialize_AddPatch();
@@ -53,6 +57,24 @@ namespace tContentPatch
             {
                 LoaderControl.Load();
             }
+        }
+
+        private void Initialize_Debugger()
+        {
+            if (IsDebug != true) return;
+            if (Main.dedServ != true) return;
+
+            _ = Task.Run(() =>
+            {
+                while (true)
+                {
+                    Thread.Sleep(1);
+                    if (Debugger.IsAttached == true) continue;
+
+                    Log.Add($"{nameof(ContentPatch)}:调试器未连接, 执行退出");
+                    Environment.Exit(0);
+                }
+            });
         }
 
         private void Initialize_CommandMsg()
@@ -114,20 +136,20 @@ namespace tContentPatch
             gamePatch = new AddPatch(patchId_tContentPatch);
             gamePatch.AllPatch();
 
-            typePatch = new ModPatch.TypePatch();
-            typePatch.AddPatch(new ModPatch.Patch_Main());
-            typePatch.AddPatch(new ModPatch.Patch_Player());
-            typePatch.AddPatch(new ModPatch.Patch_NPC());
-            typePatch.AddPatch(new ModPatch.Patch_Item());
-            typePatch.AddPatch(new ModPatch.Patch_Projectile());
-            typePatch.AddPatch(new ModPatch.Patch_TileLightScanner());
-            typePatch.AddPatch(new ModPatch.Patch_RemadeChatMonitor());
-            typePatch.AddPatch(new ModPatch.Patch_WorldFile());
-            typePatch.AddPatch(new ModPatch.Patch_NetMessage());
-            typePatch.AddPatch(new ModPatch.Patch_MessageBuffer());
-            typePatch.AddPatch(new ModPatch.Patch_Chest());
-            typePatch.AddPatch(new ModPatch.Patch_RemoteClient());
-            typePatch.AddPatch(new ModPatch.Patch_WorldGen());
+            typePatch = new TypePatch();
+            typePatch.AddPatch(new Patch_Main());
+            typePatch.AddPatch(new Patch_Player());
+            typePatch.AddPatch(new Patch_NPC());
+            typePatch.AddPatch(new Patch_Item());
+            typePatch.AddPatch(new Patch_Projectile());
+            typePatch.AddPatch(new Patch_TileLightScanner());
+            typePatch.AddPatch(new Patch_RemadeChatMonitor());
+            typePatch.AddPatch(new Patch_WorldFile());
+            typePatch.AddPatch(new Patch_NetMessage());
+            typePatch.AddPatch(new Patch_MessageBuffer());
+            typePatch.AddPatch(new Patch_Chest());
+            typePatch.AddPatch(new Patch_RemoteClient());
+            typePatch.AddPatch(new Patch_WorldGen());
         }
 
         private void Initialize_ModDirectory()
@@ -163,7 +185,7 @@ namespace tContentPatch
                 {
                     try
                     {
-                        System.Threading.Thread.Sleep(1);
+                        Thread.Sleep(1);
                         string s = Console.ReadLine();//注入的没有控制台时这玩意会直接返回null
                         if (s == null) continue;
                         CommandRun(s);

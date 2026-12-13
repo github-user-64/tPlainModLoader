@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using tContentPatch.Content;
 using Terraria;
+using Terraria.UI;
 
 namespace tContentPatch.ModLoad
 {
@@ -145,6 +146,10 @@ namespace tContentPatch.ModLoad
             progressMax = mods.Count;
             stateText = "初始化版本号UI";
 
+            if (Main.dedServ != false) return;
+
+            List<UIElement> list = new List<UIElement>();
+
             foreach (ModObject i in mods)
             {
                 ++progressV;
@@ -153,11 +158,13 @@ namespace tContentPatch.ModLoad
 
                 foreach (Mod mod in i.inheritance_mod)
                 {
-                    Terraria.UI.UIElement ui = mod.GetVersionNumberUI(TitleInfo.GetMenuColor, TitleInfo.GetTextColor);
+                    UIElement ui = mod.GetVersionNumberUI(TitleInfo.GetMenuColor, TitleInfo.GetTextColor);
 
-                    if (ui != null) TitleInfo.Add(ui);
+                    if (ui != null) list.Add(ui);
                 }
             }
+
+            TitleInfo.Add(list);
         }
 
         private string GetModName(ModObject mo)

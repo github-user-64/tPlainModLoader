@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.OS;
 using System;
+using System.Collections.Generic;
 using tContentPatch.Content.UI;
 using Terraria;
 using Terraria.Audio;
@@ -69,6 +70,9 @@ namespace tContentPatch.Content
         private static UIStackPanel UIMod = null;
         private static UIText UIVersionNumber = null;
 
+        private static List<UIElement> ConsoleAdd = null;
+        private static bool ConsoleClear = false;
+
         private static Color MenuColor;
         private static Color TextColor;
 
@@ -115,6 +119,13 @@ namespace tContentPatch.Content
 
             //
 
+            if (ConsoleClear)
+            {
+                UIMod.RemoveAllChildren();
+                ConsoleClear = false;
+            }
+            ConsoleAdd?.ForEach(i => UIMod.Append(i));
+
             UIVersionNumber.TextColor = TextColor;
 
             UIMod.UpdateContainer_Width();
@@ -124,16 +135,15 @@ namespace tContentPatch.Content
             UI.Draw(Main.spriteBatch, Main.gameTimeCache);
         }
 
-        public static void Add(UIElement ui)
+        public static void Add(List<UIElement> uis)
         {
-            if (UIMod == null) return;
-
-            UIMod.Append(ui);
+            ConsoleAdd = uis;
         }
 
         public static void Clear()
         {
-            UIMod?.RemoveAllChildren();
+            ConsoleAdd = null;
+            ConsoleClear = true;
         }
 
         public static Color GetMenuColor() => MenuColor;
