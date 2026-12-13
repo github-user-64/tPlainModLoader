@@ -28,6 +28,9 @@ namespace tContentPatch.ModLoad
                 Initialize_SetupDrawInterfaceLayers();
                 CheckLoadCancel();
 
+                Initialize_VersionNumberUI(modObjects);
+                CheckLoadCancel();
+
                 return modObjects;
             }
             finally

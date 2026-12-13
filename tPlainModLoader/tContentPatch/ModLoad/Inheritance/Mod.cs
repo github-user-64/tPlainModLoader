@@ -1,6 +1,9 @@
 ﻿using CommandHelp;
+using Microsoft.Xna.Framework;
+using System;
 using System.Collections.Generic;
 using tContentPatch.ModLoad;
+using Terraria.UI;
 
 namespace tContentPatch
 {
@@ -34,5 +37,9 @@ namespace tContentPatch
         /// <see cref="CommandHelp"/>项目地址<a href="https://github.com/github-user-64/CommandHelp"/>
         /// </summary>
         public virtual List<CommandObject> GetCommands() => null;
+        /// <summary>
+        /// 获取用于显示版本号的UI
+        /// </summary>
+        public virtual UIElement GetVersionNumberUI(Func<Color> menuColor, Func<Color> textColor) => null;
     }
 }

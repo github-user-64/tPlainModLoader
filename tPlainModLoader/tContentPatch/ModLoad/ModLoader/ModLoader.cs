@@ -51,7 +51,11 @@ namespace tContentPatch.ModLoad
             }
             finally
             {
+                progressV = 0;
+                progressMax = 1;
                 stateText = "清理";
+
+                Content.TitleInfo.Clear();
 
                 Content.Network.ModNetworkPacket.Clear();
 

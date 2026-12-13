@@ -3,19 +3,20 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.OS;
 using System;
+using tContentPatch.Content.UI;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent;
+using Terraria.GameContent.UI.Elements;
 using Terraria.GameInput;
 using Terraria.ID;
-using Terraria.UI.Chat;
+using Terraria.UI;
 
 namespace tContentPatch.Content
 {
-    internal class TitleInfo
+    internal static class TitleInfo
     {
         [HarmonyPatch(typeof(Main), "DrawSocialMediaButtons")]
-        public static class MainPatch_DrawSocialMediaButtons
+        private static class MainPatch_DrawSocialMediaButtons
         {
             private static TitleLinkButton[] buttons = null;
 
@@ -44,7 +45,7 @@ namespace tContentPatch.Content
         }
 
         [HarmonyPatch(typeof(Main), "DrawVersionNumber")]
-        public static class MainPatch_DrawVersionNumber
+        private static class MainPatch_DrawVersionNumber
         {
             internal static void Postfix(Color menuColor, float upBump)
             {
@@ -57,37 +58,86 @@ namespace tContentPatch.Content
                 if (!WorldGen.drunkWorldGen)
                 {
                     off += 20;
-                    off += 20;
-                    DrawVersionNumber(menuColor, Main.screenHeight - off);
+                    off += 2;
+                    DrawVersionNumber(menuColor, off);
                 }
             }
         }
 
+        private static UserInterface UI = null;
+        private static UIStackPanel UISP = null;
+        private static UIStackPanel UIMod = null;
+        private static UIText UIVersionNumber = null;
+
+        private static Color MenuColor;
+        private static Color TextColor;
+
         private static void DrawVersionNumber(Color menuColor, float upBump)
         {
+            if (UI == null)
+            {
+                UI = new UserInterface();
+
+                UIState state = new UIState();
+                state.IgnoresMouseInteraction = true;
+                UI.SetState(state);
+
+                UISP = new UIStackPanel();
+                UISP.VAlign = 1f;
+                UISP.MarginLeft = 10f;
+                UISP.ItemMargin = 2f;
+                UISP.IsAutoUpdateSize = true;
+                state.Append(UISP);
+
+                UIMod = new UIStackPanel();
+                UIMod.ItemMargin = 2f;
+                UIMod.IsAutoUpdateSize = true;
+                UISP.Append(UIMod);
+
+                UIVersionNumber = new UIText(string.Empty);
+                UISP.Append(UIVersionNumber);
+            }
+
+            UISP.MarginBottom = upBump;
+
+            //
+
             string text = $"tPlainModLoader v{ContentPatch.VersionTPlainModLoader}";
             if (ContentPatch.NoPublic == false) text += " NoPublic";
+            if (UIVersionNumber.Text != text) UIVersionNumber.SetText(text);
 
-            Vector2 pos = new Vector2(10, upBump);
+            MenuColor = menuColor;
+            TextColor = MenuColor;
+            TextColor.R = (byte)((byte.MaxValue + TextColor.R) / 2);
+            TextColor.G = (byte)((byte.MaxValue + TextColor.R) / 2);
+            TextColor.B = TextColor.G;
+            TextColor.A = (byte)(TextColor.A * 0.3f);
 
-            Color colorShadow = Color.Black;
-            colorShadow.A = (byte)(colorShadow.A * 0.3f);
+            //
 
-            Color color = menuColor;
-            color.R = (byte)((byte.MaxValue + color.R) / 2);
-            color.G = (byte)((byte.MaxValue + color.R) / 2);
-            color.B = color.G;
-            color.A = (byte)(color.A * 0.3f);
+            UIVersionNumber.TextColor = TextColor;
 
-            //List<TextSnippet> snippets = ChatManager.ParseMessage(text, color);
-            //ChatManager.ConvertNormalSnippets(snippets);
-
-            ChatManager.DrawColorCodedStringShadow(Main.spriteBatch, FontAssets.MouseText.Value, text,
-                pos, colorShadow, 0f, Vector2.Zero, Vector2.One);
-
-            ChatManager.DrawColorCodedString(Main.spriteBatch, FontAssets.MouseText.Value, text,
-                pos, color, 0f, Vector2.Zero, Vector2.One);
+            UIMod.UpdateContainer_Width();
+            UISP.UpdateContainer_Width();
+            UI.Update(Main.gameTimeCache);
+            UI.Recalculate();
+            UI.Draw(Main.spriteBatch, Main.gameTimeCache);
         }
+
+        public static void Add(UIElement ui)
+        {
+            if (UIMod == null) return;
+
+            UIMod.Append(ui);
+        }
+
+        public static void Clear()
+        {
+            UIMod?.RemoveAllChildren();
+        }
+
+        public static Color GetMenuColor() => MenuColor;
+        public static Color GetTextColor() => TextColor;
 
         private class TitleLinkButton
         {
