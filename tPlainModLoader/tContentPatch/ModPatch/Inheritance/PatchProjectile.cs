@@ -1,16 +1,13 @@
 ﻿using Microsoft.Xna.Framework;
+using tContentPatch.ModLoad;
 using Terraria;
 using Terraria.DataStructures;
 
 namespace tContentPatch
 {
     /// <summary/>
-    public abstract class PatchProjectile
+    public abstract class PatchProjectile : ModType
     {
-        /// <summary>
-        /// <see cref="ModSetting.Load(object)"/>后调用
-        /// </summary>
-        public virtual void Initialize() { }
         /// <summary>
         /// <see cref="Projectile.Update(int)"/>前调用
         /// </summary>

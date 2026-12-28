@@ -1,16 +1,13 @@
 ﻿using Microsoft.Xna.Framework;
+using tContentPatch.ModLoad;
 using Terraria;
 using Terraria.Utilities;
 
 namespace tContentPatch
 {
     /// <summary/>
-    public abstract class PatchTileLightScanner
+    public abstract class PatchTileLightScanner : ModType
     {
-        /// <summary>
-        /// <see cref="ModSetting.Load(object)"/>后调用
-        /// </summary>
-        public virtual void Initialize() { }
         /// <summary/>
         public virtual void ApplyTileLightPrefix(Tile tile, int x, int y, ref FastRandom localRandom, ref Vector3 lightColor) { }
         /// <summary/>

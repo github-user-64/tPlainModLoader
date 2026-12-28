@@ -1,14 +1,11 @@
-﻿using Terraria;
+﻿using tContentPatch.ModLoad;
+using Terraria;
 
 namespace tContentPatch
 {
     /// <summary/>
-    public abstract class PatchMessageBuffer
+    public abstract class PatchMessageBuffer : ModType
     {
-        /// <summary>
-        /// <see cref="ModSetting.Load(object)"/>后调用
-        /// </summary>
-        public virtual void Initialize() { }
         /// <summary>
         /// 如果返回<see langword="false"/>那么以下方法不会被调用:
         /// <para/>原版<see cref="MessageBuffer.GetData(int, int, out int)"/>

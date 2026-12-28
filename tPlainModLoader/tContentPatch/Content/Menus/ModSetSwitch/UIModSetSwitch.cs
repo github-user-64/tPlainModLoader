@@ -64,7 +64,8 @@ namespace tContentPatch.Content.Menus.ModSetSwitch
 
                 v.Item1 = $"{mo.info?.name ?? mo.config.key}";
 
-                bool? hasui = mo.inheritance_setting?.Exists(i => i.HasUI);
+                //bool? hasui = mo.inheritance_setting?.Exists(i => i.HasUI);
+                bool? hasui = ModInstances.Get<ModSetting>(mo)?.Exists(i => i.HasUI);
 
                 if (hasui == true)
                 {
@@ -81,7 +82,8 @@ namespace tContentPatch.Content.Menus.ModSetSwitch
 
         private void InitializeModSetList(ModObject mo)
         {
-            List<ModSetting> mss = mo.inheritance_setting.Where(i => i.HasUI).ToList();
+            //List<ModSetting> mss = mo.inheritance_setting.Where(i => i.HasUI).ToList();
+            List<ModSetting> mss = ModInstances.Get<ModSetting>(mo)?.Where(i => i.HasUI).ToList();
             List<(string, Action, bool)> list = new List<(string, Action, bool)>();
 
             foreach (ModSetting ms in mss)

@@ -1,15 +1,12 @@
-﻿using Terraria;
+﻿using tContentPatch.ModLoad;
+using Terraria;
 using Terraria.DataStructures;
 
 namespace tContentPatch
 {
     /// <summary/>
-    public abstract class PatchNPC
+    public abstract class PatchNPC : ModType
     {
-        /// <summary>
-        /// <see cref="ModSetting.Load(object)"/>后调用
-        /// </summary>
-        public virtual void Initialize() { }
         /// <summary>
         /// <see cref="NPC.UpdateNPC(int)"/>前调用
         /// </summary>

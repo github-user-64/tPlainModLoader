@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 
 namespace tContentPatch.ModLoad
 {
@@ -24,4 +25,9 @@ namespace tContentPatch.ModLoad
         Canceling,
         Unloading,
     }
+
+    /// <summary>
+    /// 是用于取消模组加载而抛出的异常
+    /// </summary>
+    internal class ModLoadCancelException : Exception { }
 }

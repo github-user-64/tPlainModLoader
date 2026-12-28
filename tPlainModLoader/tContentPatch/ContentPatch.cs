@@ -1,42 +1,40 @@
 ﻿using CommandHelp;
+using HarmonyLib;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
 using tContentPatch.Command;
 using tContentPatch.ModLoad;
-using tContentPatch.Patch;
 using Terraria;
 
 namespace tContentPatch
 {
     public partial class ContentPatch
     {
+        private static FieldInfo reflection_Terraria_Main_inRun = null;
+
         /// <summary/>
         public readonly static string VersionTPlainModLoader = "1-beta19-t1.4.6.2";
+
         /// <summary/>
         public static string ModDirectory { get; private set; } = null;
         /// <summary/>
         public static bool Initialized { get; private set; } = false;
         /// <summary/>
         public static bool NoPublic = true;
-
-        internal const string patchId_tContentPatch = "tContentPatch.gamePatch";
-        internal const string patchId_mod = "tContentPatch.mod.patch";
-
-        private static ContentPatch Instance = null;
-
-        private static AddPatch gamePatch = null;
-        internal static ModPatch.TypePatch typePatch = null;
-
-        private static FieldInfo reflection_Terraria_Main_inRun = null;
-
-        internal static bool IsDebug = false;
+        /// <summary/>
+        public static bool IsDebug { get; protected set; } = false;
+        /// <summary/>
+        protected static ContentPatch Instance = null;
+        /// <summary/>
+        protected static Harmony harmony = null;
 
 
         /// <summary>
         /// 不允许用正常方式创建
         /// </summary>
         private ContentPatch() { }
+
 
         /// <summary/>
         public bool CanInitialize()

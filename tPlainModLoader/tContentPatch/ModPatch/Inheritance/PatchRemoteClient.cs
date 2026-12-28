@@ -1,14 +1,11 @@
-﻿using Terraria;
+﻿using tContentPatch.ModLoad;
+using Terraria;
 
 namespace tContentPatch
 {
     /// <summary/>
-    public abstract class PatchRemoteClient
+    public abstract class PatchRemoteClient : ModType
     {
-        /// <summary>
-        /// <see cref="ModSetting.Load(object)"/>后调用
-        /// </summary>
-        public virtual void Initialize() { }
         /// <summary>
         /// 重置连接前
         /// <para/>获取离线玩家信息: if (This.IsActive) Main.player[This.Id].name

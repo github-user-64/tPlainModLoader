@@ -22,13 +22,13 @@ namespace tContentPatch.ModLoad
                 modObjects = loadInstance.Load();
                 CheckLoadCancel();
 
-                Initialize_Mod(modObjects);
+                Initialize_Mod();
                 CheckLoadCancel();
 
                 Initialize_SetupDrawInterfaceLayers();
                 CheckLoadCancel();
 
-                Initialize_VersionNumberUI(modObjects);
+                Initialize_VersionNumberUI();
                 CheckLoadCancel();
 
                 return modObjects;

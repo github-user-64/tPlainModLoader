@@ -29,68 +29,29 @@ namespace tContentPatch.ModLoad
 
             foreach (ModObject mo in mos)
             {
-                try
+                if (mo.assembly == null) continue;
+
+                stateText = $"创建模组实例:{mo.info?.name ?? mo.config.key}";
+
+                foreach (Type i in ModInstances.Types)
                 {
-                    if (mo.assembly == null) continue;
-
-                    stateText = $"创建模组实例:{mo.info?.name ?? mo.config.key}";
-
                     CheckLoadCancel();
-                    mo.inheritance_mod = Utils.CreateInstance<Mod>(mo.assembly);
 
-                    CheckLoadCancel();
-                    mo.inheritance_setting = Utils.CreateInstance<ModSetting>(mo.assembly);
+                    try
+                    {
+                        List<ModType> objs = LoaderUtils.CreateInstance(i, mo.assembly);
+                        if (objs == null) continue;
 
-                    CheckLoadCancel();
-                    mo.inheritance_netPacket = Utils.CreateInstance<ModNetPacket>(mo.assembly);
-
-                    CheckLoadCancel();
-                    mo.inheritance_patchMain = Utils.CreateInstance<PatchMain>(mo.assembly);
-
-                    CheckLoadCancel();
-                    mo.inheritance_patchPlayer = Utils.CreateInstance<PatchPlayer>(mo.assembly);
-
-                    CheckLoadCancel();
-                    mo.inheritance_patchNPC = Utils.CreateInstance<PatchNPC>(mo.assembly);
-
-                    CheckLoadCancel();
-                    mo.inheritance_patchItem = Utils.CreateInstance<PatchItem>(mo.assembly);
-
-                    CheckLoadCancel();
-                    mo.inheritance_patchProjectile = Utils.CreateInstance<PatchProjectile>(mo.assembly);
-
-                    CheckLoadCancel();
-                    mo.inheritance_patchTileLightScanner = Utils.CreateInstance<PatchTileLightScanner>(mo.assembly);
-
-                    CheckLoadCancel();
-                    mo.inheritance_patchRemadeChatMonitor = Utils.CreateInstance<PatchRemadeChatMonitor>(mo.assembly);
-
-                    CheckLoadCancel();
-                    mo.inheritance_patchWorldFile = Utils.CreateInstance<PatchWorldFile>(mo.assembly);
-
-                    CheckLoadCancel();
-                    mo.inheritance_patchNetMessage = Utils.CreateInstance<PatchNetMessage>(mo.assembly);
-
-                    CheckLoadCancel();
-                    mo.inheritance_patchMessageBuffer = Utils.CreateInstance<PatchMessageBuffer>(mo.assembly);
-
-                    CheckLoadCancel();
-                    mo.inheritance_patchChest = Utils.CreateInstance<PatchChest>(mo.assembly);
-
-                    CheckLoadCancel();
-                    mo.inheritance_patchRemoteClient = Utils.CreateInstance<PatchRemoteClient>(mo.assembly);
-
-                    CheckLoadCancel();
-                    mo.inheritance_patchWorldGen = Utils.CreateInstance<PatchWorldGen>(mo.assembly);
+                        foreach (ModType obj in objs) obj.Mod = mo;
+                        ModInstances.Add(i, objs);
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new Exception($"创建模组实例失败:{stateText}", ex);
+                    }
                 }
-                catch (Exception ex)
-                {
-                    throw new Exception($"创建模组实例失败:{stateText}", ex);
-                }
-                finally
-                {
-                    ++progressV;
-                }
+
+                ++progressV;
             }
         }
 

@@ -1,16 +1,11 @@
 ﻿using HarmonyLib;
-using System.Collections.Generic;
 using Terraria;
 
 namespace tContentPatch.ModPatch
 {
     [HarmonyPatch(typeof(Terraria.IO.WorldFile))]
-    internal class Patch_WorldFile : ListCopy<PatchWorldFile>
+    internal class Patch_WorldFile : PatchLoader<PatchWorldFile>
     {
-        private static List<PatchWorldFile> mod = new List<PatchWorldFile>();
-
-        public Patch_WorldFile() : base(mod) { }
-
         [HarmonyPatch("_SaveWorld")]
         [HarmonyPrefix]
         public static void SaveWorldPrefix(bool useCloudSaving, bool resetTime, bool useTemps, bool canBeSkipped)

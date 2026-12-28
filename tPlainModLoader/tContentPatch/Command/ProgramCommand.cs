@@ -70,22 +70,16 @@ namespace tContentPatch.Command
         {
             try
             {
-                List<ModObject> mos = ContentPatch.GetModObjects();
-                if (mos == null) return null;
+                List<CommandObject> cos = new List<CommandObject>();
 
-                List<CommandObject> cos_mod = new List<CommandObject>();
-
-                foreach (ModObject mo in mos)
+                ModInstances<Mod>.For(i =>
                 {
-                    for (int i = 0; i < mo?.inheritance_mod?.Count; ++i)
-                    {
-                        List<CommandObject> cosMod = mo.inheritance_mod[i].GetCommands();
-                        if (cosMod == null) continue;
-                        cos_mod.AddRange(cosMod);
-                    }
-                }
+                    List<CommandObject> mod = i.GetCommands();
 
-                return cos_mod;
+                    if (mod != null) cos.AddRange(mod);
+                });
+
+                return cos;
             }
             catch (Exception ex)
             {

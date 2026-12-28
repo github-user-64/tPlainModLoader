@@ -1,11 +1,12 @@
 ﻿using System.IO;
 using tContentPatch.Content.Network;
+using tContentPatch.ModLoad;
 using Terraria.Net;
 
 namespace tContentPatch
 {
     /// <summary/>
-    public abstract class ModNetPacket
+    public abstract class ModNetPacket : ModType
     {
         internal readonly string key = null;
 
@@ -15,10 +16,6 @@ namespace tContentPatch
             key = GetType().FullName;
         }
 
-        /// <summary>
-        /// <see cref="ModSetting.Load(object)"/>后调用
-        /// </summary>
-        public virtual void Initialize() { }
         /// <summary>
         /// 收到消息时
         /// </summary>

@@ -1,7 +1,6 @@
 ﻿using HarmonyLib;
 using Microsoft.Xna.Framework;
 using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.Items;
@@ -9,12 +8,8 @@ using Terraria.GameContent.Items;
 namespace tContentPatch.ModPatch
 {
     [HarmonyPatch(typeof(Item))]
-    internal class Patch_Item : ListCopy<PatchItem>
+    internal class Patch_Item : PatchLoader<PatchItem>
     {
-        private static List<PatchItem> mod = new List<PatchItem>();
-
-        public Patch_Item() : base(mod) { }
-
         [HarmonyPatch("SetDefaults")]
         [HarmonyPrefix]
         public static void SetDefaultsPrefix(Item __instance, int Type, ItemVariant variant)

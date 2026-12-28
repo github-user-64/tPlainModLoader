@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HarmonyLib;
+using System;
 using System.Diagnostics;
 using System.IO;
 using System.Reflection;
@@ -8,8 +9,6 @@ using tContentPatch.Content;
 using tContentPatch.Content.Menus.ModLoadException;
 using tContentPatch.Content.Menus.ModManager;
 using tContentPatch.ModLoad;
-using tContentPatch.ModPatch;
-using tContentPatch.Patch;
 using tContentPatch.Utils;
 using Terraria;
 
@@ -88,7 +87,7 @@ namespace tContentPatch
             LoadAssembly la = new LoadAssembly(lc);
             Intercept intercept = new Intercept(la);
             LoadInstance li = new LoadInstance(intercept);//在实例化模组对象前拦截
-            ModLoader ml = new ModLoader(li, patchId_mod);
+            ModLoader ml = new ModLoader(li);
 
             LoaderControl.SetModLoader(ml, intercept);
             //加载时
@@ -133,23 +132,8 @@ namespace tContentPatch
         {
             CheckNetplayConnect();
 
-            gamePatch = new AddPatch(patchId_tContentPatch);
-            gamePatch.AllPatch();
-
-            typePatch = new TypePatch();
-            typePatch.AddPatch(new Patch_Main());
-            typePatch.AddPatch(new Patch_Player());
-            typePatch.AddPatch(new Patch_NPC());
-            typePatch.AddPatch(new Patch_Item());
-            typePatch.AddPatch(new Patch_Projectile());
-            typePatch.AddPatch(new Patch_TileLightScanner());
-            typePatch.AddPatch(new Patch_RemadeChatMonitor());
-            typePatch.AddPatch(new Patch_WorldFile());
-            typePatch.AddPatch(new Patch_NetMessage());
-            typePatch.AddPatch(new Patch_MessageBuffer());
-            typePatch.AddPatch(new Patch_Chest());
-            typePatch.AddPatch(new Patch_RemoteClient());
-            typePatch.AddPatch(new Patch_WorldGen());
+            harmony = new Harmony("tContentPatch.GamePatch");
+            harmony.PatchAll();
         }
 
         private void Initialize_ModDirectory()

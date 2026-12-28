@@ -14,7 +14,12 @@ namespace tContentPatch.Content.Network
 
         public static void Register(List<ModNetPacket> mod)
         {
-            mod?.ForEach(i => kv.Add(i.key, i));
+            mod.ForEach(i => Register(i));
+        }
+
+        public static void Register(ModNetPacket mod)
+        {
+            kv.Add(mod.key, mod);
         }
 
         public static void Deserialize(BinaryReader reader, int userId)

@@ -1,4 +1,5 @@
-﻿using Terraria;
+﻿using tContentPatch.ModLoad;
+using Terraria;
 using Terraria.DataStructures;
 using Terraria.IO;
 using Terraria.Localization;
@@ -6,12 +7,8 @@ using Terraria.Localization;
 namespace tContentPatch
 {
     /// <summary/>
-    public abstract class PatchPlayer
+    public abstract class PatchPlayer : ModType
     {
-        /// <summary>
-        /// <see cref="ModSetting.Load(object)"/>后调用
-        /// </summary>
-        public virtual void Initialize() { }
         /// <summary>
         /// <see cref="Player.Update(int)"/>前调用
         /// </summary>

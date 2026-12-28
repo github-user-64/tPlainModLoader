@@ -1,14 +1,11 @@
 ﻿using Microsoft.Xna.Framework;
+using tContentPatch.ModLoad;
 
 namespace tContentPatch
 {
     /// <summary/>
-    public abstract class PatchRemadeChatMonitor
+    public abstract class PatchRemadeChatMonitor : ModType
     {
-        /// <summary>
-        /// <see cref="ModSetting.Load(object)"/>后调用
-        /// </summary>
-        public virtual void Initialize() { }
         /// <summary/>
         public virtual void DrawChatPrefix(bool drawingPlayerChat) { }
         /// <summary/>

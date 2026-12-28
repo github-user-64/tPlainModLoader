@@ -10,7 +10,7 @@ namespace tContentPatch
     /// <summary>
     /// 模组设置
     /// </summary>
-    public abstract class ModSetting
+    public abstract class ModSetting : ModType
     {
         /// <summary>
         /// 需要保存

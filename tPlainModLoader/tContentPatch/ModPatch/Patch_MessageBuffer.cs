@@ -1,17 +1,12 @@
 ﻿using HarmonyLib;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 
 namespace tContentPatch.ModPatch
 {
     [HarmonyPatch(typeof(MessageBuffer))]
-    internal class Patch_MessageBuffer : ListCopy<PatchMessageBuffer>
+    internal class Patch_MessageBuffer : PatchLoader<PatchMessageBuffer>
     {
-        private static List<PatchMessageBuffer> mod = new List<PatchMessageBuffer>();
-
-        public Patch_MessageBuffer() : base(mod) { }
-
         [HarmonyPatch("GetData")]
         [HarmonyPrefix]
         public static bool GetDataPrefix(MessageBuffer __instance, int start, int length, int messageType)

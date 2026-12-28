@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
+using tContentPatch.ModLoad;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.Items;
@@ -6,12 +7,8 @@ using Terraria.GameContent.Items;
 namespace tContentPatch
 {
     /// <summary/>
-    public abstract class PatchItem
+    public abstract class PatchItem : ModType
     {
-        /// <summary>
-        /// <see cref="ModSetting.Load(object)"/>后调用
-        /// </summary>
-        public virtual void Initialize() { }
         /// <summary/>
         public virtual void SetDefaultsPrefix(Item This, int Type, ItemVariant variant) { }
         /// <summary/>

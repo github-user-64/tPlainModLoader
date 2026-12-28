@@ -12,12 +12,8 @@ using Terraria.UI;
 namespace tContentPatch.ModPatch
 {
     [HarmonyPatch(typeof(Main))]
-    internal class Patch_Main : ListCopy<PatchMain>
+    internal class Patch_Main : PatchLoader<PatchMain>
     {
-        private static List<PatchMain> mod = new List<PatchMain>();
-
-        public Patch_Main() : base(mod) { }
-
         #region
         private static FieldInfo _gameInterfaceLayers_fi = null;
         #endregion

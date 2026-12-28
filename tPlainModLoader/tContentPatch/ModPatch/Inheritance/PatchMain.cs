@@ -1,17 +1,14 @@
 ﻿using Microsoft.Xna.Framework;
 using System.Collections.Generic;
+using tContentPatch.ModLoad;
 using Terraria;
 using Terraria.UI;
 
 namespace tContentPatch
 {
     /// <summary/>
-    public abstract class PatchMain
+    public abstract class PatchMain : ModType
     {
-        /// <summary>
-        /// <see cref="ModSetting.Load(object)"/>后调用
-        /// </summary>
-        public virtual void Initialize() { }
         /// <summary>
         /// 进入世界时, 仅在单人和客户端有效
         /// </summary>

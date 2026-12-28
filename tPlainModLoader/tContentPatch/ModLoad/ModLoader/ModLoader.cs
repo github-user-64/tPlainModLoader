@@ -1,15 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using tContentPatch.Patch;
 
 namespace tContentPatch.ModLoad
 {
     internal partial class ModLoader
     {
         private readonly IModLoader loadInstance = null;
-        private readonly string patchId = null;
-        private readonly IAddPatch modPatch = null;
         private List<ModObject> modObjects = null;
 
         private bool isCancel = false;
@@ -19,35 +16,28 @@ namespace tContentPatch.ModLoad
         private int progressV = 0;
         private int progressMax = 0;
 
-        public ModLoader(IModLoader loadInstance, string patchId)
+        public ModLoader(IModLoader loadInstance)
         {
             if (loadInstance == null) throw new ArgumentNullException(nameof(loadInstance));
-            if (patchId == null) throw new ArgumentNullException(nameof(patchId));
             this.loadInstance = loadInstance;
-            this.patchId = patchId;
-
-            modPatch = new AddPatch(this.patchId);
         }
 
         private void UnloadMod(List<ModObject> mods)
         {
             progressV = 0;
-            progressMax = (mods?.Count ?? 0) + 1;
+            progressMax = ModInstances.Count;
             stateText = "卸载";
 
             try
             {
-                if (mods != null)
+                ModInstances.ForReverse(i =>
                 {
-                    foreach (ModObject mo in mods)
-                    {
-                        stateText = $"卸载模组:{GetModName(mo)}";
+                    stateText = $"模组卸载:{i.Mod.DisplayName}";
 
-                        Utils.ForHelp(mo.inheritance_mod, item => item.Unload(), mo, "卸载模组时失败:[{0}]:{1}");
+                    i.Unload();
 
-                        ++progressV;
-                    }
-                }
+                    ++progressV;
+                });
             }
             finally
             {
@@ -55,12 +45,11 @@ namespace tContentPatch.ModLoad
                 progressMax = 1;
                 stateText = "清理";
 
+                ModInstances.Unload();
+
                 Content.TitleInfo.Clear();
 
                 Content.Network.ModNetworkPacket.Clear();
-
-                ContentPatch.typePatch.ClearAllPatch();
-                PatchUtil.ClearPathc(patchId);
 
                 tContentPatch.Utils.AssemblyResource.Reset();
 
@@ -73,7 +62,7 @@ namespace tContentPatch.ModLoad
             if (isCancel) throw new TaskCanceledException();
         }
 
-        private void LoadModSet(ModObject mo, ModSetting ms)
+        private void LoadModSet(ModSetting ms)
         {
             ms.Load(ms.Read());
         }

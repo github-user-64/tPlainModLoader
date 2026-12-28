@@ -1,16 +1,13 @@
 ﻿using System;
+using tContentPatch.ModLoad;
 using Terraria;
 using Terraria.ID;
 
 namespace tContentPatch
 {
     /// <summary/>
-    public abstract class PatchWorldGen
+    public abstract class PatchWorldGen : ModType
     {
-        /// <summary>
-        /// <see cref="ModSetting.Load(object)"/>后调用
-        /// </summary>
-        public virtual void Initialize() { }
         /// <summary>
         /// 能否转化为对应生物群系
         /// <para/><paramref name="conversionType"/>对应<see cref="BiomeConversionID"/>

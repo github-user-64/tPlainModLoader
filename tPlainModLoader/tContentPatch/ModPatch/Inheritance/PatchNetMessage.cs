@@ -1,15 +1,12 @@
-﻿using Terraria;
+﻿using tContentPatch.ModLoad;
+using Terraria;
 using Terraria.Localization;
 
 namespace tContentPatch
 {
     /// <summary/>
-    public abstract class PatchNetMessage
+    public abstract class PatchNetMessage : ModType
     {
-        /// <summary>
-        /// <see cref="ModSetting.Load(object)"/>后调用
-        /// </summary>
-        public virtual void Initialize() { }
         /// <summary>
         /// <see cref="NetMessage.SendData(int, int, int, NetworkText, int, float, float, float, int, int, int)"/>前调用
         /// </summary>

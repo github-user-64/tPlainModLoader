@@ -1,19 +1,14 @@
 ﻿using HarmonyLib;
 using Microsoft.Xna.Framework;
 using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
 
 namespace tContentPatch.ModPatch
 {
     [HarmonyPatch(typeof(Projectile))]
-    internal class Patch_Projectile : ListCopy<PatchProjectile>
+    internal class Patch_Projectile : PatchLoader<PatchProjectile>
     {
-        private static List<PatchProjectile> mod = new List<PatchProjectile>();
-
-        public Patch_Projectile() : base(mod) { }
-
         [HarmonyPatch("Update")]
         [HarmonyPrefix]
         public static void UpdatePrefix(Projectile __instance, int i)

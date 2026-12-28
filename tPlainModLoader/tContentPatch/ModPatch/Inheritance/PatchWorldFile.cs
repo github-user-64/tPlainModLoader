@@ -1,12 +1,10 @@
-﻿namespace tContentPatch
+﻿using tContentPatch.ModLoad;
+
+namespace tContentPatch
 {
     /// <summary/>
-    public abstract class PatchWorldFile
+    public abstract class PatchWorldFile : ModType
     {
-        /// <summary>
-        /// <see cref="ModSetting.Load(object)"/>后调用
-        /// </summary>
-        public virtual void Initialize() { }
         /// <summary>
         /// 保存世界前, 单人和服务端有效
         /// </summary>

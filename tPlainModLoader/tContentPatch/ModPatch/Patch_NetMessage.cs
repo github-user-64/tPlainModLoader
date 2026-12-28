@@ -1,5 +1,4 @@
 ﻿using HarmonyLib;
-using System.Collections.Generic;
 using tContentPatch.Content.Network;
 using Terraria;
 using Terraria.Localization;
@@ -7,12 +6,8 @@ using Terraria.Localization;
 namespace tContentPatch.ModPatch
 {
     [HarmonyPatch(typeof(NetMessage))]
-    internal class Patch_NetMessage : ListCopy<PatchNetMessage>
+    internal class Patch_NetMessage : PatchLoader<PatchNetMessage>
     {
-        private static List<PatchNetMessage> mod = new List<PatchNetMessage>();
-
-        public Patch_NetMessage() : base(mod) { }
-
         [HarmonyPatch("SendData")]
         [HarmonyPrefix]
         public static void SendDataPrefix(int msgType, int remoteClient, int ignoreClient, NetworkText text,

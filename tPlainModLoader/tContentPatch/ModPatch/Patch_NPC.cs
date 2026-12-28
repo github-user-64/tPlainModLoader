@@ -1,17 +1,12 @@
 ﻿using HarmonyLib;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
 
 namespace tContentPatch.ModPatch
 {
     [HarmonyPatch(typeof(NPC))]
-    internal class Patch_NPC : ListCopy<PatchNPC>
+    internal class Patch_NPC : PatchLoader<PatchNPC>
     {
-        private static List<PatchNPC> mod = new List<PatchNPC>();
-
-        public Patch_NPC() : base(mod) { }
-
         [HarmonyPatch("UpdateNPC")]
         [HarmonyPrefix]
         public static void UpdateNPCPrefix(NPC __instance, int i)

@@ -1,6 +1,5 @@
 ﻿using HarmonyLib;
 using System;
-using System.Collections.Generic;
 using tContentPatch.Utils;
 using Terraria;
 using Terraria.DataStructures;
@@ -10,12 +9,8 @@ using Terraria.Localization;
 namespace tContentPatch.ModPatch
 {
     [HarmonyPatch(typeof(Player))]
-    internal class Patch_Player : ListCopy<PatchPlayer>
+    internal class Patch_Player : PatchLoader<PatchPlayer>
     {
-        private static List<PatchPlayer> mod = new List<PatchPlayer>();
-
-        public Patch_Player() : base(mod) { }
-
         [HarmonyPatch("Update")]
         [HarmonyPrefix]
         public static void UpdatePrefix(Player __instance, int i)

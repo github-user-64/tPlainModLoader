@@ -1,19 +1,14 @@
 ﻿using HarmonyLib;
 using Microsoft.Xna.Framework;
 using System;
-using System.Collections.Generic;
 using tContentPatch.Utils;
 using Terraria.GameContent.UI.Chat;
 
 namespace tContentPatch.ModPatch
 {
     [HarmonyPatch(typeof(RemadeChatMonitor))]
-    internal class Patch_RemadeChatMonitor : ListCopy<PatchRemadeChatMonitor>
+    internal class Patch_RemadeChatMonitor : PatchLoader<PatchRemadeChatMonitor>
     {
-        private static List<PatchRemadeChatMonitor> mod = new List<PatchRemadeChatMonitor>();
-
-        public Patch_RemadeChatMonitor() : base(mod) { }
-
         [HarmonyPatch("DrawChat")]
         [HarmonyPrefix]
         public static void DrawChatPrefix(bool drawingPlayerChat)
