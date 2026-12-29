@@ -12,9 +12,9 @@ namespace DeadEffect
         public static ModObject mo { get; internal set; } = null;
         public static IAssetRepository Asset { get; internal set; } = null;
 
-        public override void Load(ModObject mo)
+        public override void Load()
         {
-            ThisMod.mo = mo;
+            ThisMod.mo = this.Mod;
 
             LoadAssetReader(ThisMod.mo);
 

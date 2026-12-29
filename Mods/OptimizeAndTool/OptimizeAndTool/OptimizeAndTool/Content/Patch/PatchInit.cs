@@ -1,6 +1,5 @@
 ﻿using HarmonyLib;
 using tContentPatch;
-using tContentPatch.Patch;
 
 namespace OptimizeAndTool.Content.Patch
 {
@@ -9,7 +8,7 @@ namespace OptimizeAndTool.Content.Patch
         private const string patchId = "tPlainModLoader.Mod.OptimizeAndTool.gamePatch";//修补的id
         private Harmony harmony = null;
 
-        public override void AddPatch(IAddPatch addPatch)//添加修补
+        public override void AddPatch()//添加修补
         {
             harmony = new Harmony(patchId);
             harmony.PatchAll();//修补全部
