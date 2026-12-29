@@ -16,7 +16,7 @@ namespace QuickSetting.QuickSetting
         private static UIQuickSetting ui_qs = null;
         private static List<string> keyOrder = null;
 
-        public override void Load(ModObject mo)
+        public override void Load()
         {
             if (Main.dedServ) return;
 

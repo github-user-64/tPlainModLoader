@@ -7,9 +7,9 @@ namespace AccessoryBox
     {
         public static ModObject mo { get; protected set; } = null;
 
-        public override void Load(ModObject mo)
+        public override void Load()
         {
-            ThisMod.mo = mo;
+            ThisMod.mo = this.Mod;
         }
     }
 }

@@ -10,7 +10,7 @@ namespace OptimizeAndTool.Content
         private int g = 85 * 2;
         private int b = 85 * 3;
 
-        public override void Load(ModObject mo)
+        public override void Load()
         {
             ItemToolTipAdditional.ItemInfo.Add(item =>
             {

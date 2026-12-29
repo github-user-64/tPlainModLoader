@@ -21,7 +21,7 @@ namespace OptimizeAndTool.Content.Patch
 
         private static UIElement MyUI = null;
 
-        public override void Load(ModObject mo) => Init();
+        public override void Load() => Init();
 
         public override void Unload() => MyUI?.Remove();
 
