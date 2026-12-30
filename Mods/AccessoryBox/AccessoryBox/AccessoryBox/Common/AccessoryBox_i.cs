@@ -37,9 +37,9 @@ namespace AccessoryBox.Common
             return armor;
         }
 
-        public void Load()
+        public void LoadData()
         {
-            List<Item> items = ItemDataLoad.LoadData();
+            List<Item> items = ItemDataLoad.LoadData(Mod);
 
             if (items == null)
             {
@@ -53,9 +53,9 @@ namespace AccessoryBox.Common
             OnLoaded?.Invoke();
         }
 
-        public void Save()
+        public void SaveData()
         {
-            ItemDataLoad.SaveData(armor);
+            ItemDataLoad.SaveData(Mod, armor);
             Config.Instance?.Save();
         }
 

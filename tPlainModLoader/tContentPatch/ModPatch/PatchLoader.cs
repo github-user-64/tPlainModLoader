@@ -4,9 +4,9 @@ namespace tContentPatch.ModPatch
 {
     internal class PatchLoader<T>
     {
-        protected static T[] mod = null;
+        protected virtual T[] Patchs { get; set; } = null;
 
-        public void Load(List<T> list) => mod = list.ToArray();
-        public void Unload() => mod = null;
+        public void Load(List<T> list) => Patchs = list.ToArray();
+        public void Unload() => Patchs = null;
     }
 }

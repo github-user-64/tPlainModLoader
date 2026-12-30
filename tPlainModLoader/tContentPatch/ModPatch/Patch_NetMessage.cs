@@ -8,6 +8,9 @@ namespace tContentPatch.ModPatch
     [HarmonyPatch(typeof(NetMessage))]
     internal class Patch_NetMessage : PatchLoader<PatchNetMessage>
     {
+        public static PatchNetMessage[] mod = null;
+        protected override PatchNetMessage[] Patchs { get => mod; set => mod = value; }
+
         [HarmonyPatch("SendData")]
         [HarmonyPrefix]
         public static void SendDataPrefix(int msgType, int remoteClient, int ignoreClient, NetworkText text,

@@ -35,12 +35,14 @@ namespace SundryTool.Content.Function2
 
         public static List<UIElement> GetUI()
         {
+            string ico = "Images/UI/IconNewlyGenerated";
+
             List<UIElement> uis = new List<UIElement>
             {
-                UIBuild.get1(particleSpawn, particleSpawn_set, UITextBox.StringToInt, "类型<int>有的可能有问题:39,56-59", text: "生成粒子"),
-                UIBuild.get5(particleSpawn_info, UITextBox.StringToInt, "<int>", null, "生成粒子信息"),
-                UIBuild.get5(particleSpawn_speed, UITextBox.StringToFloat, "<float>", null, "生成粒子速度"),
-                UIBuild.get5(particleSpawn_cd, UITextBox.StringToInt, "<int>", null, "生成粒子cd"),
+                UIBuild.get1(particleSpawn, particleSpawn_set, UITextBox.StringToInt, "类型<int>有的可能有问题:39,56-59", ico, "生成粒子"),
+                UIBuild.get5(particleSpawn_info, UITextBox.StringToInt, "<int>", ico, "生成粒子信息"),
+                UIBuild.get5(particleSpawn_speed, UITextBox.StringToFloat, "<float>", ico, "生成粒子速度"),
+                UIBuild.get5(particleSpawn_cd, UITextBox.StringToInt, "<int>", ico, "生成粒子cd"),
             };
 
             return uis;

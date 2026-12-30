@@ -7,6 +7,9 @@ namespace tContentPatch.ModPatch
     [HarmonyPatch(typeof(MessageBuffer))]
     internal class Patch_MessageBuffer : PatchLoader<PatchMessageBuffer>
     {
+        public static PatchMessageBuffer[] mod = null;
+        protected override PatchMessageBuffer[] Patchs { get => mod; set => mod = value; }
+
         [HarmonyPatch("GetData")]
         [HarmonyPrefix]
         public static bool GetDataPrefix(MessageBuffer __instance, int start, int length, int messageType)

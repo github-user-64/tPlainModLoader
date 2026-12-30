@@ -22,7 +22,7 @@ namespace AccessoryBox.Common
 
         private class EnterWorldLoad : PatchMain
         {
-            public override void OnEnterWorld() => console?.Load();
+            public override void OnEnterWorld() => console?.LoadData();
         }
 
         public override void Initialize()
@@ -54,7 +54,7 @@ namespace AccessoryBox.Common
 
         public override void SavePlayerPostfix(PlayerFileData playerFile, bool skipMapSave)
         {
-            Save();
+            SaveData();
         }
 
         public override void UpdateEquipsPostfix(Player This, int playerI)

@@ -75,9 +75,11 @@ namespace SundryTool.Utils.quickBuild
         /// <summary>
         /// 文本框
         /// </summary>
-        public static UIElement get5<T>(GetSetReset<T> gsr, Func<string, T> parseTry, string mouseText = null, Texture2D ico = null, string text = null)
+        public static UIElement get5<T>(GetSetReset<T> gsr, Func<string, T> parseTry, string mouseText = null, string ico = null, string text = null)
         {
-            UIItemTextBox<T> ui = new UIItemTextBox<T>(ico, text);
+            Texture2D texture = ico == null ? null : Main.Assets.Request<Texture2D>(ico, ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+
+            UIItemTextBox<T> ui = new UIItemTextBox<T>(texture, text);
             ui.MouseText = mouseText;
             ui.ValueToText = v => $"{v}";
             ui.TextToValue = parseTry;

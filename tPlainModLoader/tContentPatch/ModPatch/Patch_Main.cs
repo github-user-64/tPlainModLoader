@@ -14,6 +14,9 @@ namespace tContentPatch.ModPatch
     [HarmonyPatch(typeof(Main))]
     internal class Patch_Main : PatchLoader<PatchMain>
     {
+        public static PatchMain[] mod = null;
+        protected override PatchMain[] Patchs { get => mod; set => mod = value; }
+
         #region
         private static FieldInfo _gameInterfaceLayers_fi = null;
         #endregion
@@ -152,18 +155,22 @@ namespace tContentPatch.ModPatch
         public static void MouseText_DrawItemTooltip_GetLinesInfoPostfix(Item item, ref int yoyoLogo,
             ref float oldKB, ref int numLines, ref string[] toolTipLine, ref Color[] lineColors)
         {
-            foreach (PatchMain i in mod)
+            int a1 = yoyoLogo;
+            float a2 = oldKB;
+            int a3 = numLines;
+            string[] a4 = toolTipLine;
+            Color[] a5 = lineColors;
+
+            mod.ForTry(i =>
             {
-                try
-                {
-                    i.MouseText_DrawItemTooltip_GetLinesInfoPostfix(item, ref yoyoLogo,
-                       ref oldKB, ref numLines, ref toolTipLine, ref lineColors);
-                }
-                catch (Exception ex)
-                {
-                    OutputDebug.OutputException(ex);
-                }
-            }
+                i.MouseText_DrawItemTooltip_GetLinesInfoPostfix(item, ref a1, ref a2, ref a3, ref a4, ref a5);
+            });
+
+            yoyoLogo = a1;
+            oldKB = a2;
+            numLines = a3;
+            toolTipLine = a4;
+            lineColors = a5;
         }
 
         [HarmonyPatch("DoDraw")]

@@ -7,6 +7,9 @@ namespace tContentPatch.ModPatch
     [HarmonyPatch(typeof(WorldGen))]
     internal class Patch_WorldGen : PatchLoader<PatchWorldGen>
     {
+        public static PatchWorldGen[] mod = null;
+        protected override PatchWorldGen[] Patchs { get => mod; set => mod = value; }
+
         [HarmonyPatch("Convert", new Type[] { typeof(int), typeof(int), typeof(int), typeof(bool), typeof(bool) })]
         [HarmonyPrefix]
         public static bool ConvertPrefix(int i2, int j2, int conversionType, bool tiles, bool walls)

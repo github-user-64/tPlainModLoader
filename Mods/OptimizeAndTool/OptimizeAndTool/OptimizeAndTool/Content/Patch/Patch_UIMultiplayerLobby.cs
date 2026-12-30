@@ -4,7 +4,6 @@ using System.Linq;
 using System.Reflection;
 using tContentPatch;
 using tContentPatch.Content.UI;
-using tContentPatch.ModLoad;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.UI.Elements;
@@ -21,7 +20,7 @@ namespace OptimizeAndTool.Content.Patch
 
         private static UIElement MyUI = null;
 
-        public override void Load(ModObject mo) => Init();
+        public override void Load() => Init();
 
         public override void Unload() => MyUI?.Remove();
 
@@ -71,8 +70,6 @@ namespace OptimizeAndTool.Content.Patch
             {
                 SoundEngine.PlaySound(SoundID.MenuOpen);
 
-                //切到别的菜单后会有异常, 但游戏本身点击返回按钮就有异常
-                //ThreadAbortException, 应该是搜索服务器的线程退出用的
                 ServerList.ServerList.OpenMenu();
             };
             MyUI = btn;

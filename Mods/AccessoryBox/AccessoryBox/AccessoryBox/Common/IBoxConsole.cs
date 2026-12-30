@@ -11,8 +11,8 @@ namespace AccessoryBox.Common
         void ClearItem();
         void SetEnable(bool val);
         bool GetEnable();
-        void Load();
-        void Save();
+        void LoadData();
+        void SaveData();
         List<Item> GetItems();
         void SetItem(Item item, Item val);
         event Action OnLoaded;

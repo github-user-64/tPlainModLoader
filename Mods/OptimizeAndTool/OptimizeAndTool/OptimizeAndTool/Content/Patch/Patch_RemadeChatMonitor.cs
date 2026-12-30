@@ -1,15 +1,15 @@
-﻿using Microsoft.Xna.Framework;
+﻿using HarmonyLib;
+using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using tContentPatch;
-using tContentPatch.Patch;
 using Terraria.GameContent.UI.Chat;
 using Terraria.UI.Chat;
 
 namespace OptimizeAndTool.Content.Patch
 {
-    internal class Patch_RemadeChatMonitor : Mod
+    [HarmonyPatch(typeof(RemadeChatMonitor))]
+    internal static class Patch_RemadeChatMonitor
     {
         private static List<ChatMessageContainer> __messages = null;
         public static List<ChatMessageContainer> _messages
@@ -59,12 +59,8 @@ namespace OptimizeAndTool.Content.Patch
             return fieldInfo.GetValue(Terraria.Main.chatMonitor);
         }
 
-        public override void AddPatch(IAddPatch addPatch)
-        {
-            addPatch.AddPrefix(typeof(RemadeChatMonitor).GetMethod(nameof(RemadeChatMonitor.AddNewMessage)),
-                typeof(Patch_RemadeChatMonitor).GetMethod(nameof(AddNewMessagePrefix)));
-        }
-
+        [HarmonyPatch(nameof(RemadeChatMonitor.AddNewMessage))]
+        [HarmonyPrefix]
         public static void AddNewMessagePrefix(ref string text, Color color, int widthLimitInPixels = -1)
         {
             try

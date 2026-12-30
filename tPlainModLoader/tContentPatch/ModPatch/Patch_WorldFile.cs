@@ -6,6 +6,9 @@ namespace tContentPatch.ModPatch
     [HarmonyPatch(typeof(Terraria.IO.WorldFile))]
     internal class Patch_WorldFile : PatchLoader<PatchWorldFile>
     {
+        public static PatchWorldFile[] mod = null;
+        protected override PatchWorldFile[] Patchs { get => mod; set => mod = value; }
+
         [HarmonyPatch("_SaveWorld")]
         [HarmonyPrefix]
         public static void SaveWorldPrefix(bool useCloudSaving, bool resetTime, bool useTemps, bool canBeSkipped)

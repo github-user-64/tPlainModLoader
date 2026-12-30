@@ -1,7 +1,5 @@
 ﻿using HarmonyLib;
 using Microsoft.Xna.Framework;
-using System;
-using tContentPatch.Utils;
 using Terraria.GameContent.UI.Chat;
 
 namespace tContentPatch.ModPatch
@@ -9,6 +7,9 @@ namespace tContentPatch.ModPatch
     [HarmonyPatch(typeof(RemadeChatMonitor))]
     internal class Patch_RemadeChatMonitor : PatchLoader<PatchRemadeChatMonitor>
     {
+        public static PatchRemadeChatMonitor[] mod = null;
+        protected override PatchRemadeChatMonitor[] Patchs { get => mod; set => mod = value; }
+
         [HarmonyPatch("DrawChat")]
         [HarmonyPrefix]
         public static void DrawChatPrefix(bool drawingPlayerChat)
@@ -27,17 +28,11 @@ namespace tContentPatch.ModPatch
         [HarmonyPrefix]
         public static void AddNewMessagePrefix(ref string text, Color color, int widthLimitInPixels = -1)
         {
-            foreach (PatchRemadeChatMonitor item in mod)
-            {
-                try
-                {
-                    item.AddNewMessagePrefix(ref text, color, widthLimitInPixels);
-                }
-                catch (Exception ex)
-                {
-                    OutputDebug.OutputException(ex);
-                }
-            }
+            string a1 = text;
+
+            mod.ForTry(item => item.AddNewMessagePrefix(ref a1, color, widthLimitInPixels));
+
+            text = a1;
         }
     }
 }

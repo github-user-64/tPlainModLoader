@@ -8,6 +8,7 @@ namespace tContentPatch.ModPatch
         public static void ForTry<T>(this T[] list, Action<T> action)
         {
             if (list == null || action == null) return;
+
             try
             {
                 foreach (T item in list)
@@ -34,6 +35,7 @@ namespace tContentPatch.ModPatch
         public static bool ForTry<T>(this T[] list, Func<T, bool> action)
         {
             if (list == null || action == null) return true;
+
             try
             {
                 bool result = true;

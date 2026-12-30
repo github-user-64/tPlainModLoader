@@ -9,6 +9,9 @@ namespace tContentPatch.ModPatch
     [HarmonyPatch(typeof(Projectile))]
     internal class Patch_Projectile : PatchLoader<PatchProjectile>
     {
+        public static PatchProjectile[] mod = null;
+        protected override PatchProjectile[] Patchs { get => mod; set => mod = value; }
+
         [HarmonyPatch("Update")]
         [HarmonyPrefix]
         public static void UpdatePrefix(Projectile __instance, int i)

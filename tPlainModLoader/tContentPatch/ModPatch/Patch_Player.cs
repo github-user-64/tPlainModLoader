@@ -11,6 +11,9 @@ namespace tContentPatch.ModPatch
     [HarmonyPatch(typeof(Player))]
     internal class Patch_Player : PatchLoader<PatchPlayer>
     {
+        public static PatchPlayer[] mod = null;
+        protected override PatchPlayer[] Patchs { get => mod; set => mod = value; }
+
         [HarmonyPatch("Update")]
         [HarmonyPrefix]
         public static void UpdatePrefix(Player __instance, int i)

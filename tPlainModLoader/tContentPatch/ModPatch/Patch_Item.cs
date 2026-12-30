@@ -10,6 +10,9 @@ namespace tContentPatch.ModPatch
     [HarmonyPatch(typeof(Item))]
     internal class Patch_Item : PatchLoader<PatchItem>
     {
+        public static PatchItem[] mod = null;
+        protected override PatchItem[] Patchs { get => mod; set => mod = value; }
+
         [HarmonyPatch("SetDefaults")]
         [HarmonyPrefix]
         public static void SetDefaultsPrefix(Item __instance, int Type, ItemVariant variant)

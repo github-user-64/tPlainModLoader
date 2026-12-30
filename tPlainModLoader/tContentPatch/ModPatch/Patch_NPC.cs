@@ -7,6 +7,9 @@ namespace tContentPatch.ModPatch
     [HarmonyPatch(typeof(NPC))]
     internal class Patch_NPC : PatchLoader<PatchNPC>
     {
+        public static PatchNPC[] mod = null;
+        protected override PatchNPC[] Patchs { get => mod; set => mod = value; }
+
         [HarmonyPatch("UpdateNPC")]
         [HarmonyPrefix]
         public static void UpdateNPCPrefix(NPC __instance, int i)

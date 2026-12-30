@@ -1,5 +1,6 @@
 ﻿using AccessoryBox.ModLinkage;
 using System.Collections.Generic;
+using tContentPatch.ModLoad;
 using tContentPatch.Utils;
 using Terraria;
 using Terraria.ID;
@@ -10,7 +11,7 @@ namespace AccessoryBox.LoadItem
     {
         private const string File = "items.json";
 
-        public static List<Item> LoadData()
+        public static List<Item> LoadData(ModObject mo)
         {
             List<ItemData> data = null;
 
@@ -18,19 +19,19 @@ namespace AccessoryBox.LoadItem
             {
                 data = MyJson1.Get2(file, typeof(List<ItemData>)) as List<ItemData>;
                 return true;
-            }, ThisMod.mo);
+            }, mo);
 
             if (data == null) return null;
             return DatasToItems(data);
         }
 
-        public static void SaveData(List<Item> items)
+        public static void SaveData(ModObject mo, List<Item> items)
         {
             ModFile.SaveFileTry(File, file =>
             {
                 MyJson1.Save(ItemsToDatas(items), file, true);
                 return true;
-            }, ThisMod.mo);
+            }, mo);
         }
 
         public static List<Item> DatasToItems(List<ItemData> data)

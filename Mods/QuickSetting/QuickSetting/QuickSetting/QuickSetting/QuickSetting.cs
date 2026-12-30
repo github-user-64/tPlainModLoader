@@ -3,7 +3,6 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using tContentPatch;
-using tContentPatch.ModLoad;
 using Terraria;
 using Terraria.UI;
 
@@ -16,7 +15,7 @@ namespace QuickSetting.QuickSetting
         private static UIQuickSetting ui_qs = null;
         private static List<string> keyOrder = null;
 
-        public override void Load(ModObject mo)
+        public override void Load()
         {
             if (Main.dedServ) return;
 

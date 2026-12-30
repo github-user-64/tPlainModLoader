@@ -1,10 +1,9 @@
 ﻿using CommandHelp;
+using HarmonyLib;
 using Microsoft.Xna.Framework;
 using SundryTool.Utils;
 using SundryTool.Utils.quickBuild;
 using System.Collections.Generic;
-using tContentPatch;
-using tContentPatch.Patch;
 using Terraria;
 using Terraria.UI;
 
@@ -13,15 +12,13 @@ namespace SundryTool.Content.Function1
     /// <summary>
     /// //NoPublic
     /// </summary>
-    internal class Function_noTeleport : Mod
+    [HarmonyPatch(typeof(Player))]
+    internal static class Function_noTeleport
     {
         public static GetSetReset<bool> noTeleport = new GetSetReset<bool>();
 
-        public override void AddPatch(IAddPatch addPatch)
-        {
-            addPatch.AddPrefix(typeof(Player).GetMethod("Teleport"), typeof(Function_noTeleport).GetMethod("Teleport"));
-        }
-
+        [HarmonyPatch(nameof(Player.Teleport))]
+        [HarmonyPrefix]
         public static bool Teleport(Player __instance, Vector2 newPos, int Style = 0, int extraInfo = 0)
         {
             if (__instance != Main.LocalPlayer) return true;
