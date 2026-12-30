@@ -25,7 +25,7 @@ namespace tContentPatch.ModLoad
         private void UnloadMod(List<ModObject> mods)
         {
             progressV = 0;
-            progressMax = ModInstances.Count;
+            progressMax = ModInstances.AllCount;
             stateText = "卸载";
 
             try
@@ -45,7 +45,7 @@ namespace tContentPatch.ModLoad
                 progressMax = 1;
                 stateText = "清理";
 
-                ModInstances.Unload();
+                ModInstances.UnloadPatch();
 
                 Content.TitleInfo.Clear();
 

@@ -40,7 +40,7 @@ namespace tContentPatch.ModLoad
         }
         private void ModFor(string text, Action<ModType> action)
         {
-            ProgressReset(text, ModInstances.Count);
+            ProgressReset(text, ModInstances.AllCount);
 
             ModInstances.For(i => ModAction(i, text, () => action(i)));
         }
@@ -60,7 +60,7 @@ namespace tContentPatch.ModLoad
             ModFor<ModSetting>("模组加载设置", i => LoadModSet(i));
 
             ProgressReset("添加修补", 1);
-            ModInstances.Load();
+            ModInstances.LoadPatch();
             ProgressNext();
 
             ModFor("模组初始化", i => i.Initialize());

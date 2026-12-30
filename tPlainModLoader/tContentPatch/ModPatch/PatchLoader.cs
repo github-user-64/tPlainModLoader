@@ -6,7 +6,7 @@ namespace tContentPatch.ModPatch
     {
         protected virtual T[] Patchs { get; set; } = null;
 
-        public void Load(List<T> list) => Patchs = list.ToArray();
-        public void Unload() => Patchs = null;
+        public virtual void Load(List<T> list) => Patchs = list.ToArray();
+        public virtual void Unload() => Patchs = null;
     }
 }

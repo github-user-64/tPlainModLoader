@@ -25,18 +25,11 @@ namespace tContentPatch.ModLoad
 
     internal static class ModInstances
     {
-        private static readonly Dictionary<Type, IList> Lists = new Dictionary<Type, IList>();
-        public static int Count => Lists.Count;
+        private static readonly List<Action> PatchLoads = new List<Action>();
+        private static readonly List<Action> PatchUnloads = new List<Action>();
 
-        private static readonly List<Type> _Types = new List<Type>();
-        public static IEnumerable<Type> Types => _Types;
-
-        private static readonly List<Action> Loads = new List<Action>();
-        private static readonly List<Action> Unloads = new List<Action>();
-
-        #region 删除
-        public static readonly Dictionary<string, Dictionary<Type, IList>> Objs = new Dictionary<string, Dictionary<Type, IList>>();
-        #endregion
+        private static readonly Dictionary<Type, IList> Mods = new Dictionary<Type, IList>();
+        public static int AllCount { get; private set; } = 0;
 
         /// <exception cref="Exception"></exception>
         static ModInstances()
@@ -62,82 +55,42 @@ namespace tContentPatch.ModLoad
         /// <exception cref="Exception"></exception>
         private static void RegistLoad<T>(PatchLoader<T> loader = null) where T : ModType
         {
-            Type type = typeof(T);
-
-            Lists.Add(type, ModInstances<T>.Instances);
-            _Types.Add(type);
+            Mods.Add(typeof(T), ModInstances<T>.Instances);
 
             if (loader == null) return;
 
-            Loads.Add(() => loader.Load(ModInstances<T>.Instances));
-            Unloads.Add(() => loader.Unload());
+            PatchLoads.Add(() => loader.Load(ModInstances<T>.Instances));
+            PatchUnloads.Add(() => loader.Unload());
         }
 
         /// <exception cref="Exception"></exception>
-        public static void Load()
+        public static void Register(Type type, List<ModType> instances)
         {
-            foreach (Action i in Loads) i();
+            foreach (ModType i in instances) Mods[type].Add(i);
+
+            AllCount += instances.Count;
         }
 
         /// <exception cref="Exception"></exception>
-        public static void Unload()
+        public static void LoadPatch()
         {
-            foreach (Action i in Unloads) i();
-
-            foreach (KeyValuePair<Type, IList> i in Lists)
-            {
-                i.Value.Clear();
-            }
+            foreach (Action i in PatchLoads) i();
         }
 
         /// <exception cref="Exception"></exception>
-        public static void Add(Type type, List<ModType> instances)
+        public static void UnloadPatch()
         {
-            foreach (ModType i in instances) Lists[type].Add(i);
+            foreach (Action i in PatchUnloads) i();
 
-            #region 删除
-            foreach (ModType i in instances)
-            {
-                Objs.TryGetValue(i.Mod.config.key, out var obj);
-                if (obj == null)
-                {
-                    obj = new Dictionary<Type, IList>();
-                    Objs[i.Mod.config.key] = obj;
-                }
+            foreach (KeyValuePair<Type, IList> i in Mods) i.Value.Clear();
 
-                obj.TryGetValue(type, out var list);
-                if (list == null)
-                {
-                    list = new List<ModType>();
-                    obj[type] = list;
-                }
-
-                list.Add(i);
-            }
-            #endregion
+            AllCount = 0;
         }
-
-        #region 删除
-        /// <exception cref="Exception"></exception>
-        public static List<T> Get<T>(ModObject mo)
-        {
-            Objs.TryGetValue(mo.config.key, out var obj);
-            if (obj == null) return null;
-
-            obj.TryGetValue(typeof(T), out var list);
-            if (list == null) return null;
-
-            List<T> v = new List<T>();
-            foreach (var i in list) v.Add((T)i);
-
-            return v;
-        }
-        #endregion
 
         /// <exception cref="Exception"></exception>
         public static void For(Action<ModType> action)
         {
-            foreach (KeyValuePair<Type, IList> kv in Lists)
+            foreach (KeyValuePair<Type, IList> kv in Mods)
             {
                 foreach (ModType obj in kv.Value)
                 {
@@ -149,13 +102,27 @@ namespace tContentPatch.ModLoad
         /// <exception cref="Exception"></exception>
         public static void ForReverse(Action<ModType> action)
         {
-            foreach (KeyValuePair<Type, IList> kv in Lists.Reverse())
+            foreach (KeyValuePair<Type, IList> kv in Mods.Reverse())
             {
                 foreach (ModType obj in kv.Value)
                 {
                     action(obj);
                 }
             }
+        }
+
+        /// <exception cref="Exception"></exception>
+        public static List<T> ModToInstances<T>(ModObject mo) where T : ModType
+        {
+            string key = mo.config.key;
+
+            return ModInstances<T>.Instances.Where(i => i.Mod.config.key == key).ToList();
+        }
+
+        /// <exception cref="Exception"></exception>
+        public static void TypeFor(Action<Type> action)
+        {
+            foreach (KeyValuePair<Type, IList> i in Mods) action(i.Key);
         }
     }
 }

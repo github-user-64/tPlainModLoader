@@ -30,7 +30,8 @@ namespace tContentPatch.ModPatch
         }
 
         /// <summary>
-        /// 全部为<see langword="true"/>时返回<see langword="true"/>. 所有<paramref name="list"/>都会执行
+        /// 全部为<see langword="true"/>时返回<see langword="true"/>
+        /// <br/>所有<paramref name="list"/>都会执行
         /// </summary>
         public static bool ForTry<T>(this T[] list, Func<T, bool> action)
         {
