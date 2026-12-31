@@ -9,6 +9,7 @@ using tContentPatch.Content;
 using tContentPatch.Content.Menus.ModLoadException;
 using tContentPatch.Content.Menus.ModManager;
 using tContentPatch.ModLoad;
+using tContentPatch.ModLoad.Loaders;
 using tContentPatch.Utils;
 using Terraria;
 
@@ -83,13 +84,14 @@ namespace tContentPatch
 
         private void Initialize_ModLoader()
         {
-            LoadConfig lc = new LoadConfig(ModDirectory);
-            LoadAssembly la = new LoadAssembly(lc);
-            Intercept intercept = new Intercept(la);
-            LoadInstance li = new LoadInstance(intercept);//在实例化模组对象前拦截
-            ModLoader ml = new ModLoader(li);
+            ConfigLoader config = new ConfigLoader(ModDirectory);
+            AssemblyLoader assembly = new AssemblyLoader(config);
+            LoadInterceptor intercept = new LoadInterceptor(assembly);//在实例化模组对象后拦截
+            InstanceLoader instance = new InstanceLoader(intercept);
 
-            LoaderControl.SetModLoader(ml, intercept);
+            GameContentLoader gcl = new GameContentLoader(new ModLoader(instance));
+
+            LoaderControl.SetModLoader(gcl, intercept);
             //加载时
             LoaderControl.OnModLoad_Start += (e) => Content.Menus.ModLoadingMenu.ModLoadingMenu.OpenLoadMenu(e, LoaderControl.CancelLoad);
             //加载完成时

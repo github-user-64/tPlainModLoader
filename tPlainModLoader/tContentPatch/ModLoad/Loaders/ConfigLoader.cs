@@ -12,12 +12,17 @@ namespace tContentPatch.ModLoad.Loaders
     {
         public readonly string ConfigDirectory = null;
 
-        public ConfigLoader(string configDirectory) { ConfigDirectory = configDirectory; }
+        public ConfigLoader(string configDirectory)
+        {
+            ConfigDirectory = configDirectory;
+
+            SetState(v => LoadState.CanLoad);
+        }
 
         /// <exception cref="Exception"></exception>
         protected override List<ModObject> OnLoad()
         {
-            List<ModObject> mos = LoadModConfigList(ConfigDirectory);
+            List<ModObject> mos = LoadModConfig(ConfigDirectory);
             CheckLoadCancel();
 
             LoadModInfo(mos);
@@ -26,10 +31,8 @@ namespace tContentPatch.ModLoad.Loaders
             return mos;
         }
 
-        protected override void OnUnload() { }
-
         /// <exception cref="Exception"></exception>
-        protected virtual List<ModObject> LoadModConfigList(string modsRootPath)
+        protected virtual List<ModObject> LoadModConfig(string modsRootPath)
         {
             if (Directory.Exists(modsRootPath) != true) return new List<ModObject>();
 
@@ -48,9 +51,7 @@ namespace tContentPatch.ModLoad.Loaders
 
                     ProgressText($"加载模组配置:{di.Name}");
 
-                    string filePath = Path.Combine(di.FullName, InfoList.Files.ModLoadConfig);
-
-                    ModConfig config = LoadModConfig(filePath);
+                    ModConfig config = ReadModConfig(Path.Combine(di.FullName, InfoList.Files.ModLoadConfig));
 
                     if (config == null) continue;
                     if (config.key == null) continue;
@@ -82,7 +83,7 @@ namespace tContentPatch.ModLoad.Loaders
             }
         }
 
-        protected virtual ModConfig LoadModConfig(string filePath)
+        protected virtual ModConfig ReadModConfig(string filePath)
         {
             try
             {

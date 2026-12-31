@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using tContentPatch.ModLoad;
+using tContentPatch.ModLoad.Loaders;
 using Terraria;
 using Terraria.UI;
 
@@ -10,7 +11,7 @@ namespace tContentPatch.Content.Menus.ModManager
 {
     internal class ModManager
     {
-        private static LoadConfig loadConfig = null;
+        private static ConfigLoader loadConfig = null;
         private static UIModManager uistate = null;
         /// <summary>
         /// 与已加载的模组状态同步
@@ -28,7 +29,7 @@ namespace tContentPatch.Content.Menus.ModManager
 
             if (uistate == null)
             {
-                loadConfig = new LoadConfig(ContentPatch.ModDirectory);
+                loadConfig = new ConfigLoader(ContentPatch.ModDirectory);
 
                 uistate = new UIModManager();
             }
@@ -48,6 +49,12 @@ namespace tContentPatch.Content.Menus.ModManager
 
             List<ModObject> loaded = ContentPatch.GetModObjects();
             List<ModObject> mosRead = ReadModConfig();
+
+            if (mosRead == null)
+            {
+                uistate.InitializeModList(mosui);
+                return;
+            }
 
             foreach (ModObject moR in mosRead)
             {
@@ -203,7 +210,7 @@ namespace tContentPatch.Content.Menus.ModManager
         {
             try
             {
-                while (loadConfig.IsLoading()) ;
+                while (loadConfig.IsRuning) ;
                 return loadConfig.Load();
             }
             catch

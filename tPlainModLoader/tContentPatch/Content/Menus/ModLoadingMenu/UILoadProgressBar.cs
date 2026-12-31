@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using System;
 using tContentPatch.Content.UI;
+using tContentPatch.ModLoad.Loaders;
 using Terraria.GameContent.UI.Elements;
 using Terraria.UI;
 
@@ -58,9 +59,9 @@ namespace tContentPatch.Content.Menus.ModLoadingMenu
         {
             base.Update(gameTime);
 
-            loadState.ProgressGet(out int val, out int max);
+            loadState.ProgressGet(out int val, out int max, out string text);
             ui_progressBar.SetVal(val, max);
-            ui_tip.SetText(loadState.ProgressGet());
+            ui_tip.SetText(text ?? string.Empty);
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System;
+using tContentPatch.ModLoad.Loaders;
 using Terraria;
 
 namespace tContentPatch.Content.Menus.ModLoadingMenu

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
+using tContentPatch.ModLoad.Loaders;
 using tContentPatch.Utils;
 
 namespace tContentPatch.ModLoad
@@ -20,11 +21,11 @@ namespace tContentPatch.ModLoad
         private static List<ModObject> loadedMod = null;
         private static Loader modLoader = null;
 
-        internal static void SetModLoader(Loader modLoader, Intercept intercept)
+        internal static void SetModLoader(Loader modLoader, LoadInterceptor intercept)
         {
             intercept.OnLoaded += mos => loadedMod = mos;
 
-            Intercept ml = new Intercept(modLoader);
+            LoadInterceptor ml = new LoadInterceptor(modLoader);
             ml.OnLoadException += ex => loadedMod = null;
 
             LoaderControl.modLoader = ml;
@@ -67,7 +68,7 @@ namespace tContentPatch.ModLoad
                     Print("加载模组成功");
                     OnModLoad_Ok?.Invoke();//成功
                 }
-                catch (TaskCanceledException)
+                catch (ModLoadCancelException)
                 {
                     Print("加载模组取消");
 

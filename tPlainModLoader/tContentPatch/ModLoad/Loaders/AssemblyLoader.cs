@@ -9,20 +9,14 @@ namespace tContentPatch.ModLoad.Loaders
     /// <summary>
     /// 程序集加载器
     /// </summary>
-    internal class AssemblyLoader : Loader
+    internal class AssemblyLoader : LoaderTemplate
     {
-        protected readonly Loader configLoader = null;
-
         /// <exception cref="ArgumentNullException"></exception>
-        public AssemblyLoader(Loader configLoader)
-        {
-            this.configLoader = configLoader ?? throw new ArgumentNullException(nameof(configLoader));
-        }
+        public AssemblyLoader(Loader child) : base(child) { }
 
         /// <exception cref="Exception"></exception>
-        protected override List<ModObject> OnLoad()
+        protected override List<ModObject> OnChildLoaded(List<ModObject> mos)
         {
-            List<ModObject> mos = configLoader.Load();
             mos = mos.Where(i => i.config.isEnable).ToList();
             CheckLoadCancel();
 
@@ -33,14 +27,6 @@ namespace tContentPatch.ModLoad.Loaders
             CheckLoadCancel();
 
             return mos;
-        }
-
-        protected override void OnUnload() { }
-
-        public override void ProgressGet(out int val, out int max, out string text)
-        {
-            if (configLoader.IsRuning) configLoader.ProgressGet(out val, out max, out text);
-            else base.ProgressGet(out val, out max, out text);
         }
 
         /// <exception cref="Exception"></exception>
@@ -79,20 +65,27 @@ namespace tContentPatch.ModLoad.Loaders
                 if (dllPath == null) continue;
                 string filePath = Path.Combine(mo.modPath, dllPath);
 
-                if (File.Exists(filePath) != true) throw new Exception($"dll文件缺失:[{filePath}]");
-                if (mo.config.dllPath == null) mo.config.dllPath = dllPath;
+                try
+                {
+                    if (File.Exists(filePath) != true) throw new Exception($"dll文件缺失:[{filePath}]");
+                    if (mo.config.dllPath == null) mo.config.dllPath = dllPath;
 
-                ProgressText($"加载程序集:{mo.DisplayName}");
+                    ProgressText($"加载程序集:{mo.DisplayName}");
 
-                //Assembly.LoadFile加载的程序集如果是同一个文件的话, 在当前应用程序域里就不会有重复的程序集
-                //但在模组加载器为主项目的情况下, 重复加载模组会出现模组的state变量没变, 还是重新加载模组之前的值
-                //应该是Assembly.LoadFile加载的文件没变化时就直接返回已有的程序集
-                //而用模组为主项目的情况下没出现这情况, 因该是运行时模组文件重新生成, 所以Assembly.LoadFile就会重新加载
-                //所以使用Assembly.Load(File.ReadAllBytes())加载, 防止出现这情况
-                //注意, 使用Assembly.Load(File.ReadAllBytes())加载会导致加载的程序集获取不到Location
+                    //Assembly.LoadFile加载的程序集如果是同一个文件的话, 在当前应用程序域里就不会有重复的程序集
+                    //但在模组加载器为主项目的情况下, 重复加载模组会出现模组的state变量没变, 还是重新加载模组之前的值
+                    //应该是Assembly.LoadFile加载的文件没变化时就直接返回已有的程序集
+                    //而用模组为主项目的情况下没出现这情况, 因该是运行时模组文件重新生成, 所以Assembly.LoadFile就会重新加载
+                    //所以使用Assembly.Load(File.ReadAllBytes())加载, 防止出现这情况
+                    //注意, 使用Assembly.Load(File.ReadAllBytes())加载会导致加载的程序集获取不到Location
 
-                //mo.assembly = Assembly.LoadFile(filePath);
-                mo.assembly = Assembly.Load(File.ReadAllBytes(filePath));
+                    //mo.assembly = Assembly.LoadFile(filePath);
+                    mo.assembly = Assembly.Load(File.ReadAllBytes(filePath));
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception($"加载程序集失败:[{mo.DisplayName}]", ex);
+                }
 
                 ContentPatch.PrintTry($"已加载程序集:{filePath}");
 

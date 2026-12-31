@@ -55,7 +55,7 @@ namespace tContentPatch.ModLoad.Loaders
             catch (Exception ex)
             {
                 ProgressReset("加载失败");
-                throw new Exception("加载失败", ex);
+                throw ex;
             }
             finally
             {
@@ -91,11 +91,14 @@ namespace tContentPatch.ModLoad.Loaders
         /// <exception cref="ModLoadCancelException"></exception>
         protected virtual void CheckLoadCancel()
         {
-            if (State == LoadState.Canceling) throw new ModLoadCancelException();
+            if (State != LoadState.Canceling) return;
+
+            ProgressText("正在取消");
+            throw new ModLoadCancelException();
         }
 
-        protected abstract List<ModObject> OnLoad();
-        protected abstract void OnUnload();
+        protected virtual List<ModObject> OnLoad() => null;
+        protected virtual void OnUnload() { }
 
         #region 进度
         protected virtual void ProgressReset(string text = null, int max = 1)
