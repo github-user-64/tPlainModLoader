@@ -62,6 +62,8 @@
     <EmbeddedResource Include="Content\CreateMod\Files\ModLinkage\ModQuickSetting.cs" />
     <Compile Include="Content\Menus\CommandWindow\Patch.cs" />
     <Compile Include="Content\Menus\CreateMod\UISwitchText.cs" />
+    <Compile Include="ModLoad\Loaders\AssemblyLoader.cs" />
+    <Compile Include="ModLoad\Loaders\ConfigLoader.cs" />
     <Compile Include="ModLoad\ModInstances.cs" />
     <Compile Include="ModLoad\Inheritance\ModType.cs" />
     <Compile Include="ModPatch\PatchLoader.cs" />
@@ -129,7 +131,7 @@
     <Compile Include="ModLoad\LoadInstance\LoadInstance.cs" />
     <Compile Include="ModLoad\LoadInstance\LoadInstance_IModLoader.cs" />
     <Compile Include="ModLoad\Intercept.cs" />
-    <Compile Include="ModLoad\ModInfo.cs" />
+    <Compile Include="ModLoad\ModObject\ModInfo.cs" />
     <Compile Include="ModLoad\ModLoader\Initialize.cs" />
     <Compile Include="ModPatch\Inheritance\PatchRemoteClient.cs" />
     <Compile Include="ModPatch\Inheritance\PatchChest.cs" />
@@ -180,12 +182,12 @@
     <Compile Include="ModLoad\LoadConfig\LoadConfig_IModLoader.cs" />
     <Compile Include="ModLoad\LoaderUtils.cs" />
     <Compile Include="ModLoad\LoaderControl.cs" />
-    <Compile Include="ModLoad\IModLoader.cs" />
+    <Compile Include="ModLoad\Loaders\Loader.cs" />
     <Compile Include="ModLoad\Inheritance\Mod.cs" />
     <Compile Include="ModLoad\ModLoader\ModLoader_IModLoader.cs" />
-    <Compile Include="ModLoad\ModConfig.cs" />
+    <Compile Include="ModLoad\ModObject\ModConfig.cs" />
     <Compile Include="ModLoad\ModLoader\ModLoader.cs" />
-    <Compile Include="ModLoad\ModObject.cs" />
+    <Compile Include="ModLoad\ModObject\ModObject.cs" />
     <Compile Include="Utils\Command\Utils.cs" />
     <Compile Include="Utils\ConsoleUtils.cs" />
     <Compile Include="Utils\CopyClass.cs" />

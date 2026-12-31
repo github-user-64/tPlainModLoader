@@ -1,7 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using System;
 using tContentPatch.Content.UI;
-using tContentPatch.ModLoad;
 using Terraria.GameContent.UI.Elements;
 using Terraria.UI;
 
@@ -13,7 +12,7 @@ namespace tContentPatch.Content.Menus.ModLoadingMenu
         private UIText ui_tip = null;
         private UIProgressBar ui_progressBar = null;
         private UIButton1 ui_button_cancel = null;//取消加载
-        private IModLoaderState loadState = null;
+        private ILoaderState loadState = null;
         private Action OnCancelLoad = null;
 
         public UILoadProgressBar()
@@ -47,7 +46,7 @@ namespace tContentPatch.Content.Menus.ModLoadingMenu
             ui_panel.Append(ui_button_cancel);
         }
 
-        public void InitializeLoader(IModLoaderState loadState, Action cancelLoad)
+        public void InitializeLoader(ILoaderState loadState, Action cancelLoad)
         {
             this.loadState = loadState;
             ui_tip.SetText(string.Empty);
@@ -59,9 +58,9 @@ namespace tContentPatch.Content.Menus.ModLoadingMenu
         {
             base.Update(gameTime);
 
-            loadState.ProgressBar(out int val, out int max);
+            loadState.ProgressGet(out int val, out int max);
             ui_progressBar.SetVal(val, max);
-            ui_tip.SetText(loadState.GetTip());
+            ui_tip.SetText(loadState.ProgressGet());
         }
     }
 }

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace tContentPatch.ModLoad
 {
-    internal partial class LoadConfig : IModLoader
+    internal partial class LoadConfig : Loader
     {
         public List<ModObject> Load()
         {

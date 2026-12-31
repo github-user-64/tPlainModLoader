@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace tContentPatch.ModLoad
 {
-    internal partial class LoadAssembly : IModLoader
+    internal partial class LoadAssembly : Loader
     {
         public List<ModObject> Load()
         {
@@ -63,7 +63,7 @@ namespace tContentPatch.ModLoad
             state = LoadState.None;
         }
 
-        public string GetTip() => loadConfig.IsLoading() ? loadConfig.GetTip() : stateText;
+        public string GetTip() => loadConfig.IsLoading() ? loadConfig.ProgressGet() : stateText;
 
         public bool IsLoading() => state == LoadState.Loading;
 
@@ -71,7 +71,7 @@ namespace tContentPatch.ModLoad
         {
             if (loadConfig.IsLoading())
             {
-                loadConfig.ProgressBar(out val, out max);
+                loadConfig.ProgressGet(out val, out max);
             }
             else
             {

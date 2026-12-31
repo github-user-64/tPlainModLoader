@@ -6,7 +6,7 @@ namespace tContentPatch.ModLoad
 {
     internal partial class ModLoader
     {
-        private readonly IModLoader loadInstance = null;
+        private readonly Loader loadInstance = null;
         private List<ModObject> modObjects = null;
 
         private bool isCancel = false;
@@ -16,7 +16,7 @@ namespace tContentPatch.ModLoad
         private int progressV = 0;
         private int progressMax = 0;
 
-        public ModLoader(IModLoader loadInstance)
+        public ModLoader(Loader loadInstance)
         {
             if (loadInstance == null) throw new ArgumentNullException(nameof(loadInstance));
             this.loadInstance = loadInstance;

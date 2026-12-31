@@ -20,6 +20,7 @@ namespace tContentPatch.ModLoad
         /// <summary>
         /// 返回<see cref="ModInfo.name"/>, 为<see langword="null"/>时返回<see cref="ModConfig.key"/>
         /// </summary>
+        /// <exception cref="ArgumentNullException"></exception>
         public string DisplayName => info?.name ?? config.key ?? throw new NullReferenceException();
 
         /// <summary>

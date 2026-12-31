@@ -8,7 +8,7 @@ namespace tContentPatch.ModLoad
 {
     internal partial class LoadAssembly
     {
-        private readonly IModLoader loadConfig = null;
+        private readonly Loader loadConfig = null;
 
         private bool isCancel = false;
         private LoadState state = LoadState.None;
@@ -18,7 +18,7 @@ namespace tContentPatch.ModLoad
         private int progressMax = 0;
 
 
-        public LoadAssembly(IModLoader loadConfig)
+        public LoadAssembly(Loader loadConfig)
         {
             if (loadConfig == null) throw new ArgumentNullException(nameof(loadConfig));
             this.loadConfig = loadConfig;

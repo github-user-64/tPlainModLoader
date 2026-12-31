@@ -9,18 +9,18 @@ namespace tContentPatch.ModLoad
 {
     internal class LoaderControl
     {
-        public static Action<IModLoader> OnModLoad_Start = null;
+        public static Action<Loader> OnModLoad_Start = null;
         public static Action OnModLoad_Ok = null;
-        public static Action<IModLoader> OnModLoad_Cancel = null;
+        public static Action<Loader> OnModLoad_Cancel = null;
         public static Action OnModLoad_Canceled = null;
         public static Action<Exception> OnModLoad_Exception = null;
         public static Action<Exception> OnModUnload_Exception = null;
         public static bool CanLoad => ContentPatch.Initialized;
 
         private static List<ModObject> loadedMod = null;
-        private static IModLoader modLoader = null;
+        private static Loader modLoader = null;
 
-        internal static void SetModLoader(IModLoader modLoader, Intercept intercept)
+        internal static void SetModLoader(Loader modLoader, Intercept intercept)
         {
             intercept.OnLoaded += mos => loadedMod = mos;
 

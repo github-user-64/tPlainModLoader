@@ -1,5 +1,4 @@
 ﻿using System;
-using tContentPatch.ModLoad;
 using Terraria;
 
 namespace tContentPatch.Content.Menus.ModLoadingMenu
@@ -8,7 +7,7 @@ namespace tContentPatch.Content.Menus.ModLoadingMenu
     {
         private static UILoadProgressBar uistate = null;
 
-        internal static void OpenLoadMenu(IModLoaderState modLoaderState, Action cancelLoad)
+        internal static void OpenLoadMenu(ILoaderState modLoaderState, Action cancelLoad)
         {
             if (Main.dedServ) return;
             if (Main.showSplash) return;

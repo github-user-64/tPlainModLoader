@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace tContentPatch.ModLoad
 {
-    internal partial class LoadInstance : IModLoader
+    internal partial class LoadInstance : Loader
     {
         public List<ModObject> Load()
         {
@@ -57,7 +57,7 @@ namespace tContentPatch.ModLoad
             state = LoadState.None;
         }
 
-        public string GetTip() => loadAssembly.IsLoading() ? loadAssembly.GetTip() : stateText;
+        public string GetTip() => loadAssembly.IsLoading() ? loadAssembly.ProgressGet() : stateText;
 
         public bool IsLoading() => state == LoadState.Loading;
 
@@ -65,7 +65,7 @@ namespace tContentPatch.ModLoad
         {
             if (loadAssembly.IsLoading())
             {
-                loadAssembly.ProgressBar(out val, out max);
+                loadAssembly.ProgressGet(out val, out max);
             }
             else
             {

@@ -5,7 +5,7 @@ using tContentPatch.Utils;
 
 namespace tContentPatch.ModLoad
 {
-    internal partial class LoadConfig : IModLoader
+    internal partial class LoadConfig : Loader
     {
         public readonly string ConfigDirectory = null;
 
