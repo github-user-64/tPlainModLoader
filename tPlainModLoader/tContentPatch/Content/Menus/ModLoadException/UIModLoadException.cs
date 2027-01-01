@@ -13,7 +13,7 @@ namespace tContentPatch.Content.Menus.ModLoadException
         private UIStackPanel ui_button_sp = null;
         private UIStackPanel ui_text_sp = null;
 
-        public UIModLoadException(Action onClose = null)
+        public UIModLoadException()
         {
             UIPanel ui_panel = new UIPanel();
             ui_panel.Width.Set(-100, 1);
@@ -50,7 +50,7 @@ namespace tContentPatch.Content.Menus.ModLoadException
             ui_button_sp.ItemMargin = 10;
 
             UIButton1 ui_btn1 = new UIButton1("确认");
-            ui_btn1.OnLeftClick += (e, s) => onClose?.Invoke();
+            ui_btn1.OnLeftClick += (e, s) => GameUitl.BackMenu(null);
 
             UIButton1 ui_btn2 = new UIButton1("打开模组文件夹");
             ui_btn2.OnLeftClick += (e, s) => ModLoadException.OpenModDirectory();

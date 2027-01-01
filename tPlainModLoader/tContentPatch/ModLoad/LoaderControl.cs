@@ -10,13 +10,21 @@ namespace tContentPatch.ModLoad
 {
     internal static class LoaderControl
     {
+        private static readonly object _lock = new object();
+
         public static bool CanLoad => ContentPatch.Initialized;
 
+        /// <summary>加载时</summary>
         public static Action<ILoaderState> OnLoading = null;
+        /// <summary>卸载时</summary>
         public static Action<ILoaderState> OnUnloading = null;
+        /// <summary>加载完成后</summary>
         public static Action OnLoaded = null;
+        /// <summary>加载未完成后</summary>
         public static Action OnLoadFailed = null;
+        /// <summary>加载异常时</summary>
         public static Action<Exception> OnLoadException = null;
+        /// <summary>卸载异常时</summary>
         public static Action<Exception> OnUnloadException = null;
 
         private static Loader Loader = null;
@@ -42,14 +50,16 @@ namespace tContentPatch.ModLoad
         /// </summary>
         public static void Load()
         {
-            if (CanLoad == false)
+            lock (_lock)
             {
-                Print("当前不可加载模组");
-                return;
+                if (CanLoad != true || Loader?.State != LoadState.CanLoad)
+                {
+                    Print("当前不可加载模组");
+                    return;
+                }
             }
 
-            ConsoleUtils.Clear();
-            Print("加载模组");
+            StartText("加载模组");
 
             Task.Run(() =>
             {
@@ -57,12 +67,12 @@ namespace tContentPatch.ModLoad
                 {
                     if (Mods != null)
                     {
+                        Mods = null;
                         if (Unload() != true) return;
                     }
 
                     OnLoading?.Invoke(Loader);
 
-                    Mods = null;
                     Mods = Loader.Load();
 
                     Print("加载模组成功");
@@ -94,7 +104,6 @@ namespace tContentPatch.ModLoad
 
         public static void CancelLoad()
         {
-            ConsoleUtils.Clear();
             Print("取消模组加载");
 
             Loader.CancelLoad();
@@ -104,8 +113,7 @@ namespace tContentPatch.ModLoad
         {
             try
             {
-                ConsoleUtils.Clear();
-                Print("卸载模组");
+                StartText("卸载模组");
 
                 OnUnloading?.Invoke(Loader);
 
@@ -124,6 +132,12 @@ namespace tContentPatch.ModLoad
 
                 return false;
             }
+        }
+
+        private static void StartText(string s = null)
+        {
+            ConsoleUtils.Clear();
+            Print(s);
         }
 
         private static void Print(string s = null)

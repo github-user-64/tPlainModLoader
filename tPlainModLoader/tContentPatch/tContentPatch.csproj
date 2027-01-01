@@ -168,7 +168,7 @@
     <Compile Include="Content\Menus\ModManager\UIModManager.cs" />
     <Compile Include="Content\Menus\Patch_UIWorkshopHub\PatchDrawMenu.cs" />
     <Compile Include="Content\GameUitl.cs" />
-    <Compile Include="Content\Menus\ModLoadingMenu\UILoadProgressBar.cs" />
+    <Compile Include="Content\Menus\UILoadProgressBar\UILoadProgressBar.cs" />
     <Compile Include="Content\UI\UIButton1.cs" />
     <Compile Include="Content\UI\UIStackPanel.cs" />
     <Compile Include="Content\UI\UIWrapPanel.cs" />

@@ -25,7 +25,7 @@ namespace tContentPatch.Utils
                     {
                         DateTime time = DateTime.Now;
 
-                        s = $"[{time.Hour}:{time.Minute}:{time.Millisecond}]:{s}\n";
+                        s = $"[{time.Hour}:{time.Minute}:{time.Millisecond.ToString().PadLeft(3, '0')}]:{s}\n";
                     }
 
                     System.IO.File.AppendAllText(File, s, Encoding.UTF8);

@@ -105,7 +105,6 @@ namespace tContentPatch
             {
                 ModLoadException.OpenModLoadExceptionMenu(e);
                 ModLoadException.WaitMenuClose();
-                ModManager.OpenModManagerMenu(null);
             };
             //卸载异常时
             LoaderControl.OnUnloadException += e => Environment.Exit(0);

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 using System.IO;
+using System.Threading;
 using Terraria;
 using Terraria.UI;
 
@@ -9,7 +10,6 @@ namespace tContentPatch.Content.Menus.ModLoadException
     internal class ModLoadException : UIState
     {
         private static UIModLoadException uistate = null;
-        private static bool menuIsClose = true;
 
         public static void OpenModLoadExceptionMenu(Exception ex)
         {
@@ -18,10 +18,8 @@ namespace tContentPatch.Content.Menus.ModLoadException
 
             if (uistate == null)
             {
-                uistate = new UIModLoadException(() => menuIsClose = true);
+                uistate = new UIModLoadException();
             }
-
-            menuIsClose = false;
 
             uistate.InitializeException(ex);
             GameUitl.OpenMenu(uistate);
@@ -29,7 +27,14 @@ namespace tContentPatch.Content.Menus.ModLoadException
 
         public static void WaitMenuClose()
         {
-            while (menuIsClose == false) ;
+            while (true)
+            {
+                UserInterface ui = Main.gameMenu ? Main.MenuUI : Main.InGameUI;
+
+                if (ui?.CurrentState?.GetType() != typeof(UIModLoadException)) return;
+
+                Thread.Sleep(1);
+            }
         }
 
         public static void OpenModDirectory()
