@@ -31,6 +31,9 @@ namespace tContentPatch.Content
         /// </summary>
         public static void BackMenu(UIState back = null)
         {
+            if (Main.dedServ) return;
+            if (Main.showSplash) return;
+
             if (back == null)
             {
                 if (Main.gameMenu) Main.menuMode = MenuID.Title;
@@ -47,6 +50,9 @@ namespace tContentPatch.Content
         /// </summary>
         public static void BackMenu(int back)
         {
+            if (Main.dedServ) return;
+            if (Main.showSplash) return;
+
             if (Main.gameMenu) Main.menuMode = back;
             else IngameFancyUI.Close();
         }

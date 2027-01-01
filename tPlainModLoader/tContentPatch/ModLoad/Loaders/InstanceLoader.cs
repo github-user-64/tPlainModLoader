@@ -8,6 +8,8 @@ namespace tContentPatch.ModLoad.Loaders
     /// </summary>
     internal class InstanceLoader : LoaderTemplate
     {
+        public Action<List<ModObject>> OnLoaded = null;
+
         /// <exception cref="ArgumentNullException"></exception>
         public InstanceLoader(Loader child) : base(child) { }
 
@@ -16,6 +18,8 @@ namespace tContentPatch.ModLoad.Loaders
         {
             CreateModInstances(mos);
             CheckLoadCancel();
+
+            OnLoaded?.Invoke(mos);
 
             return mos;
         }

@@ -66,7 +66,6 @@
     <Compile Include="ModLoad\Loaders\ConfigLoader.cs" />
     <Compile Include="ModLoad\Loaders\GameContentLoader.cs" />
     <Compile Include="ModLoad\Loaders\LoaderTemplate.cs" />
-    <Compile Include="ModLoad\Loaders\LoadInterceptor.cs" />
     <Compile Include="ModLoad\Loaders\ModLoader.cs" />
     <Compile Include="ModLoad\Loaders\InstanceLoader.cs" />
     <Compile Include="ModLoad\ModInstances.cs" />
@@ -169,9 +168,7 @@
     <Compile Include="Content\Menus\ModManager\UIModManager.cs" />
     <Compile Include="Content\Menus\Patch_UIWorkshopHub\PatchDrawMenu.cs" />
     <Compile Include="Content\GameUitl.cs" />
-    <Compile Include="Content\Menus\ModLoadingMenu\ModLoadingMenu.cs" />
     <Compile Include="Content\Menus\ModLoadingMenu\UILoadProgressBar.cs" />
-    <Compile Include="Content\Menus\ModLoadingMenu\UIProgressBar.cs" />
     <Compile Include="Content\UI\UIButton1.cs" />
     <Compile Include="Content\UI\UIStackPanel.cs" />
     <Compile Include="Content\UI\UIWrapPanel.cs" />

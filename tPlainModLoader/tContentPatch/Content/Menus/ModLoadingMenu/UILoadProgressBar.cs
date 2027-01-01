@@ -1,67 +1,108 @@
 ﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using tContentPatch.Content.UI;
 using tContentPatch.ModLoad.Loaders;
+using Terraria;
+using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
 using Terraria.UI;
 
-namespace tContentPatch.Content.Menus.ModLoadingMenu
+namespace tContentPatch.Content.Menus
 {
     internal class UILoadProgressBar : UIState
     {
-        private UIPanel ui_panel = null;
-        private UIText ui_tip = null;
-        private UIProgressBar ui_progressBar = null;
-        private UIButton1 ui_button_cancel = null;//取消加载
-        private ILoaderState loadState = null;
-        private Action OnCancelLoad = null;
-
-        public UILoadProgressBar()
+        internal class UIProgressBar : UIElement
         {
-            ui_panel = new UIPanel();
-            ui_panel.Width.Pixels = 650;
-            ui_panel.Height.Pixels = 180;
-            ui_panel.HAlign = 0.5f;
-            ui_panel.VAlign = 0.5f;
-            ui_panel.OverflowHidden = true;
+            protected int Val = 0;
+            protected int Max = 1;
 
-            ui_tip = new UIText(string.Empty, 0.8f, true);
-            ui_tip.Width.Precent = 1;
-            ui_tip.Top.Pixels = 20;
+            protected override void DrawSelf(SpriteBatch spriteBatch)
+            {
+                CalculatedStyle dimensions = GetDimensions();
+                Vector2 off = new Vector2(dimensions.X, dimensions.Y);
+                Main.spriteBatch.Draw(TextureAssets.MagicPixel.Value, off, new Rectangle(0, 0, (int)dimensions.Width, (int)dimensions.Height), Color.MidnightBlue);
 
-            ui_progressBar = new UIProgressBar();
-            ui_progressBar.Width.Set(-20, 1);
-            ui_progressBar.Height.Pixels = 15;
-            ui_progressBar.HAlign = 0.5f;
-            ui_progressBar.VAlign = 0.5f;
+                float len = (dimensions.Width - 4) / Max * Val;
 
-            ui_button_cancel = new UIButton1("取消");
-            ui_button_cancel.Top.Set(-1, 0);
-            ui_button_cancel.HAlign = 0.5f;
-            ui_button_cancel.VAlign = 1;
-            ui_button_cancel.OnLeftClick += (e, s) => OnCancelLoad?.Invoke();
+                Vector2 start = new Vector2(2, 2);
+                Rectangle rect = new Rectangle(0, 0, (int)len, (int)dimensions.Height - 4);
 
-            Append(ui_panel);
-            ui_panel.Append(ui_tip);
-            ui_panel.Append(ui_progressBar);
-            ui_panel.Append(ui_button_cancel);
+                Main.spriteBatch.Draw(TextureAssets.MagicPixel.Value, start + off, rect, Color.Yellow);
+            }
+
+            public void SetVal(int val, int max)
+            {
+                if (max < 1) max = 1;
+                if (val > max) val = max;
+                Val = val;
+                Max = max;
+            }
         }
 
-        public void InitializeLoader(ILoaderState loadState, Action cancelLoad)
-        {
-            this.loadState = loadState;
-            ui_tip.SetText(string.Empty);
+        protected readonly UIPanel UIPanel = null;
+        protected readonly UIText UITip = null;
+        protected readonly UIProgressBar UIBar = null;
+        protected readonly UIButton1 UICancel = null;
 
-            OnCancelLoad = cancelLoad;
+        protected readonly ILoaderState State = null;
+        protected readonly Action Cancel = null;
+
+        public UILoadProgressBar(ILoaderState state = null, Action cancel = null)
+        {
+            State = state;
+            Cancel = cancel;
+
+            UIPanel = new UIPanel();
+            UIPanel.Width.Set(0f, 1f);
+            UIPanel.Height.Set(0f, 1f);
+            UIPanel.MaxWidth.Set(650f, 0f);
+            UIPanel.MaxHeight.Set(180f, 0f);
+            UIPanel.HAlign = 0.5f;
+            UIPanel.VAlign = 0.5f;
+            UIPanel.OverflowHidden = true;
+            Append(UIPanel);
+
+            UITip = new UIText(string.Empty, 0.6f, true);
+            UITip.Width.Set(0f, 1f);
+            UITip.Top.Set(20f, 0f);
+            UIPanel.Append(UITip);
+
+            UIBar = new UIProgressBar();
+            UIBar.Width.Set(-20f, 1f);
+            UIBar.Height.Set(15f, 0f);
+            UIBar.HAlign = 0.5f;
+            UIBar.VAlign = 0.5f;
+            UIPanel.Append(UIBar);
+
+            if (cancel != null)
+            {
+                UICancel = new UIButton1("取消");
+                UICancel.Top.Set(-1f, 0f);
+                UICancel.HAlign = 0.5f;
+                UICancel.VAlign = 1f;
+                UICancel.OnLeftClick += (e, s) => Cancel?.Invoke();
+                UIPanel.Append(UICancel);
+            }
+        }
+
+        public static void OpenMenu(ILoaderState loaderState, Action cancel)
+        {
+            if (Main.dedServ) return;
+            if (Main.showSplash) return;
+
+            GameUitl.OpenMenu(new UILoadProgressBar(loaderState, cancel));
         }
 
         public override void Update(GameTime gameTime)
         {
             base.Update(gameTime);
 
-            loadState.ProgressGet(out int val, out int max, out string text);
-            ui_progressBar.SetVal(val, max);
-            ui_tip.SetText(text ?? string.Empty);
+            if (State == null) return;
+
+            State.ProgressGet(out int val, out int max, out string text);
+            UIBar.SetVal(val, max);
+            UITip.SetText(text ?? string.Empty);
         }
     }
 }

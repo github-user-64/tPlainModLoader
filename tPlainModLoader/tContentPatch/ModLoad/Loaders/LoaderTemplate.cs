@@ -43,6 +43,16 @@ namespace tContentPatch.ModLoad.Loaders
         }
 
         /// <summary>
+        /// 先取消自己再取消<see cref="Child"/>
+        /// </summary>
+        public override void CancelLoad()
+        {
+            base.CancelLoad();
+
+            Child.CancelLoad();
+        }
+
+        /// <summary>
         /// <see cref="Child"/>的<see cref="Loader.IsRuning"/>为<see langword="true"/>时调用<see cref="Child"/>
         /// </summary>
         public override void ProgressGet(out int val, out int max, out string text)

@@ -12,7 +12,7 @@ namespace tContentPatch.Content
 
         static AutoLoadMod()
         {
-            LoaderControl.OnModLoad_Start += _ => oneLoadMod = false;
+            LoaderControl.OnLoading += _ => oneLoadMod = false;
         }
 
         internal static void Prefix(GameTime gameTime)
@@ -22,7 +22,7 @@ namespace tContentPatch.Content
             if (Main.menuMode != Terraria.ID.MenuID.Title) return;
             if (Main.dedServ) return;
             if (Main.showSplash) return;
-            if (LoaderControl.CanLoad == false) return;
+            if (LoaderControl.CanLoad != true) return;
 
             oneLoadMod = false;
             LoaderControl.Load();

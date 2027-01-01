@@ -8,41 +8,39 @@ using tContentPatch.Utils;
 
 namespace tContentPatch.ModLoad
 {
-    internal class LoaderControl
+    internal static class LoaderControl
     {
-        public static Action<Loader> OnModLoad_Start = null;
-        public static Action OnModLoad_Ok = null;
-        public static Action<Loader> OnModLoad_Cancel = null;
-        public static Action OnModLoad_Canceled = null;
-        public static Action<Exception> OnModLoad_Exception = null;
-        public static Action<Exception> OnModUnload_Exception = null;
         public static bool CanLoad => ContentPatch.Initialized;
 
-        private static List<ModObject> loadedMod = null;
-        private static Loader modLoader = null;
+        public static Action<ILoaderState> OnLoading = null;
+        public static Action<ILoaderState> OnUnloading = null;
+        public static Action OnLoaded = null;
+        public static Action OnLoadFailed = null;
+        public static Action<Exception> OnLoadException = null;
+        public static Action<Exception> OnUnloadException = null;
 
-        internal static void SetModLoader(Loader modLoader, LoadInterceptor intercept)
+        private static Loader Loader = null;
+        private static List<ModObject> Mods = null;
+
+        public static void SetModLoader(Loader loader, InstanceLoader instanceLoader)
         {
-            intercept.OnLoaded += mos => loadedMod = mos;
+            instanceLoader.OnLoaded += mos => Mods = mos;
 
-            LoadInterceptor ml = new LoadInterceptor(modLoader);
-            ml.OnLoadException += ex => loadedMod = null;
-
-            LoaderControl.modLoader = ml;
+            Loader = loader;
         }
 
         /// <summary>
         /// 获取加载的模组, 加载失败时为null, 需要修改内容建议使用返回复制内容的<see cref="ContentPatch.GetModObjects"/>
         /// </summary>
-        internal static List<ModObject> GetModObjects()
+        public static List<ModObject> GetModObjects()
         {
-            return loadedMod?.ToList();
+            return Mods?.ToList();
         }
 
         /// <summary>
         /// 已加载过再调用会先卸载
         /// </summary>
-        internal static void Load()
+        public static void Load()
         {
             if (CanLoad == false)
             {
@@ -53,58 +51,66 @@ namespace tContentPatch.ModLoad
             ConsoleUtils.Clear();
             Print("加载模组");
 
-            OnModLoad_Start?.Invoke(modLoader);
-
             Task.Run(() =>
             {
                 try
                 {
-                    if (loadedMod != null)
-                        if (Unload() == false) return;
-                    loadedMod = null;
+                    if (Mods != null)
+                    {
+                        if (Unload() != true) return;
+                    }
 
-                    _ = modLoader.Load();
+                    OnLoading?.Invoke(Loader);
+
+                    Mods = null;
+                    Mods = Loader.Load();
 
                     Print("加载模组成功");
-                    OnModLoad_Ok?.Invoke();//成功
+                    OnLoaded?.Invoke();
+                    return;
                 }
                 catch (ModLoadCancelException)
                 {
-                    Print("加载模组取消");
+                    Mods = null;
 
-                    OnModLoad_Cancel?.Invoke(modLoader);//取消
+                    Print("模组加载取消");
 
-                    if (Unload() == false) return;
-
-                    OnModLoad_Canceled?.Invoke();
+                    if (Unload() != true) return;
                 }
                 catch (Exception ex)
                 {
-                    Print($"加载模组失败:{ex}");
+                    Mods = null;
 
-                    OnModLoad_Exception?.Invoke(ex);//失败
+                    Print($"模组加载失败:{ex}");
 
-                    if (Unload() == false) return;
+                    OnLoadException?.Invoke(ex);
+
+                    if (Unload() != true) return;
                 }
+
+                OnLoadFailed?.Invoke();
             });
         }
 
-        internal static void CancelLoad()
+        public static void CancelLoad()
         {
             ConsoleUtils.Clear();
-            Print("取消加载模组");
+            Print("取消模组加载");
 
-            modLoader.CancelLoad();
+            Loader.CancelLoad();
         }
 
         private static bool Unload()
         {
             try
             {
+                ConsoleUtils.Clear();
                 Print("卸载模组");
 
-                loadedMod = null;
-                modLoader.Unload();
+                OnUnloading?.Invoke(Loader);
+
+                Mods = null;
+                Loader.Unload();
 
                 Print("卸载模组完成");
 
@@ -114,13 +120,13 @@ namespace tContentPatch.ModLoad
             {
                 Print($"卸载模组失败:{ex}");
 
-                OnModUnload_Exception?.Invoke(ex);
+                OnUnloadException?.Invoke(ex);
 
                 return false;
             }
         }
 
-        public static void Print(string s = null)
+        private static void Print(string s = null)
         {
             try
             {

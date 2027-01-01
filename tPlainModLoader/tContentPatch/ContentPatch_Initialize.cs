@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using tContentPatch.Content;
+using tContentPatch.Content.Menus;
 using tContentPatch.Content.Menus.ModLoadException;
 using tContentPatch.Content.Menus.ModManager;
 using tContentPatch.ModLoad;
@@ -86,35 +87,28 @@ namespace tContentPatch
         {
             ConfigLoader config = new ConfigLoader(ModDirectory);
             AssemblyLoader assembly = new AssemblyLoader(config);
-            LoadInterceptor intercept = new LoadInterceptor(assembly);//在实例化模组对象后拦截
-            InstanceLoader instance = new InstanceLoader(intercept);
+            InstanceLoader instance = new InstanceLoader(assembly);
 
             GameContentLoader gcl = new GameContentLoader(new ModLoader(instance));
 
-            LoaderControl.SetModLoader(gcl, intercept);
+            LoaderControl.SetModLoader(gcl, instance);
             //加载时
-            LoaderControl.OnModLoad_Start += (e) => Content.Menus.ModLoadingMenu.ModLoadingMenu.OpenLoadMenu(e, LoaderControl.CancelLoad);
-            //加载完成时
-            LoaderControl.OnModLoad_Ok += () =>
-            {
-                if (Main.dedServ != true) GameUitl.BackMenu();
-            };
-            //取消时
-            LoaderControl.OnModLoad_Cancel += (e) => Content.Menus.ModLoadingMenu.ModLoadingMenu.OpenLoadMenu(e, LoaderControl.CancelLoad);
-            //取消完成
-            LoaderControl.OnModLoad_Canceled += () => ModManager.OpenModManagerMenu(null);
+            LoaderControl.OnLoading += e => UILoadProgressBar.OpenMenu(e, LoaderControl.CancelLoad);
+            //卸载时
+            LoaderControl.OnUnloading += e => UILoadProgressBar.OpenMenu(e, null);
+            //加载完成后
+            LoaderControl.OnLoaded += () => GameUitl.BackMenu(null);
+            //加载未完成后
+            LoaderControl.OnLoadFailed += () => ModManager.OpenModManagerMenu(null);
             //加载异常时
-            LoaderControl.OnModLoad_Exception += (e) =>
+            LoaderControl.OnLoadException += e =>
             {
                 ModLoadException.OpenModLoadExceptionMenu(e);
                 ModLoadException.WaitMenuClose();
                 ModManager.OpenModManagerMenu(null);
             };
             //卸载异常时
-            LoaderControl.OnModUnload_Exception += (e) =>
-            {
-                Environment.Exit(0);
-            };
+            LoaderControl.OnUnloadException += e => Environment.Exit(0);
         }
 
         private void CheckNetplayConnect()
