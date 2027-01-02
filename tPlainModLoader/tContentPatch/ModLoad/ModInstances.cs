@@ -116,7 +116,7 @@ namespace tContentPatch.ModLoad
         {
             string key = mo.config.key;
 
-            return ModInstances<T>.Instances.Where(i => i.Mod.config.key == key).ToList();
+            return ModInstances<T>.Instances.Where(i => i.MO.config.key == key).ToList();
         }
 
         /// <exception cref="Exception"></exception>

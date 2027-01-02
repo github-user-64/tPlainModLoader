@@ -31,8 +31,6 @@ namespace tContentPatch.ModLoad
         /// <summary>
         /// 复制模组配置
         /// </summary>
-        /// <param name="mc"></param>
-        /// <returns></returns>
         public static ModConfig Copy(ModConfig mc)
         {
             if (mc == null) return null;

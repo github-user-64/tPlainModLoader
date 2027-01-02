@@ -69,10 +69,10 @@ namespace OptimizeAndTool.Content.UI.Menus
         {
             if (Control == null) return;
 
-            Control.Load();
+            Control.LoadData();
             UpdateUIData();
         }
 
-        protected virtual void ControlSave() => Control?.Save();
+        protected virtual void ControlSave() => Control?.SaveData();
     }
 }

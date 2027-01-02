@@ -43,8 +43,6 @@ namespace tContentPatch.ModLoad
         /// <summary>
         /// 复制模组对象的字段, <see cref="config"/>,<see cref="info"/>也为复制对象
         /// </summary>
-        /// <param name="mo"></param>
-        /// <returns></returns>
         public static ModObject Copy(ModObject mo)
         {
             mo = CopyClass.CopyField(mo, mo.config);

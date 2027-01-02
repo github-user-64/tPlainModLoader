@@ -8,14 +8,22 @@
         /// <summary>
         /// 该模组的<see cref="ModObject"/>
         /// </summary>
-        public ModObject Mod { get; internal set; } = null;
+        public ModObject MO { get; internal set; } = null;
 
         /// <summary>
-        /// 模组加载时
+        /// 模组加载
+        /// <br/>调用时<see cref="Mod"/>会先于其它<see cref="ModType"/>
+        /// <para/>加载顺序:
+        /// <br/>-><see cref="Mod.AddPatch"/>
+        /// <br/>-><see cref="Load"/>
+        /// <br/>-><see cref="ModSetting.ReadLoad"/>
+        /// <br/>-><see cref="Initialize"/>
+        /// <br/>-><see cref="Loaded"/>
+        /// <br/>-><see cref="Mod.LoadedAddPatch"/>
         /// </summary>
         public virtual void Load() { }
         /// <summary>
-        /// <see cref="Load"/>后调用
+        /// <see cref="ModSetting.Load(object)"/>后调用
         /// </summary>
         public virtual void Initialize() { }
         /// <summary>

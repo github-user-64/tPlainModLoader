@@ -39,7 +39,7 @@ namespace AccessoryBox.Common
 
         public void LoadData()
         {
-            List<Item> items = ItemDataLoad.LoadData(Mod);
+            List<Item> items = ItemDataLoad.LoadData(MO);
 
             if (items == null)
             {
@@ -55,7 +55,7 @@ namespace AccessoryBox.Common
 
         public void SaveData()
         {
-            ItemDataLoad.SaveData(Mod, armor);
+            ItemDataLoad.SaveData(MO, armor);
             Config.Instance?.Save();
         }
 

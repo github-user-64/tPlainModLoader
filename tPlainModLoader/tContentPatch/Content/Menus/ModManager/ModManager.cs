@@ -211,6 +211,7 @@ namespace tContentPatch.Content.Menus.ModManager
             try
             {
                 while (loadConfig.IsRuning) ;
+                loadConfig.Unload();
                 return loadConfig.Load();
             }
             catch

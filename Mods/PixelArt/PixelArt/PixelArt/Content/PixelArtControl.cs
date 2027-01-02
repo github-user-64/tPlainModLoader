@@ -204,7 +204,7 @@ namespace PixelArt.Content
 
         public static bool NoControl()
         {
-            return foo(Loaded == false, "未初始化");
+            return foo(IsLoaded == false, "未初始化");
         }
 
         public static bool foo(bool v, string s)

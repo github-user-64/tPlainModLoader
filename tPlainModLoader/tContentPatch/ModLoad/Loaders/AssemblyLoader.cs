@@ -20,6 +20,9 @@ namespace tContentPatch.ModLoad.Loaders
             mos = mos.Where(i => i.config.isEnable).ToList();
             CheckLoadCancel();
 
+            CheckKey(mos);
+            CheckLoadCancel();
+
             CheckFrontMod(mos);
             CheckLoadCancel();
 
@@ -30,14 +33,37 @@ namespace tContentPatch.ModLoad.Loaders
         }
 
         /// <exception cref="Exception"></exception>
+        protected virtual void CheckKey(List<ModObject> mos)
+        {
+            ProgressReset("检查key", mos.Count);
+
+            foreach (ModObject mo in mos)
+            {
+                ContentPatch.PrintTry($"已加载模组配置:[{mo.DisplayName}]");
+
+                string key = mo?.config?.key;
+                if (key == null) throw new Exception($"模组的key为空:[{mo?.modPath}]");
+
+                foreach (ModObject i in mos)
+                {
+                    if (i == mo) continue;
+                    if (i?.config?.key != key) continue;
+
+                    throw new Exception($"模组的key重复:[{key}]:分别是:[{mo?.modPath}]和[{i?.modPath}]");
+                }
+
+                CheckLoadCancel();
+                ProgressNext();
+            }
+        }
+
+        /// <exception cref="Exception"></exception>
         protected virtual void CheckFrontMod(List<ModObject> mos)
         {
             ProgressReset("检查前置模组", mos.Count);
 
             foreach (ModObject mo in mos)
             {
-                ContentPatch.PrintTry($"已加载模组配置:{mo.DisplayName}");
-
                 ProgressText($"检查前置模组:{mo.DisplayName}");
 
                 if (mo.config.frontModKeys == null) continue;
@@ -87,7 +113,7 @@ namespace tContentPatch.ModLoad.Loaders
                     throw new Exception($"加载程序集失败:[{mo.DisplayName}]", ex);
                 }
 
-                ContentPatch.PrintTry($"已加载程序集:{filePath}");
+                ContentPatch.PrintTry($"已加载程序集:[{filePath}]");
 
                 CheckLoadCancel();
                 ProgressNext();

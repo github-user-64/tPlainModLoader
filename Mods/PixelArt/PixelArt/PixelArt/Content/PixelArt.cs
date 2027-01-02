@@ -37,7 +37,7 @@ namespace PixelArt.Content
             public byte paint;
         }
 
-        public static bool Loaded { get; protected set; } = false;
+        public static bool IsLoaded { get; protected set; } = false;
         //
         public static bool PixelInfoLoading { get; protected set; } = false;//像素信息加载中
         public static bool PixelInfoLoaded { get; protected set; } = false;//像素信息加载完成
@@ -67,7 +67,7 @@ namespace PixelArt.Content
 
         private static void Close()
         {
-            Loaded = false;
+            IsLoaded = false;
 
             CancelLoadPixelInfo();
 
@@ -93,15 +93,15 @@ namespace PixelArt.Content
             foreach (IGetColorWall i in gcw) i.Init(cws);
             //
 
-            Loaded = true;
+            IsLoaded = true;
         }
 
         public static void Update(Player player)
         {
-            if (Loaded == false && Main.dedServ == false)
+            if (IsLoaded == false && Main.dedServ == false)
             {
                 InitPixelArt();
-                if (Loaded == false) return;
+                if (IsLoaded == false) return;
             }
 
             if (SpawPosSelecting)
@@ -274,7 +274,7 @@ namespace PixelArt.Content
                 {
                     List<PixelInfo> v = LoadImgToPixelInfo(path, ref pixelWidth, ref pixelHeight, gcw, (CancellationToken)token);
 
-                    if (Loaded == false) return null;
+                    if (IsLoaded == false) return null;
 
                     ((CancellationToken)token).ThrowIfCancellationRequested();
 
@@ -290,7 +290,7 @@ namespace PixelArt.Content
                 {
                     PixelInfoLoading = false;
 
-                    if (Loaded == false) return null;
+                    if (IsLoaded == false) return null;
 
                     ((CancellationToken)token).ThrowIfCancellationRequested();
 

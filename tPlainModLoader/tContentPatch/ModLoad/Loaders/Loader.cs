@@ -11,6 +11,9 @@ namespace tContentPatch.ModLoad.Loaders
         protected readonly object lock_state = new object();
 
         public LoadState State { get; protected set; } = LoadState.None;
+        /// <summary>
+        /// 加载中, 卸载中, 取消中
+        /// </summary>
         public virtual bool IsRuning => State == LoadState.Loading || State == LoadState.Unloading || State == LoadState.Canceling;
         protected string StateText = null;
         protected int Progress = 0;
@@ -39,9 +42,10 @@ namespace tContentPatch.ModLoad.Loaders
                     if (v == LoadState.Loading) throw new Exception("加载中不可加载");
                     if (v == LoadState.Unloading) throw new Exception("卸载中不可加载");
                     if (v != LoadState.CanLoad) throw new Exception("当前不可加载");
+                    if (IsRuning == true) throw new Exception("当前不可加载");
 
                     return LoadState.Loading;
-                });
+                });//加载中
 
                 ProgressReset("加载中");
                 CheckLoadCancel();
@@ -49,17 +53,17 @@ namespace tContentPatch.ModLoad.Loaders
                 List<ModObject> mos = OnLoad();
                 CheckLoadCancel();
 
+                SetState(v => LoadState.Loaded);//加载成功
+
                 ProgressText("加载完成");
                 return mos;
             }
             catch (Exception ex)
             {
+                SetState(v => LoadState.LoadFailed);//加载失败
+
                 ProgressReset("加载失败");
                 throw ex;
-            }
-            finally
-            {
-                SetState(v => LoadState.Loaded);
             }
         }
 
@@ -68,13 +72,14 @@ namespace tContentPatch.ModLoad.Loaders
         /// </summary>
         public virtual void Unload()
         {
-            if (SetState(v => v == LoadState.Loaded ? LoadState.Unloading : v) != LoadState.Unloading) return;
+            //卸载中
+            if (SetState(v => IsRuning == true ? v : LoadState.Unloading) != LoadState.Unloading) return;
 
             ProgressReset("卸载中");
             OnUnload();
 
             ProgressText("卸载完成");
-            SetState(v => v = LoadState.CanLoad);
+            SetState(v => v = LoadState.CanLoad);//可以加载
         }
 
         /// <summary>
@@ -82,7 +87,7 @@ namespace tContentPatch.ModLoad.Loaders
         /// </summary>
         public virtual void CancelLoad()
         {
-            SetState(v => v == LoadState.Loading ? LoadState.Canceling : v);
+            SetState(v => v != LoadState.Loading ? v : LoadState.Canceling);//取消中
         }
 
         /// <summary>
@@ -134,11 +139,19 @@ namespace tContentPatch.ModLoad.Loaders
 
     internal enum LoadState
     {
+        /// <summary>无</summary>
         None,
+        /// <summary>可以加载</summary>
         CanLoad,
+        /// <summary>加载中</summary>
         Loading,
+        /// <summary>加载成功</summary>
         Loaded,
+        /// <summary>加载失败</summary>
+        LoadFailed,
+        /// <summary>取消中</summary>
         Canceling,
+        /// <summary>卸载中</summary>
         Unloading,
     }
 

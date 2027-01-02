@@ -140,7 +140,7 @@ namespace OptimizeAndTool.Content.ServerList
                 info.DisplayName = control.Data[index].DisplayName;
 
                 control.Replace(index, info);
-                control.Save();
+                control.SaveData();
             }
             catch { }
         }

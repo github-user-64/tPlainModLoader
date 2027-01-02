@@ -27,8 +27,6 @@ namespace tContentPatch.ModLoad
         /// <summary>
         /// 复制模组信息
         /// </summary>
-        /// <param name="mi"></param>
-        /// <returns></returns>
         public static ModInfo Copy(ModInfo mi)
         {
             if (mi == null) return null;

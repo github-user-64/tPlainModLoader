@@ -11,13 +11,11 @@ namespace tContentPatch
 {
     public partial class ContentPatch
     {
-        private static FieldInfo reflection_Terraria_Main_inRun = null;
-
-        /// <summary/>
+        /// <summary>
+        /// 加载器版本
+        /// </summary>
         public readonly static string VersionTPlainModLoader = "1-beta19-t1.4.6.2";
 
-        /// <summary/>
-        public static string ModDirectory { get; private set; } = null;
         /// <summary/>
         public static bool Initialized { get; private set; } = false;
         /// <summary/>
@@ -28,6 +26,17 @@ namespace tContentPatch
         protected static ContentPatch Instance = null;
         /// <summary/>
         protected static Harmony harmony = null;
+
+        /// <summary>
+        /// 模组目录
+        /// </summary>
+        public static string ModDirectory { get; private set; } = null;
+        /// <summary>
+        /// 模组是否加载完成
+        /// </summary>
+        public static bool IsModLoaded => LoaderControl.IsLoaded;
+
+        private static FieldInfo reflection_Terraria_Main_inRun = null;
 
 
         /// <summary>
@@ -61,7 +70,7 @@ namespace tContentPatch
         }
 
         /// <summary>
-        /// 返回复制的已加载模组列表, 加载失败时为null
+        /// 返回复制的模组的列表, 加载失败时为<see langword="null"/>
         /// </summary>
         public static List<ModObject> GetModObjects()
         {

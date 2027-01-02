@@ -43,14 +43,24 @@ namespace OptimizeAndTool.Content.ServerList
 
             ServerList.SetControl(this);
         }
+
+        public override void Save()
+        {
+            ModFile.SaveFileTry(FilePath, file =>
+            {
+                ServerInfo.Save(file, Data);
+                ServerInfo.Save($"{file}.back", Data);
+                return true;
+            });
+        }
         #endregion
 
         #region
         public interface IControl
         {
             List<ServerInfo> Data { get; }
-            void Save();
-            void Load();
+            void SaveData();
+            void LoadData();
             ServerInfo GetDefault();
 
             /// <summary>
@@ -73,16 +83,9 @@ namespace OptimizeAndTool.Content.ServerList
         /// </summary>
         public virtual List<ServerInfo> Data { get; protected set; } = new List<ServerInfo>();
 
-        public virtual void Load() => Load(Read());
+        public virtual void LoadData() => Load(Read());
 
-        public override void Save()
-        {
-            ModFile.SaveFileTry(FilePath, file =>
-            {
-                ServerInfo.Save(file, Data);
-                return true;
-            });
-        }
+        public virtual void SaveData() => Save();
 
         public virtual ServerInfo GetDefault() => ServerInfo.GetEmpty();
         public virtual int Add(ServerInfo data, int index)

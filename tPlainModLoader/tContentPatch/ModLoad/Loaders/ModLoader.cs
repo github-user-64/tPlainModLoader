@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using tContentPatch.Utils;
 
 namespace tContentPatch.ModLoad.Loaders
 {
@@ -27,9 +28,17 @@ namespace tContentPatch.ModLoad.Loaders
 
             ModInstances.ForReverse(i =>
             {
-                ProgressText($"模组卸载:{i.Mod.DisplayName}");
+                ProgressText($"模组卸载:{i.MO.DisplayName}");
 
-                i.Unload();
+                try
+                {
+                    i.Unload();
+                }
+                catch (Exception ex)
+                {
+                    Log.Add($"卸载失败:[{i?.MO?.DisplayName}]:{ex}");
+                    throw ex;
+                }
 
                 ProgressNext();
             });
@@ -47,9 +56,16 @@ namespace tContentPatch.ModLoad.Loaders
 
         private void ModAction(ModType mod, string text, Action action)
         {
-            ProgressText($"{text}:{mod.Mod.DisplayName}");
+            ProgressText($"{text}:{mod.MO.DisplayName}");
 
-            action();
+            try
+            {
+                action();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"加载失败:{text}:[{mod?.MO?.DisplayName}]:[{mod?.GetType()}]", ex);
+            }
 
             CheckLoadCancel();
             ProgressNext();
@@ -81,7 +97,7 @@ namespace tContentPatch.ModLoad.Loaders
 
             ModFor("模组加载", i => i.Load());
 
-            ModFor<ModSetting>("模组加载设置", i => LoadModSetting(i));
+            ModFor<ModSetting>("模组加载设置", i => i.ReadLoad());
 
             ModFor("模组初始化", i => i.Initialize());
 
@@ -90,8 +106,8 @@ namespace tContentPatch.ModLoad.Loaders
             ProgressNext();
 
             ModFor("模组加载完成", i => i.Loaded());
-        }
 
-        protected virtual void LoadModSetting(ModSetting ms) => ms.Load(ms.Read());
+            ModFor<Mod>("模组最后修补", i => i.LoadedAddPatch());
+        }
     }
 }

@@ -13,6 +13,14 @@ namespace tContentPatch.ModLoad
         private static readonly object _lock = new object();
 
         public static bool CanLoad => ContentPatch.Initialized;
+        /// <summary>
+        /// 模组是否加载成功
+        /// </summary>
+        public static bool IsLoaded { get; private set; } = false;
+        /// <summary>
+        /// 是否在流程中
+        /// </summary>
+        public static bool IsRuning { get; private set; } = false;
 
         /// <summary>加载时</summary>
         public static Action<ILoaderState> OnLoading = null;
@@ -32,18 +40,19 @@ namespace tContentPatch.ModLoad
 
         public static void SetModLoader(Loader loader, InstanceLoader instanceLoader)
         {
-            instanceLoader.OnLoaded += mos => Mods = mos;
+            if (loader == null) throw new ArgumentNullException(nameof(loader));
+            if (instanceLoader == null) throw new ArgumentNullException(nameof(instanceLoader));
+            if (Loader != null) throw new Exception("重复赋值");
 
             Loader = loader;
+            instanceLoader.OnLoaded += mos => Mods = mos;
         }
 
         /// <summary>
-        /// 获取加载的模组, 加载失败时为null, 需要修改内容建议使用返回复制内容的<see cref="ContentPatch.GetModObjects"/>
+        /// 获取加载的模组的复制列表, 加载失败时为<see langword="null"/>
+        /// <br/>需要修改内容建议使用返回复制内容的<see cref="ContentPatch.GetModObjects"/>
         /// </summary>
-        public static List<ModObject> GetModObjects()
-        {
-            return Mods?.ToList();
-        }
+        public static List<ModObject> GetModObjects() => Mods?.ToList();
 
         /// <summary>
         /// 已加载过再调用会先卸载
@@ -52,14 +61,18 @@ namespace tContentPatch.ModLoad
         {
             lock (_lock)
             {
-                if (CanLoad != true || Loader?.State != LoadState.CanLoad)
+                if (IsRuning == true || CanLoad != true)
                 {
                     Print("当前不可加载模组");
                     return;
                 }
+
+                IsRuning = true;
+                IsLoaded = false;
             }
 
-            StartText("加载模组");
+            ConsoleUtils.Clear();
+            Print("加载模组");
 
             Task.Run(() =>
             {
@@ -69,14 +82,19 @@ namespace tContentPatch.ModLoad
                     {
                         Mods = null;
                         if (Unload() != true) return;
+                        Mods = null;
                     }
 
                     OnLoading?.Invoke(Loader);
 
                     Mods = Loader.Load();
+                    if (Mods == null) throw new Exception("模组对象为空");
 
                     Print("加载模组成功");
                     OnLoaded?.Invoke();
+
+                    IsLoaded = true;
+                    IsRuning = false;
                     return;
                 }
                 catch (ModLoadCancelException)
@@ -98,7 +116,10 @@ namespace tContentPatch.ModLoad
                     if (Unload() != true) return;
                 }
 
+                Mods = null;
                 OnLoadFailed?.Invoke();
+
+                IsRuning = false;
             });
         }
 
@@ -113,7 +134,8 @@ namespace tContentPatch.ModLoad
         {
             try
             {
-                StartText("卸载模组");
+                ConsoleUtils.Clear();
+                Print("卸载模组");
 
                 OnUnloading?.Invoke(Loader);
 
@@ -132,12 +154,6 @@ namespace tContentPatch.ModLoad
 
                 return false;
             }
-        }
-
-        private static void StartText(string s = null)
-        {
-            ConsoleUtils.Clear();
-            Print(s);
         }
 
         private static void Print(string s = null)

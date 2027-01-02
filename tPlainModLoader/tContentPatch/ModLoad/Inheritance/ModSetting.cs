@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Linq;
-using System.Reflection;
 using tContentPatch.ModLoad;
 using tContentPatch.Utils;
 using Terraria.UI;
@@ -38,15 +36,13 @@ namespace tContentPatch
         public virtual Type DataType => null;
 
         /// <summary>
-        /// 在<see cref="Mod.Load"/>之后调用, 根据<see cref="FilePath"/>读取文件, 读取失败<paramref name="v"/>为<see langword="null"/>
+        /// 在<see cref="ModType.Load"/>之后调用, 根据<see cref="FilePath"/>读取文件, 读取失败<paramref name="v"/>为<see langword="null"/>
         /// </summary>
-        /// <param name="v"></param>
         public virtual void Load(object v) { }
 
         /// <summary>
         /// 获取设置界面
         /// </summary>
-        /// <returns></returns>
         public virtual UIElement GetUI() => null;
 
         /// <summary>
@@ -67,14 +63,11 @@ namespace tContentPatch
         {
             if (NeedSave == false) return;
 
-            Assembly assembly = GetType().Assembly;
-            ModObject mo = LoaderControl.GetModObjects()?.FirstOrDefault(i => i.assembly == assembly);
-
             ModFile.SaveFileTry(FilePath, file =>
             {
                 MyJson1.Save(GetSaveData(), file);
                 return true;
-            }, mo);
+            }, MO);
 
             NeedSave = false;
         }
@@ -85,16 +78,18 @@ namespace tContentPatch
         /// <returns>读取到的数据</returns>
         public virtual object Read()
         {
-            Assembly assembly = GetType().Assembly;
-            ModObject mo = LoaderControl.GetModObjects()?.FirstOrDefault(i => i.assembly == assembly);
-
             object v = null;
             ModFile.ReadFileTry(FilePath, file =>
             {
                 v = MyJson1.Get2(file, DataType);
                 return true;
-            }, mo);
+            }, MO);
             return v;
         }
+
+        /// <summary>
+        /// <see cref="Read"/>并<see cref="Load(object)"/>
+        /// </summary>
+        public virtual void ReadLoad() => Load(Read());
     }
 }

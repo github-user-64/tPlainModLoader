@@ -44,13 +44,13 @@ namespace tContentPatch.ModLoad.Loaders
                         List<ModType> objs = LoaderUtils.CreateInstance(type, mo.assembly);
                         if (objs == null) return;
 
-                        foreach (ModType obj in objs) obj.Mod = mo;
+                        foreach (ModType obj in objs) obj.MO = mo;
 
                         ModInstances.Register(type, objs);
                     }
                     catch (Exception ex)
                     {
-                        throw new Exception($"创建模组实例失败:{mo.DisplayName}", ex);
+                        throw new Exception($"创建模组实例失败:[{mo.DisplayName}]:[{type}]", ex);
                     }
                 });
 

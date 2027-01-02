@@ -14,9 +14,9 @@ namespace DeadEffect
 
         public override void Load()
         {
-            mo = Mod;
+            mo = MO;
 
-            LoadAssetReader(Mod);
+            LoadAssetReader(MO);
 
             Shader.ShaderManager.Load(Asset);
         }

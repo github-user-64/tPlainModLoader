@@ -10,7 +10,7 @@ namespace OptimizeAndTool
 
         public override void Load()
         {
-            mo = Mod;
+            mo = MO;
         }
     }
 }
